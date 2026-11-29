@@ -16,8 +16,8 @@ open Sec2 Set
 
 variable {Y : Type*} [MetricSpace Y] {𝓔 : Y → EReal}
 
-/-- Theorem B's uniform estimate on a specified flow, for either sign of λ.
-No global geodesic-space or completeness hypothesis is needed for this clause. -/
+/-- Uniform convergence from finite-energy data in Theorem `cp:main`(ii), from
+Theorem `prelim:MS-error`(a) on a specified EVI flow for either sign of λ. (codex) -/
 theorem finiteEnergy_mm_convergence (I : MeasureInterface 𝓔) {lam : ℝ}
     (hw : WeaklyGeodesicallyConvex 𝓔 lam) {S : ℝ → Y → Y}
     (hS : IsEVIFlow 𝓔 lam univ S) {x : Y} (hx : x ∈ dom 𝓔) {T : ℝ} (hT : 0 ≤ T) :

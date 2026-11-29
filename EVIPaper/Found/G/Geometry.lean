@@ -706,8 +706,8 @@ theorem sqDist_absolutelyContinuous {γ : ℝ → X} (hγ : IsGeodesic γ) (v : 
     simpa [uIcc_of_le zero_le_one, Function.comp_def] using hd
   simpa only [pow_two] using (ha.fun_mul ha).const_mul (1 / 2)
 
-/-- Paper A1 of Theorem 8.4: only the a.e. geometric derivative estimate (5.17),
-with nonnegative constant. No local angle or semiconcavity hypothesis is imposed. -/
+/-- Assumption (A1) of Theorem `sub:abstract` is the a.e. geometric derivative
+estimate `cp:eq-deriv` with nonnegative constant κ. (codex) -/
 structure DerivGeomHyp (κ : ℝ) (A : Set X) : Prop where
   nonneg : 0 ≤ κ
   bound : ∀ (γ η γz : ℝ → X) (v : X), IsGeodesic γ → γ 0 ∈ A → γ 1 ∈ A →

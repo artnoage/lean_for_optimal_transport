@@ -196,7 +196,7 @@ theorem shkchar_nec_relaxedEnergy (m : Measure V) [m.IsAddHaarMeasure] {Ω : Set
     (relaxedEnergy_agreesOnInteriorDensities m hΩ hF hdom (Ioi 0)).toProbability lam hw
   exact ⟨hrec,hLMS,hbound⟩
 
-/-- The necessity conclusion of Remark `tr:rem-unbounded` for the actual relaxed energy.
+/-- The necessary curvature bound of Theorem `tr:necessary` for the actual relaxed energy.
 The local necessity theorem yields the bound on every closed positive-dimensional domain
 with nonempty interior. Equality at zero curvature forces a linear density. (codex) -/
 theorem SHKMeasure.necessary_on_closed_domain

@@ -59,7 +59,10 @@ for every $T>0$ the convergence on $[0,T]$ has the rate $C\,R^{-1/6}$ with
 $C=C(T,\lambda,\omega)$, for $R\ge\max\{R_1(T,\omega,R_0),R_{\min}\}$.
 \end{theorem}
 
-This includes the bounded-slope energies of Section~\ref{sec:examples}.
+This includes the bounded-slope energies in the rows of
+Table~\ref{ex:table} above the rule, in the parameter ranges stated there;
+bounded slopes alone do not imply the condition of
+Theorem~\ref{prelim:LMS} (Example~\ref{ex:ex-d2}(c)).
 Positive powers require the sublevel theory below: on domains of diameter
 greater than $\pi/2$, they have no global spherical convexity constant.
 The constant $\lambda=\Lambda-2\Einf$ is the one given by the transfer from
@@ -111,7 +114,8 @@ functional contains $\tfrac12\SHK^2$. To pass between them we repeatedly use
  G(z)=\tfrac12\arccos^2z,\qquad
  G(y)-G(x)\le-(y-x)\quad(0\le x\le y\le1),
 \end{equation}
-since $G'(z)=-\arccos(z)/\sqrt{1-z^2}\le-1$. In particular $G$ is
+since $G'(z)=-\arccos(z)/\sqrt{1-z^2}\le-1$ for $0\le z<1$ and $G$ is
+continuous at $1$. In particular $G$ is
 decreasing. Note that $\tfrac12\SHK^2=G(\cos\SHK)$.
 \label{shk:ss-growth}
 
@@ -217,7 +221,9 @@ $\sfE(\nu^t)-\sfE(\mu_1)\le\omega(1-t^2)n/M_t$, and $(1+t)/M_t\to2$.
 \end{proof}
 
 \subsection{Exhaustion}\label{shk:ss-tight}
-On each $\Om_R$, Corollary~\ref{tr:global} and Theorem~\ref{cp:main} give the
+In this subsection the hypotheses of Theorem~\ref{shk:main} are in force,
+in particular the condition of Theorem~\ref{prelim:LMS} with constant
+$\Lambda$. On each $\Om_R$, Corollary~\ref{tr:global} and Theorem~\ref{cp:main} give the
 flow $S^R$ on $\calP(\OmR)$, with the common constant
 $\lambda=\Lambda-2\Einf$.
 Tightness and the Cauchy estimate follow as in Section~\ref{sec:hk-unbdd}.
@@ -236,7 +242,7 @@ $\rho\ge2R_0$ and every $R\ge\max\{R_0,R_{\min}\}$,
 
 \begin{proof}
 For regular initial data, Proposition~\ref{cp:density-shk} preserves positive
-upper and lower density bounds. With $21\tau\omega\le1$,
+upper and lower density bounds. With $21\tau\omega\le1$ and $\tau\le T$,
 Lemma~\ref{shk:growth} gives $q\le k:=(1-3\tau\omega)^{-1}$ and
 $k^{2n}\le K_{T,\omega}:=\ee^{7\omega T}$ for $n\tau\le T$.
 All masses equal $1$ and
@@ -248,11 +254,13 @@ only $q\le k$ and transport below $\pi/2$, and iterate to obtain
  \int\varphi\dd\mu_n\le K_{T,\omega}\int\varphi\dd\mu_0
  +\tfrac\pi2\operatorname{Lip}(\varphi)K_{T,\omega}^2\sqrt{T\omega}.
 \end{equation}
-Theorem~\ref{cp:main}\ref{cp:it-mm} passes the estimate to the flow, and
+Theorem~\ref{cp:main}\ref{cp:it-mm} passes the estimate to the flow
+$($for $0<t\le T$ use the steps $\tau=t/m$, $m\to\infty$, for which $t$ is a
+node$)$, and
 Lemma~\ref{cp:recovery} with contraction removes the regularity assumption.
 A cutoff zero on $B_{\rho/2}$, one outside $B_\rho$, with Lipschitz constant
-$2/\rho$, proves the result (for example with
-$C_1=2\pi K_{T,\omega}^2\sqrt{T\omega}$).
+$2/\rho$, proves the result with
+$C_1=\pi K_{T,\omega}^2\sqrt{T\omega}$.
 \end{proof}
 
 For the comparison of the flows on two balls the truncated observer is the
@@ -271,12 +279,17 @@ $C_2=C_2(T,\lambda,\omega)$ and $R_1=R_1(T,\omega,R_0)\ge2R_0$ such that
 \end{proposition}
 
 \begin{proof}
-Let $\eps=C_1/R\le1/2$ and use the normalised restriction $P=\tilde P_R$.
+Put $R_1:=\max\{2R_0,2C_1,1\}$ with $C_1$ from
+Proposition~\ref{shk:tight}, and let $R'>R\ge\max\{R_1,R_{\min}\}$. By
+Proposition~\ref{shk:tight} with $\rho=R\ge2R_0$ the mass of
+$S^{R'}_s\nu_0$ outside $B_R$ is at most $\eps:=C_1/R\le1/2$ for $s\le T$.
+Use the normalised restriction $P=\tilde P_R$.
 Lemma~\ref{prelim:trunc} supplies the two bounds on $\tilde P_R$ required
 in Lemma~\ref{hk:comparison}: \eqref{prelim:eq-truncSHK} with
 $\delta=\pi/2$ and \eqref{prelim:eq-truncEs} with $K=\omega$. The energies
 lie in an interval of length $D=\omega$ by \eqref{prelim:eq-energybounds}.
-Taking $N=\lceil R^{1/3}\rceil$ proves the claim.
+Taking $N=\lceil R^{1/3}\rceil$, and using $R\ge1$ for
+$N^2\eps\le4C_1R^{-1/3}$, proves the claim.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{shk:main}]\label{shk:ss-limit}
@@ -325,7 +338,7 @@ Theorem~\ref{sub:resolvent}.
 \begin{lemma}[Normalised far cut]\label{shk:farcut}
 Let $\nu_0,\nu\in\calP(\Om)$ and $\rho>0$, and put
 $F=\Om\setminus B_{\rho+\pi/2}$, $\eps=\nu_0(\Om\setminus B_\rho)$,
-$a=\nu(F)$ and $I=\cos\SHK(\nu_0,\nu)$. Assume $\eps\le a<1$ and let
+$a=\nu(F)$ and $I=\cos\SHK(\nu_0,\nu)$. Assume $a<1$ and let
 $\nu'=\nu|_{F^c}/(1-a)$. Then
 \begin{equation}\label{shk:eq-farcut}
  \cos\SHK(\nu_0,\nu')\ge\frac{I-\sqrt{a\eps}}{\sqrt{1-a}} .
@@ -434,8 +447,8 @@ easier than on the cone: the energy varies by at most $\omega$ on
 $\calP(\Om)$, so the difference between the energy and its Moreau envelope
 is bounded by $\omega$ and no preparation of the initial data is needed.
 
-\begin{theorem}\label{shk:mm}
-Under Theorem~\ref{shk:main}, let $\lambda_0=\min\{\lambda,0\}$.
+\begin{theorem}[Exact minimizing movements]\label{shk:mm}
+Under the hypotheses of Theorem~\ref{shk:main}, let $\lambda_0=\min\{\lambda,0\}$.
 If $0<\tau<1$, $3\tau\omega<1$ and $-12\lambda_0\tau\le1$, exact schemes
 exist from every probability measure and satisfy
 Theorem~\ref{prelim:MS-error}(a) with distance SHK and constant $\lambda_0$.
