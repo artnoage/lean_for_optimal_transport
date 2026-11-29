@@ -40,7 +40,8 @@ theorem cos_dist_eq_integral_match (h : AdmissiblePlan μ.toHKMeasure ν.toHKMea
 
 /-- The selected mass determines the mass of the varied measure exactly.
 For every positive factor up to one we construct its normalized probability,
-prove its domination, and obtain both (132.4) and (132.5). -/
+prove its domination, and obtain the mass formula in `shk:eq-comp` and the cosine
+bound in `shk:eq-Gamma`. — codex -/
 theorem targetRadius_normalization (h : AdmissiblePlan μ.toHKMeasure ν.toHKMeasure P)
     (hopt : halfConePlanCost P = hkCostInf μ.toHKMeasure ν.toHKMeasure)
     {A : Set (PhysicalCone X × PhysicalCone X)} (hA : MeasurableSet A) :

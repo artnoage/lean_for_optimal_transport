@@ -193,4 +193,4 @@ The work rests on the papers of M. Liero, A. Mielke and G. Savaré on the Hellin
 distance, of M. Muratori and G. Savaré on evolution variational inequalities, and on my papers
 with A. Mielke; full references are in the paper.
 
-Source revision of the private development: `8de5b78`.
+Source revision of the private development: `8880015`.
