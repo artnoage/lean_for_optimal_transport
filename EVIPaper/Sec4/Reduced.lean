@@ -10,8 +10,8 @@ public import EVIPaper.Sec2.Energy
 /-!
 # Section 4.1: the reduced form of the LMS condition (`ex:reduced`)
 
-Paper: `sec-examples.tex`, `ex:eq-ARQ`, `ex:eq-F`, `ex:eq-B`, Proposition `ex:reduced`,
-`ex:eq-three`, `ex:eq-hess`.
+Definition `prelim:matrix` in `sec-prelim.tex` gives `ex:eq-ARQ`, `ex:eq-F`, and `ex:eq-B`.
+Proposition `ex:reduced` and its proof in `sec-examples.tex` give `ex:eq-three` and `ex:eq-hess`.
 
 A twice differentiable density is given by three functions `E E1 E2 : ℝ → ℝ` with
 `HasDerivAt E (E1 u) u` and `HasDerivAt E1 (E2 u) u` for `u > 0`.

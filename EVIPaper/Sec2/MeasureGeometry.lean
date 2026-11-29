@@ -125,7 +125,8 @@ theorem Sec2.prelim_eq_mass_measures {γ : ℝ → HKMeasure X} (hγ : IsGeodesi
   | inr h =>
     exact SHKMeasure.sphere.prelim_eq_mass hγ ht
 
-/-- The SHK truncation estimate (2.32) for every measurable set of positive retained mass. -/
+/-- The SHK truncation estimate `prelim:eq-truncSHK` for any measurable set
+of positive retained mass. -/
 theorem Sec2.prelim_eq_truncSHK (ν : SHKMeasure X) {s : Set X} (hs : MeasurableSet s)
     (htail : (ν.toProbabilityMeasure : Measure X) sᶜ < 1) :
     let ε := ((ν.toProbabilityMeasure : Measure X) sᶜ).toReal

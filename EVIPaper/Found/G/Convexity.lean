@@ -46,8 +46,8 @@ wording of Definition `prelim:convexity`(a).
   inequality `prelim:eq-convex`
 * `IsLamConvexBetween φ lam S` — `λ`-convex along every geodesic joining two points of `S`
 * `StronglyGeodesicallyConvex` (b), `WeaklyGeodesicallyConvex` (c),
-  `StronglyGeodesicallySemiconvex`, `WeaklyGeodesicallySemiconvex` (d),
-  `sublevel`, `SemiconvexOnSublevels` (e)
+  `StronglyGeodesicallySemiconvex`, `WeaklyGeodesicallySemiconvex` (d)
+* `sublevel`, `SemiconvexOnSublevels` — the convexity clause of Section 8's hypothesis (SL)
 * `prelim_rem_convexity_i_strong_weak`: strong ⇒ weak in a geodesic space
 * `prelim_rem_convexity_i_endpoint_iff`: strong convexity ⇔ the endpoint inequality
   `prelim:eq-convex` along every geodesic
@@ -179,8 +179,8 @@ def StronglyGeodesicallySemiconvex (φ : X → EReal) : Prop :=
 def WeaklyGeodesicallySemiconvex (φ : X → EReal) : Prop :=
   ∃ lam : ℝ, WeaklyGeodesicallyConvex φ lam
 
-/-- **Definition `prelim:convexity`(e).**  Semiconvex on sublevels: for every `c` there is
-`λ_c` such that `φ` is `λ_c`-convex along every geodesic joining two points of `{φ ≤ c}`. -/
+/-- For every level `c`, some `λ_c` gives convexity along every geodesic between points of
+`{φ ≤ c}`. This is the convexity clause of Section 8's hypothesis (SL), `sub:SL`. -/
 def SemiconvexOnSublevels (φ : X → EReal) : Prop :=
   ∀ c : ℝ, ∃ lam : ℝ, IsLamConvexBetween φ lam (sublevel φ c)
 

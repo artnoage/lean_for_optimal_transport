@@ -61,9 +61,9 @@ Let $\phi:\calX\to(-\infty,\infty]$ and $\lambda\in\R$.
 equivalent to (a) along every geodesic, because restrictions of geodesics
 are geodesics; for a single geodesic, (a) is the stronger requirement.
 
-(ii) Weak convexity is the notion called ``geodesically $\lambda$-convex''
-in \cite[Def.~5.6(A)]{LaM22}; the same definition calls (b) ``strongly
-$\lambda$-convex''. The notion of \cite{AGS05} asks only for the endpoint
+(ii) Weak convexity is the notion called ``$\kappa$-convex on $A$'' in
+\cite[Def.~5.6(A)]{LaM22}, taken with $A=\dom\phi$; the same definition
+calls (b) ``strongly $\kappa$-convex on $A$''. The notion of \cite{AGS05} asks only for the endpoint
 inequality \eqref{prelim:eq-convex} along one geodesic for each pair, which
 is formally weaker still. Assumption~A of \cite{LaM22} asks for
 weak convexity, while its abstract generation theorem
@@ -157,7 +157,7 @@ This is a complete geodesic metric, bounded by $\pi/2$, with
  =r_0^2+r_1^2-2r_0r_1\cos\SHK(\nu_0,\nu_1).
 \end{equation}
 Normalising an HK geodesic between distinct probabilities and reparametrising
-it gives an SHK geodesic; every SHK geodesic arises this way.
+it gives an SHK geodesic; every nonconstant SHK geodesic arises this way.
 In particular SHK metrises narrow convergence, and $\calP(X)$ is compact.
 \end{proposition}
 The two-sided comparison of $\HK$ and $\SHK$ is not taken from
@@ -228,8 +228,9 @@ where the mass goes and $q_i^2$ is the factor by which it grows on the way.
 
 \begin{lemma}[Transport--growth, {\cite[(2.17), Cor.~3.5]{LMS23}}]
 \label{prelim:tg}
-If $\mu_i=(\bfT_i)\pfw(q_i^2\eta)$ for Borel maps on a Polish space and
-$q_i\in L^2(\eta)$, then
+Let $\eta$ be a finite Borel measure on a Polish space $Y$, and let
+$\bfT_i:Y\to\Om$ and $q_i:Y\to\R$ be Borel with $q_i\in L^2(\eta)$,
+$i=0,1$. If $\mu_i=(\bfT_i)\pfw(q_i^2\eta)$, then
 \begin{equation}\label{prelim:eq-tg-upper}
  \HK^2(\mu_0,\mu_1)\le
  \int\big[q_0^2+q_1^2-2q_0q_1\cospi|\bfT_0-\bfT_1|\big]\dd\eta.
@@ -259,9 +260,8 @@ cosine}.
 Bound \eqref{prelim:eq-tg-split} follows from \eqref{prelim:eq-tg-upper},
 applied to each piece with $\eta=\alpha_i$, the identity map and the factor
 $1$ on the source side, and from the subadditivity
-\eqref{prelim:eq-subadd}. For the optimal pair, the no-distant-target
-hypothesis of the cited Monge theorem holds because $\supp\mu_0=X$ when
-$\mu_1\ne0$. For $\mu_1=0$, take $q=0$ and $\bfT=\mathrm{id}_X$;
+\eqref{prelim:eq-subadd}. For the optimal pair and $\mu_1\ne0$, the no-distant-target
+hypothesis of the cited Monge theorem holds because $\supp\mu_0=X$. For $\mu_1=0$, take $q=0$ and $\bfT=\mathrm{id}_X$;
 then \eqref{prelim:eq-tg-opt} follows from $\HK^2(\mu_0,0)=\mu_0(X)$.
 
 \subsection{Internal energies and the LMS criterion}\label{prelim:ss-energy}
@@ -386,7 +386,7 @@ For twice differentiable $E$ the condition \eqref{prelim:eq-LMScond} is a
 condition on a $2\times2$ matrix. We define this matrix here, because
 Sections~\ref{sec:transfer} and~\ref{sec:examples} both use it.
 \begin{definition}[Matrix form of the criterion]\label{prelim:matrix}
-Let $E\in C^2((0,\infty))$ and $\lambda\in\R$. For $u>0$ we write
+Let $d\ge1$, $E\in C^2((0,\infty))$ and $\lambda\in\R$. For $u>0$ we write
 \begin{equation}\label{ex:eq-ARQ}
  A(u)=u^2E''(u),\qquad R(u)=uE'(u)-E(u),\qquad Q(u)=d\,A(u)-(d-1)\,R(u),
 \end{equation}
@@ -402,7 +402,7 @@ and we denote by $B_\lambda(u)$ the symmetric matrix
 \end{equation}
 in which $A$, $R$ and $E'$ are evaluated at $u$.
 \end{definition}
-Proposition~\ref{ex:reduced} shows that, for
+Proposition~\ref{ex:reduced} shows that, for $d\ge1$ and
 $E\in C([0,\infty))\cap C^2((0,\infty))$ with $E(0)=0$, the condition
 \eqref{prelim:eq-LMScond} holds if and only if $B_\lambda(u)$ is positive
 semidefinite for all $u>0$ and, when $d\ge2$, $R\ge0$. For $\lambda=0$ the
@@ -438,8 +438,9 @@ $\sfd(S_tu,S_tv)\le\ee^{-\lambda t}\sfd(u,v)$ for all $u,v\in D$ and
 $t\ge0$.
 \end{definition}
 \begin{proposition}[{\cite[Thms.~3.3, 3.5]{MuS20}}]\label{prelim:EVIprop}
-A curve $u$ with $t\mapsto\phi(u(t))$ and $t\mapsto\sfd^2(u(t),w)$ locally
-integrable is an $\EVI_\lambda$ solution if and only if, for every
+A curve $u:(0,\infty)\to\calX$ for which $t\mapsto\phi(u(t))$ and, for
+every $w\in\dom\phi$, $t\mapsto\sfd^2(u(t),w)$ are locally integrable
+on $(0,\infty)$ is an $\EVI_\lambda$ solution if and only if, for every
 $w\in\dom\phi$,
 \begin{equation}\label{prelim:eq-intEVI}
  \tfrac12\sfd^2(u(t),w)-\tfrac12\sfd^2(u(s),w)
@@ -466,6 +467,23 @@ and positive-time energy monotonicity, then $s\downarrow0$. Taking $w=u_0$
 in that estimate gives $\phi(u(t))\le\phi(u_0)$ when the latter is finite;
 this conclusion does not follow from lower semicontinuity alone.
 The results cited from \cite{MuS20} use the numbering of arXiv:1810.03939v1.
+
+The cited characterisation is stated for curves with values in
+$\overline{\dom\phi}$. A curve as in Proposition~\ref{prelim:EVIprop}
+that satisfies \eqref{prelim:eq-intEVI} has this property. Fix $s>0$ and
+$w_*\in\dom\phi$, and put
+$p(r)=|\phi(u(r))|+|\lambda|\,\sfd^2(u(r),w_*)$, which is finite for almost
+every $r$ and locally integrable. There are times $r_n\uparrow s$ with
+$\phi(u(r_n))<\infty$ and $(s-r_n)\,p(r_n)\to0$, since otherwise
+$p(r)\ge\delta/(s-r)$ for some $\delta>0$ and almost every $r$ in a left
+neighbourhood of $s$. Inequality \eqref{prelim:eq-intEVI} on $[r_n,s]$ with
+the observer $u(r_n)$, together with
+$\sfd^2(u(r),u(r_n))\le2\sfd^2(u(r),w_*)+2\sfd^2(u(r_n),w_*)$, gives
+\[
+ \tfrac12\sfd^2(u(s),u(r_n))\le(s-r_n)\,p(r_n)+\int_{r_n}^sp(r)\dd r
+ \longrightarrow0 ,
+\]
+so $u(s)\in\overline{\dom\phi}$.
 
 \begin{definition}[Exact minimizing movements]\label{prelim:MM}
 An MM scheme with step $\tau>0$ is
@@ -529,9 +547,9 @@ Let $\lambda\le0$ and $t_\tau=\lceil t/\tau\rceil\tau$.
 \item \emph{Exact schemes.}
 Let $(\calX,\sfd)$ be a geodesic metric space. Suppose $\phi$ is weakly
 geodesically $\lambda$-convex, an $\EVI_\lambda$ flow $(S_t)$
-with the same $\lambda$ exists on $D=\overline{\dom\phi}$, and exact steps
-exist. Let $u_0\in D$ and $U^0\in\dom\phi$. For $t>0$, $0<\tau<1$,
-$-12\lambda\tau\le1$ and
+with the same $\lambda$ exists on $D=\overline{\dom\phi}$. Let $u_0\in D$ and
+$U^0\in\dom\phi$, let $0<\tau<1$ with $-12\lambda\tau\le1$, and let
+$(U^n)$ be an exact scheme from $U^0$ with step $\tau$. For $t>0$ and
 $\sigma=\int_0^{3\sqrt{\tau t_\tau}}\ee^{\lambda r}\dd r$,
 \begin{align}
  \sfd(S_tu_0,\bar U_\tau(t))
@@ -546,8 +564,9 @@ $\sigma=\int_0^{3\sqrt{\tau t_\tau}}\ee^{\lambda r}\dd r$,
 The second estimate is asserted when $\slope\phi(U^0)<\infty$.
 At $t=0$ we have the identity
 $\sfd(S_0u_0,\overline U_\tau(0))=\sfd(u_0,U^0)$.
-For $U^0=u_0\in\dom\phi$,
-the first tends to zero locally uniformly in time. The same is true for
+For $U^0=u_0\in\dom\phi$, provided exact schemes exist for all small
+$\tau$, the first tends to zero locally uniformly in time as
+$\tau\downarrow0$. The same is true for
 geodesic interpolants.
 \item\label{prelim:MS-regular} \emph{Regular data.}
 Let $(\calX,\sfd)$ be a metric space, let an $\EVI_\lambda$ flow $(S_t)$
@@ -621,18 +640,19 @@ change from the original probability to the renormalised one is controlled
 by the oscillation $\omega$ of $E'$.
 
 \begin{lemma}[Truncation]\label{prelim:trunc}
-Put $P_R\mu=\mu|_{\bar B_R}$. For finite $\ezero$,
+Put $P_R\mu=\mu|_{\bar B_R}$. Then, the energy bound for finite $\ezero$,
 \begin{equation}\label{prelim:eq-truncHK}
  \HK^2(\mu,P_R\mu)\le\mu(\Om\setminus\bar B_R),\qquad
  \sfE(P_R\mu)\le\sfE(\mu)+\ezero^-\mu(\Om\setminus\bar B_R).
 \end{equation}
-Finite-energy measures are recovered in distance and energy by $P_R$.
+For finite $\ezero$, finite-energy measures are recovered in distance
+and energy by $P_R$ as $R\to\infty$.
 For probabilities, if $\eps=\nu(\Om\setminus\bar B_R)<1$, set
 $\tilde P_R\nu=P_R\nu/(1-\eps)$. Then
 \begin{equation}\label{prelim:eq-truncSHK}
  \SHK(\nu,\tilde P_R\nu)\le\arcsin\sqrt\eps\le\tfrac\pi2\sqrt\eps.
 \end{equation}
-If $-\infty<\ezero\le E'\le\Einf<\infty$ and $\omega=\Einf-\ezero$, then
+If $-\infty<\ezero$ and $\Einf<\infty$, with $\omega=\Einf-\ezero$, then
 \begin{equation}\label{prelim:eq-truncEs}
  \sfE(\tilde P_R\nu)\le\sfE(\nu)+\omega\eps.
 \end{equation}

@@ -13,7 +13,7 @@ public import EVIPaper.Found.G.Geodesic
 # Section 2.2 (abstract part): metric cones
 
 Paper: `sec-prelim.tex`, Proposition `prelim:cone`, identities `prelim:eq-HKSHK`,
-`prelim:eq-mass`, and the formula of Lemma `prelim:normalise`.
+`prelim:eq-mass`, and the normalization identity `prelim:eq-normalise` after `prelim:cone`.
 
 ## The interface `MetricCone P C`
 
@@ -304,7 +304,7 @@ theorem dist_le_mul_dist_unit (ν₀ ν₁ : P) (h : dist ν₀ ν₁ ≤ π / 2
   rw [K.dist_unit_eq_two_sin]
   exact le_pi_div_mul_two_sin dist_nonneg h
 
-/-- **Lemma `prelim:normalise`, formula `prelim:eq-normalise`, in the cone.**
+/-- **Normalization identity `prelim:eq-normalise` after Proposition `prelim:cone`.**
 For a unit point `ν₀` and a point at radius `r > 0` over `ν`
 (for measures: `μ = r² ν`, `M = r²`, `ν = μ/M`):
 `cos SHK(ν₀, ν) = (1 + r² - HK²(ν₀, μ)) / (2 r)`. -/

@@ -345,8 +345,8 @@ theorem radius_sq [Nonempty P] (μ : M) : S.toMetricCone.radius μ ^ 2 = H.mass 
   show dist μ (H.scale 0 (S.toM _)) ^ 2 = H.mass μ
   rw [H.scale_zero, H.dist_sq_zero]
 
-/-- **Lemma `prelim:normalise`, formula `prelim:eq-normalise`.**  For a probability `ν₀`
-and a measure `μ` of mass `M > 0` whose normalisation `μ/M` is the probability `ν`:
+/-- **Normalization identity `prelim:eq-normalise` after Proposition `prelim:cone`.**
+For a probability `ν₀` and a measure `μ` of mass `M > 0` with normalisation `ν = μ/M`,
 `cos SHK(ν₀, μ/M) = (1 + M - HK²(ν₀, μ)) / (2 √M)`. -/
 theorem prelim_normalise (ν₀ ν : P) {μ : M} (hμ : 0 < H.mass μ)
     (hν : S.toM ν = H.normalise μ) :

@@ -96,8 +96,8 @@ namespace SL
 
 variable {φ : X → EReal} {lamc g : ℝ → ℝ}
 
-/-- (SL) implies semiconvexity on sublevels in the sense of Definition
-`prelim:convexity`(e). -/
+/-- The convexity clause of hypothesis (SL), Definition `sub:SL`, gives semiconvexity on
+sublevels with constant `lamc c` at level `c`. -/
 theorem semiconvexOnSublevels (h : SL φ lamc g) : SemiconvexOnSublevels φ :=
   fun c => ⟨lamc c, h.convex c⟩
 

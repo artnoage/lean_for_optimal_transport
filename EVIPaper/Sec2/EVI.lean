@@ -466,10 +466,9 @@ end MM
 Added with the Section 6 layer (the paper's Section 2 states it; Lemma `hk:comparison` is
 its first user).  `expWeight lam h` is `M_λ(h) = ∫_0^h e^{-λr} dr`, and
 `ExpEVIInequality φ lam u w s t` is the inequality `prelim:eq-expEVI`.  The inequality is
-**proved** from the integrated form `prelim:eq-intEVI` and monotonicity of the energy along
-the curve (`expEVI_of_evi`: integrating factor, as the paper indicates after the
-proposition); monotonicity of the energy itself is \cite[Thm. 3.5]{MuS20} and is not
-proved in this development. -/
+proved from the integrated form `prelim:eq-intEVI` and energy monotonicity by the integrating
+factor in `expEVI_of_evi`. In `Sec2/MS/Energy.lean`, `IsEVISolutionOn.energy_antitone`
+proves energy monotonicity for EVI solutions as in Muratori–Savaré, Theorem 3.5. -/
 
 section ExpEVI
 
