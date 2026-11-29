@@ -24,9 +24,13 @@ $(\calM(\Om),\HK)$ is transferred to the sphere $(\calP(\Om),\SHK)$. It needs
 no compactness, so it is stated on a closed convex domain $\Om$, bounded or
 not, under the standing assumptions of Definition~\ref{prelim:energy}. The
 second half (Sections~\ref{tr:ss-negpowers}--\ref{tr:ss-rigidity}) concerns
-negative powers and obstructions; there the domain is a compact convex set
-$X$ with nonempty interior and $d\ge1$, as stated at the beginning of
-Sections~\ref{tr:ss-negpowers} and~\ref{tr:ss-unique}. Strong and weak geodesic
+negative powers and obstructions, with $d\ge1$. The uniqueness of geodesics
+between far-apart measures and the necessary condition
+(Lemma~\ref{tr:geo-unique}, Corollary~\ref{tr:geo-unique-shk} and
+Theorem~\ref{tr:necessary}) are again stated on a closed convex domain
+$\Om$, bounded or not; for the negative powers the domain is a compact
+convex set $X$ with nonempty interior. Each subsection says which case it
+treats. Strong and weak geodesic
 convexity are used in the sense of Definition~\ref{prelim:convexity}: all
 positive results are for strong convexity, and all obstructions already hold
 for weak convexity.
@@ -394,10 +398,14 @@ with unbounded radial derivative could be convex on the sphere for some
 other reason cannot be decided from the cone: we have to exhibit geodesics
 on the sphere along which the convexity inequality fails.
 
-From here to the end of the section $d\ge1$ and $X$ is compact and convex
-with nonempty interior. Compactness is not essential for the uniqueness lemma, but the
-obstructions are statements about a fixed domain of diameter larger than
-$\pi/2$, and they are used for the compact-domain theory.
+In this subsection and the next, $d\ge1$ and $\Om\subset\R^d$ is closed
+and convex with nonempty interior, bounded or not. No compactness is used:
+the proofs rest on Corollary~\ref{prelim:far}, the cone formulation
+\eqref{prelim:eq-coneOT}, the scaling identity, the existence of geodesics
+and Lemma~\ref{tr:lift}, all of which hold on such a domain. The results
+are used on compact domains in Sections~\ref{sec:examples}
+and~\ref{sec:compact} and on unbounded ones in
+Sections~\ref{sec:shk-unbdd} and~\ref{sec:sublevel}.
 
 The remaining results of this section are obstructions, and they concern weak
 geodesic convexity, where convexity is required along one geodesic only. They
@@ -411,11 +419,11 @@ through Corollary~\ref{prelim:far}, and the transport formulation on the
 cone \eqref{prelim:eq-coneOT}.
 
 \begin{lemma}[Far-apart supports]\label{tr:geo-unique}
-Let $\mu_0,\mu_1\in\calM(X)\setminus\{0\}$ with supports $S_0,S_1$ and
+Let $\mu_0,\mu_1\in\calM(\Om)\setminus\{0\}$ with supports $S_0,S_1$ and
 \[
  L:=\operatorname{dist}(S_0,S_1)>\pi/2 .
 \]
-Then $\HK^2(\mu_0,\mu_1)=\mu_0(X)+\mu_1(X)$, and the only $\HK$ geodesic from
+Then $\HK^2(\mu_0,\mu_1)=\mu_0(\Om)+\mu_1(\Om)$, and the only $\HK$ geodesic from
 $\mu_0$ to $\mu_1$ is
 \begin{equation}\label{tr:eq-reaction}
  \mu(s)=(1{-}s)^2\mu_0+s^2\mu_1,\qquad s\in[0,1].
@@ -432,7 +440,7 @@ $S_0\cup S_1$, and its two parts are multiples of $\mu_0$ and $\mu_1$
 (Step~5).
 
 \begin{proof}
-Write $m_i=\mu_i(X)>0$ and
+Write $m_i=\mu_i(\Om)>0$ and
 $c_i(x)=\cospi(\operatorname{dist}(x,S_i))\in[0,1]$, $i=0,1$.
 
 \emph{Step 1 (distance).} The measure $\mu_0$ is concentrated on $S_0$,
@@ -443,7 +451,7 @@ $\HK^2(\mu_0,\mu_1)=\HK^2(\mu_0,0)+\mu_1(S_1)=m_0+m_1=:D^2$.
 
 \emph{Step 2 (a trigonometric inequality).} We claim that
 \begin{equation}\label{tr:eq-cc}
- c_0^2+c_1^2\le1\ \text{ on }X,\qquad\text{with equality exactly on }
+ c_0^2+c_1^2\le1\ \text{ on }\Om,\qquad\text{with equality exactly on }
  S_0\cup S_1 .
 \end{equation}
 On $S_0$ we have $c_0=1$ and $c_1=0$, and symmetrically on $S_1$. If one of
@@ -459,9 +467,9 @@ Thus $\cos(a+b)<0$ and $\cos(a-b)>0$, and
 (If $L\ge\pi$ this case does not occur.)
 
 \emph{Step 3 (a lower bound for the distance to an arbitrary measure).} For
-every $\mu\in\calM(X)$, with $m=\mu(X)$, and $i\in\{0,1\}$,
+every $\mu\in\calM(\Om)$, with $m=\mu(\Om)$, and $i\in\{0,1\}$,
 \begin{equation}\label{tr:eq-lower}
- \HK^2(\mu_i,\mu)\ge m_i+m-2\sqrt{m_i}\,\Big(\int_Xc_i^2\dd\mu\Big)^{1/2}.
+ \HK^2(\mu_i,\mu)\ge m_i+m-2\sqrt{m_i}\,\Big(\int_\Om c_i^2\dd\mu\Big)^{1/2}.
 \end{equation}
 Indeed, let $\Pi$ be admissible in \eqref{prelim:eq-coneOT} for the pair
 $(\mu_i,\mu)$, with coordinates $([x_i,r_i],[x,r])$. The constraint for
@@ -471,7 +479,7 @@ $\cospi(|x_i-x|)\le c_i(x)$. By the Cauchy--Schwarz inequality,
 \begin{align*}
  \int r_ir\cospi(|x_i-x|)\dd\Pi&\le\int r_irc_i(x)\dd\Pi\\
  &\le\Big(\int r_i^2\dd\Pi\Big)^{1/2}\Big(\int r^2c_i(x)^2\dd\Pi\Big)^{1/2}
- =\sqrt{m_i}\,\Big(\int_Xc_i^2\dd\mu\Big)^{1/2}.
+ =\sqrt{m_i}\,\Big(\int_\Om c_i^2\dd\mu\Big)^{1/2}.
 \end{align*}
 Since $\int r_i^2\dd\Pi=m_i$ and $\int r^2\dd\Pi=m$, the cost of $\Pi$ is
 bounded from below by the right-hand side of \eqref{tr:eq-lower}; taking the
@@ -479,9 +487,9 @@ minimum over $\Pi$ proves \eqref{tr:eq-lower}.
 
 \emph{Step 4 (equality).} Let $(\mu(s))_{s\in[0,1]}$ be an arbitrary $\HK$
 geodesic from $\mu_0$ to $\mu_1$, fix $s\in(0,1)$, and write $\mu=\mu(s)$,
-$m=\mu(X)$,
+$m=\mu(\Om)$,
 \[
- p=\int_Xc_0^2\dd\mu,\qquad r=\int_Xc_1^2\dd\mu,\qquad
+ p=\int_\Om c_0^2\dd\mu,\qquad r=\int_\Om c_1^2\dd\mu,\qquad
  \Theta:=m-p-r\ge0,
 \]
 the inequality being \eqref{tr:eq-cc}. By \eqref{tr:eq-lower} and
@@ -503,16 +511,16 @@ All three terms are nonnegative, hence
 and both inequalities in \eqref{tr:eq-two} are equalities.
 
 \emph{Step 5 (identification).} By \eqref{tr:eq-forced},
-$\int_X(1-c_0^2-c_1^2)\dd\mu=0$. The integrand is nonnegative and, by
+$\int_\Om(1-c_0^2-c_1^2)\dd\mu=0$. The integrand is nonnegative and, by
 \eqref{tr:eq-cc}, positive outside $S_0\cup S_1$; hence $\mu$ is concentrated
 on $S_0\cup S_1$. Put $\alpha=\mu|_{S_0}$ and $\beta=\mu|_{S_1}$, so that
-$\mu=\alpha+\beta$, $\alpha(X)=p>0$ and $\beta(X)=r>0$.
+$\mu=\alpha+\beta$, $\alpha(\Om)=p>0$ and $\beta(\Om)=r>0$.
 As in Step~1, Corollary~\ref{prelim:far} with $F=S_1$, now applied to the
 pair $(\mu_0,\mu)$, gives
 \begin{equation}\label{tr:eq-split}
  \HK^2(\mu_0,\alpha+\beta)=\HK^2(\mu_0,\alpha)+r ,
 \end{equation}
-because $\mu|_{X\setminus S_1}=\alpha$ and $\mu(S_1)=r$. From the first equality in
+because $\mu|_{\Om\setminus S_1}=\alpha$ and $\mu(S_1)=r$. From the first equality in
 \eqref{tr:eq-two}, \eqref{tr:eq-forced} and \eqref{tr:eq-split},
 \[
  \HK^2(\mu_0,\alpha)=m_0+p-2\sqrt{m_0p}=\big(\sqrt{m_0}-\sqrt p\big)^2 .
@@ -526,13 +534,13 @@ gives
 Since $m_0p>0$, the two probability measures coincide, that is,
 $\alpha=\frac p{m_0}\mu_0=(1{-}s)^2\mu_0$. The same argument at the other
 endpoint gives $\beta=s^2\mu_1$. Hence $\mu(s)$ is given by
-\eqref{tr:eq-reaction} for every $s\in(0,1)$. Since $(\calM(X),\HK)$ is a
+\eqref{tr:eq-reaction} for every $s\in(0,1)$. Since $(\calM(\Om),\HK)$ is a
 geodesic space, a geodesic from $\mu_0$ to $\mu_1$ exists, and it is
 \eqref{tr:eq-reaction}.
 \end{proof}
 
 \begin{corollary}\label{tr:geo-unique-shk}
-Let $\nu_0,\nu_1\in\calP(X)$ have supports at distance larger than $\pi/2$.
+Let $\nu_0,\nu_1\in\calP(\Om)$ have supports at distance larger than $\pi/2$.
 Then we have $\SHK(\nu_0,\nu_1)=\pi/2$, and the only $\SHK$ geodesic from $\nu_0$ to
 $\nu_1$ is, parametrised by arclength $\theta=\frac\pi2t\in[0,\pi/2]$,
 \begin{equation}\label{tr:eq-reaction-shk}
@@ -557,7 +565,7 @@ As $\theta(s)$ runs through $[0,\pi/2]$, this is \eqref{tr:eq-reaction-shk}.
 
 \begin{remark}[The strict inequality is needed]\label{tr:rem-strict}
 In Lemma~\ref{tr:geo-unique} the hypothesis $L>\pi/2$ cannot be replaced by
-$L\ge\pi/2$. If $x_0,x_1\in X$ with $|x_0-x_1|=\pi/2$, then both
+$L\ge\pi/2$. If $x_0,x_1\in\Om$ with $|x_0-x_1|=\pi/2$, then both
 \eqref{tr:eq-reaction-shk} with $\nu_i=\delta_{x_i}$ and the moving Dirac
 measure $\theta\mapsto\delta_{x(\theta)}$, where $x(\theta)$ traverses the
 segment from $x_0$ to $x_1$ with unit speed, are $\SHK$ geodesics from
@@ -580,9 +588,9 @@ and $\lambda$-convexity bounds it from below by $\frac\lambda2\theta^2$.
 Since $h$ can be taken arbitrarily large, $E'$ has to be bounded.
 
 \begin{theorem}[Necessary condition]\label{tr:necessary}
-Assume $\diam X>\pi/2$. Let $E:[0,\infty)\to\R$ be convex with $E(0)=0$ and
+Assume $\diam\Om>\pi/2$. Let $E:[0,\infty)\to\R$ be convex with $E(0)=0$ and
 finite right derivative $\ezero=E'_+(0)$ at $0$. If $\sfE$ is weakly
-geodesically $\lambda$-convex on $(\calP(X),\SHK)$ for some $\lambda\in\R$,
+geodesically $\lambda$-convex on $(\calP(\Om),\SHK)$ for some $\lambda\in\R$,
 then $\Einf<\infty$, that is, $E'$ is bounded, and
 \begin{equation}\label{tr:eq-necessary}
  \lambda\le2\,(\ezero-\Einf)\le0 .
@@ -595,8 +603,8 @@ differentiability is assumed, and
 $\Einf=\lim_{h\to\infty}E'_-(h)=\lim_{h\to\infty}E(h)/h$.
 
 \begin{proof}
-\emph{Step 1 (test measures).} Since $\diam X>\pi/2$ and the interior of $X$
-is dense in $X$, there are closed balls $U,V$ contained in the interior of $X$
+\emph{Step 1 (test measures).} Since $\diam\Om>\pi/2$ and the interior of $\Om$
+is dense in $\Om$, there are closed balls $U,V$ contained in the interior of $\Om$
 with $\operatorname{dist}(U,V)>\pi/2$. Put $k=1/|V|$, and for $h>1/|U|$ let
 $A_h\subset U$ be a ball of volume $1/h$. The probability measures
 \[
@@ -605,7 +613,8 @@ $A_h\subset U$ be a ball of volume $1/h$. The probability measures
 have finite energy and supports at distance larger than $\pi/2$. By
 Corollary~\ref{tr:geo-unique-shk} the only $\SHK$ geodesic between them is
 \eqref{tr:eq-reaction-shk}, and since $E(0)=0$ and the supports are disjoint,
-its energy is
+its energy, which is defined on $\calP(\Om)$ by
+Definition~\ref{prelim:energy} because $\ezero$ is finite, is
 \begin{equation}\label{tr:eq-profile}
  g(\theta):=\sfE(\nu_\theta)=\frac{E(h\cos^2\theta)}h+\frac{E(k\sin^2\theta)}k,
  \qquad\theta\in[0,\pi/2].
@@ -640,20 +649,8 @@ Letting $h\to\infty$ gives $\Einf\le\ezero-\lambda/2<\infty$ and
 $\ezero$ and $\Einf$; if $\Einf=\ezero$, then $E$ is linear.
 \end{proof}
 
-\begin{remark}[Unbounded domains]\label{tr:rem-unbounded}
-Lemma~\ref{tr:geo-unique}, Corollary~\ref{tr:geo-unique-shk} and
-Theorem~\ref{tr:necessary} remain true, with the same proofs, when $X$ is
-replaced by a closed convex set $\Om\subset\R^d$ with nonempty interior,
-bounded or not, and $\diam\Om>\pi/2$ in the theorem. The proofs use
-Corollary~\ref{prelim:far}, the cone formulation
-\eqref{prelim:eq-coneOT}, the scaling identity, the existence of geodesics
-and Lemma~\ref{tr:lift}, all of which are available on $\Om$; the test
-measures of Theorem~\ref{tr:necessary} are supported in two closed balls
-in the interior of $\Om$, and since $\ezero$ is finite the energy is
-defined on $\calP(\Om)$ by Definition~\ref{prelim:energy}. This is the
-form in which the theorem is used in Sections~\ref{sec:shk-unbdd}
-and~\ref{sec:sublevel}.
-\end{remark}
+In the rest of this section $X$ again denotes a compact convex set with
+nonempty interior, and the theorem is applied with $\Om=X$.
 
 Together with the criterion on the cone and the transfer, the theorem
 gives the form in which all examples of Section~\ref{sec:examples} are
@@ -735,6 +732,7 @@ nothing, so that the midpoint defect of the energy can be compared with
 $\lambda$.
 
 \begin{theorem}[Rigidity for negative powers]\label{tr:rigidity}
+Let $X\subset\R^d$, $d\ge1$, be compact and convex with nonempty interior.
 Assume $\diam X>\pi/2$ and let $0<q<1$. The following are equivalent:
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item $\sfE_q$ is weakly geodesically $\lambda$-convex on $(\calP(X),\SHK)$
