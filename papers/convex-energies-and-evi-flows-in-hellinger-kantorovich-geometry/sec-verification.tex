@@ -11,11 +11,136 @@ that uses one is proved for every object satisfying it. Such a theorem is
 not a formal proof of the corresponding theorem of the paper. The second
 part proves facts about actual measures and
 constructs instances of the interfaces; it is described in the
-subsection ``Formalised for measures'' below, and where the two
-descriptions differ, that subsection is the current one. The development
+subsection ``Formalised for measures'' below, and when a result is
+formalised both relative to interfaces and for measures, that subsection
+gives the statement for measures. The development
 is organised in layers; a layer imports only Mathlib, earlier layers and,
 without cycles, files of its own layer, which is checked mechanically. It has no unproved statements and no axioms
 beyond the three standard ones of Lean with classical logic.
+
+\emph{Where each result is described.} The following list names, for each
+numbered result of the paper that is discussed in this appendix, the
+subsections and paragraphs below that treat it.
+\begin{itemize}[leftmargin=2em,itemsep=0pt]
+\item Definition~\ref{prelim:convexity}, Remark~\ref{prelim:rem-convexity},
+  Lemma~\ref{prelim:envelope}, Proposition~\ref{prelim:EVIprop},
+  Theorems~\ref{prelim:MS-error} and~\ref{prelim:MS-convex}: ``Proved
+  without interface'', Section~\ref{sec:prelim}.
+\item Definition~\ref{prelim:LET}: the opening of ``Formalised for
+  measures''.
+\item Proposition~\ref{prelim:HKfacts}: ``The metric''.
+\item Proposition~\ref{prelim:cone}: ``Geodesics in the spherical
+  space''.
+\item Remark~\ref{prelim:rem-dependence}: ``Interfaces''.
+\item Lemma~\ref{prelim:tg}: ``Transport--growth''.
+\item Lemmas~\ref{prelim:dominated} and~\ref{shk:energy}: ``The
+  energy''.
+\item Lemma~\ref{prelim:trunc}: ``Interfaces''; ``The energy''.
+\item Lemma~\ref{prelim:lsc}: ``Lower semicontinuity''.
+\item Theorem~\ref{prelim:LMS}: ``Interfaces''; ``Theorem~\ref{prelim:LMS},
+  sufficiency''; ``Theorem~\ref{prelim:LMS}, sufficiency: the parts of the
+  proof in \cite{LMS23}''; ``Theorem~\ref{prelim:LMS}, converse, and
+  Theorem~\ref{nc:LMS-pointwise}''.
+\item Theorem~\ref{nc:LMS-pointwise}: ``Theorem~\ref{prelim:LMS}, converse,
+  and Theorem~\ref{nc:LMS-pointwise}''.
+\item Lemma~\ref{prelim:normalise}: ``The metric''; ``The energy''.
+\item Lemma~\ref{prelim:split}, Corollary~\ref{prelim:far},
+  Remark~\ref{shk:farcut-sharp}: ``Far cuts''.
+\item Lemma~\ref{shk:farcut}: ``Interfaces''; ``Far cuts''.
+\item Lemma~\ref{tr:planar}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}.
+\item Theorem~\ref{tr:T1}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; the opening of
+  ``Formalised for measures''.
+\item Lemma~\ref{tr:lift}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Geodesics in the
+  spherical space''.
+\item Corollary~\ref{tr:global}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Lower
+  semicontinuity''.
+\item Theorem~\ref{tr:powers}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Sums of powers:
+  convexity on sublevels''; ``Consequences for measures''.
+\item Proposition~\ref{tr:negpowers}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Consequences for
+  measures''.
+\item Lemma~\ref{tr:geo-unique}, Corollary~\ref{tr:geo-unique-shk},
+  Remark~\ref{tr:rem-strict}: ``Geodesics between separated measures''.
+\item Theorem~\ref{tr:necessary}, Remark~\ref{tr:rem-consequences}: ``The
+  necessary condition''.
+\item Corollary~\ref{tr:consequences}: ``The necessary condition'';
+  ``Consequences for measures''.
+\item Theorem~\ref{tr:rigidity}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Rigidity''.
+\item Proposition~\ref{nc:engine}, Lemmas~\ref{nc:shk-asymp}
+  and~\ref{nc:dilution}: ``Rigidity''.
+\item Propositions~\ref{ex:reduced} and~\ref{ex:Cd}: ``Proved without
+  interface'', Sections~\ref{sec:transfer} and~\ref{sec:examples};
+  ``Computer algebra''.
+\item Proposition~\ref{ex:counter}, Lemma~\ref{ex:stieltjes},
+  Remark~\ref{ex:rem-counter}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}.
+\item Theorems~\ref{ex:d2}, \ref{ex:Kd} and~\ref{ex:shifted},
+  Proposition~\ref{ex:d1}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Consequences for
+  measures''.
+\item Theorem~\ref{ex:bernstein}, Proposition~\ref{ex:mixture}:
+  ``Consequences for measures''.
+\item Proposition~\ref{ex:kernel}: ``Consequences for measures'';
+  ``Computer algebra''.
+\item Example~\ref{ex:ex-d2}: ``Proved without interface'',
+  Sections~\ref{sec:transfer} and~\ref{sec:examples}; ``Consequences for
+  measures''.
+\item Example~\ref{ex:ex-bern}: ``Consequences for measures''.
+\item Lemmas~\ref{cp:deriv}, \ref{cp:euler} and~\ref{cp:error},
+  Proposition~\ref{cp:approxEVI}, Remark~\ref{cp:rem-dini},
+  Theorem~\ref{cp:abstract}, Remarks~\ref{cp:rem-abstract}
+  and~\ref{cp:rem-local}, Corollary~\ref{cp:strong},
+  Example~\ref{cp:ex-error}: ``Proved without interface'',
+  Section~\ref{sec:compact}.
+\item Lemma~\ref{cp:nouphill}: ``No transport towards higher density''.
+\item Proposition~\ref{cp:density-hk}: ``Density bounds for $\HK$''.
+\item Proposition~\ref{cp:density-shk}: ``Density bounds for $\SHK$''.
+\item Remark~\ref{cp:rem-sharp}: the end of ``Density bounds for $\SHK$''.
+\item Proposition~\ref{cp:semiconc}: ``Interfaces''; ``Semiconcavity and the local angle
+  condition''.
+\item Lemma~\ref{cp:exist}: ``Minimisers on compact domains''.
+\item Lemma~\ref{cp:recovery}: ``Interfaces''; ``Recovery''.
+\item Lemma~\ref{cp:invariance}: ``Interfaces''; ``Invariant sets''.
+\item Theorem~\ref{cp:main}: ``Interfaces''; ``Minimisers on compact
+  domains''; ``Flows on compact domains''.
+\item Corollary~\ref{cp:weakstrong}: ``Interfaces''; ``Flows on compact
+  domains''.
+\item Theorem~\ref{hk:main}: ``Proved without interface'',
+  Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel}; ``Interfaces''; ``Flows
+  on unbounded domains''.
+\item Theorems~\ref{hk:mm}, \ref{shk:main} and~\ref{shk:mm}:
+  ``Interfaces''; ``Flows on unbounded domains''.
+\item Lemmas~\ref{hk:growth} and~\ref{shk:growth}: ``Proved without
+  interface'', Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel}; ``Growth in
+  one step''.
+\item Lemma~\ref{sub:growth}: ``Growth in one step''.
+\item Propositions~\ref{hk:tight} and~\ref{shk:tight}: ``Interfaces'';
+  ``Uniform bounds on bounded domains''.
+\item Lemma~\ref{hk:comparison}: ``Proved without interface'',
+  Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel}.
+\item Propositions~\ref{hk:cauchy} and~\ref{shk:cauchy}: ``Interfaces''.
+\item Lemma~\ref{hk:minimiser}: ``Interfaces''; ``Minimisers on unbounded
+  domains''.
+\item Lemma~\ref{shk:minimiser}, Theorem~\ref{sub:resolvent}: ``Minimisers
+  on unbounded domains''.
+\item Definition~\ref{sub:def-sol}: ``Flows on subdomains''.
+\item Lemma~\ref{sub:restrict}, Theorem~\ref{sub:abstract}: ``Proved
+  without interface'', Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel};
+  ``Regularity on sublevels''.
+\item Theorem~\ref{sub:mm}: ``Proved without interface'',
+  Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel}.
+\item The estimate \eqref{sub:eq-cut}: ``Interfaces''; ``Truncation for power energies''.
+\item Theorem~\ref{sub:powers-compact}: ``Interfaces''; ``Sums of powers:
+  the flow''.
+\item Theorem~\ref{sub:linear-extension},
+  Corollary~\ref{sub:powers-measure-data}: ``Extension to measure data''.
+\end{itemize}
 
 \subsection*{Proved without interface}
 
@@ -65,19 +190,12 @@ identity and its affine equality case are formalised. The nonsmooth convex Lipsc
 is formalised in a derivative-free form: the scalar condition is equivalent
 to convexity of $G$ and a lower bound on its secant slopes, and the
 constants on $\HK$ and $\SHK$ are expressed through the infimum and the
-supremum of these slopes. Example~\ref{ex:ex-d2}(b) is formalised on the
-actual measure spaces, with the sharpness of its constant on $\SHK$ on
-compact convex domains with nonempty interior and diameter greater than
-$\pi/2$. Example~\ref{ex:ex-bern}(b), (c) and (d) are formalised for
-the printed densities on the actual measure spaces, in every dimension
-$d\ge1$: the constants on $\HK$ and on $\SHK$, the effect of a drift, and
-the sharpness of the constant on $\SHK$ on compact convex domains with
-nonempty interior and diameter greater than $\pi/2$. For
+supremum of these slopes. For
 Proposition~\ref{ex:counter}, the limit $F_{-2q}(u)\to-\infty$ at
 $q=(d-1)/d$ and the interval of failing exponents are formalised for every
 $d\ge3$, together with the explicit formula and the negative value in
 $d=3$. For Proposition~\ref{tr:negpowers}, the abstract
-certificate proves the endpoint-energy maximum bound and the corresponding
+argument gives the endpoint-energy maximum bound and the corresponding
 convexity constant along a geodesic; its application to the actual
 negative-power energies and their sublevels is given under ``Consequences
 for measures'' below.
@@ -122,14 +240,14 @@ Remark~\ref{prelim:rem-dependence} are derived.
 (b) \emph{The criterion of \cite{LMS23}}: the implication from
 \eqref{prelim:eq-LMScond} to $\lambda$-convexity of the functional on
 measures (Theorem~\ref{prelim:LMS}), with its lower semicontinuity. This
-implication is now itself formalised for the functional
-\eqref{prelim:eq-energy}, along every given geodesic (see ``Sums of
-powers'' below), and so is the lower semicontinuity. The statements of
+implication is itself formalised for the functional
+\eqref{prelim:eq-energy}, along every given geodesic (see
+``Theorem~\ref{prelim:LMS}, sufficiency'' below), and so is the lower semicontinuity. The statements of
 Sections~\ref{sec:transfer} and~\ref{sec:examples} that need only this
 criterion have been combined with its proof (see ``Consequences for
 measures'' below); so have the existence theorems of
 Sections~\ref{sec:compact}--\ref{sec:sublevel} (see ``Flows on unbounded
-domains'' and ``Sums of powers'' below).
+domains'' and ``Sums of powers: the flow'' below).
 (c) \emph{Radial growth of internal energies}: the bound
 $\sfE(r^2\nu)\le\sfE(s^2\nu)+\Einf(r^2-s^2)$, $0<s\le r$, from the proof
 of Corollary~\ref{tr:global}, and its analogues for sums of powers in the
@@ -145,8 +263,10 @@ inequality \eqref{prelim:eq-farcut}; tightness
 and, in Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel}, the flows on the
 bounded domains $\OmR$.
 
-Relative to (a)--(c), the constants on $\HK$ and on $\SHK$ are derived for
-the classes with certificates just listed. Relative to (a)--(d), the
+For the densities of Section~\ref{sec:examples} for which the scalar LMS
+condition was proved above under ``Proved without interface'', (a)--(c)
+give the stated convexity constants on $\HK$ and $\SHK$ under the
+respective transfer hypotheses. Relative to (a)--(d), the
 remaining steps are formalised for Lemma~\ref{cp:invariance},
 Theorem~\ref{cp:main}, Corollary~\ref{cp:weakstrong},
 Theorems~\ref{hk:main} and~\ref{shk:main} with
@@ -154,13 +274,13 @@ Propositions~\ref{hk:cauchy} and~\ref{shk:cauchy},
 Lemmas~\ref{hk:minimiser} and~\ref{shk:farcut}, Theorems~\ref{hk:mm}
 and~\ref{shk:mm} as estimates of order $\tau^{1/4}$, and
 Theorem~\ref{sub:powers-compact}, whose regularity assertion follows from
-its assertion (i) as described under ``Regularity on sublevels''. For
+its assertion (i) as described under ``Regularity on sublevels''.
 Proposition~\ref{cp:semiconc}, Lemma~\ref{cp:invariance},
 Theorem~\ref{cp:main}, Corollary~\ref{cp:weakstrong},
 Theorems~\ref{hk:main}, \ref{hk:mm}, \ref{shk:main}, \ref{shk:mm}
-and~\ref{sub:powers-compact} the interfaces are no longer needed: they
-are formalised for measures, as described under ``Consequences for
-measures'' below.
+and~\ref{sub:powers-compact} are also formalised for measures with no
+interface; the results for actual measures and their hypotheses are
+described under ``Formalised for measures'' below.
 
 \subsection*{Scope of the first part}
 
@@ -171,11 +291,7 @@ and~\ref{shk:farcut-sharp}, are formalised. The abstract
 treatment of Sections~\ref{sec:hk-unbdd} and~\ref{sec:shk-unbdd} takes the
 inequalities for competitors as hypotheses and does not use
 transport--growth pairs; Lemma~\ref{prelim:tg} itself is formalised in
-full (see ``Transport--growth'' below). That the relaxed energy \eqref{prelim:eq-energy} satisfies
-interface (b) is proved for measures (see ``Sums of powers'' below), and
-the convexity statements of Sections~\ref{sec:transfer}
-and~\ref{sec:examples} are combined with that proof (``Consequences for
-measures'' below), and so are the existence theorems.
+full (see ``Transport--growth'' below).
 
 \subsection*{Formalised for measures}
 
@@ -191,6 +307,17 @@ Definition~\ref{prelim:LET}; both infima are attained: a finite
 plan attains the minimum in \eqref{prelim:eq-LET}, and a probability
 measure on the product of the two cones attains the minimum in
 \eqref{prelim:eq-coneOT}.
+
+Theorem~\ref{tr:T1} is formally proved for measures by applying the
+abstract cone theorem to the cone of finite measures over the
+probabilities. Theorems~\ref{tr:necessary}, \ref{tr:powers},
+\ref{ex:Kd} and~\ref{ex:shifted} and Corollary~\ref{tr:global} are also
+formalised for measures under their printed hypotheses.
+Theorem~\ref{ex:d2} is formalised under its printed hypotheses.
+So is Theorem~\ref{ex:bernstein}. The measure-level existence and convergence
+results include Theorem~\ref{cp:main}, Corollary~\ref{cp:weakstrong} and
+Theorems~\ref{hk:main}, \ref{hk:mm}, \ref{shk:main}, \ref{shk:mm} and
+\ref{sub:powers-compact}, in the form described below.
 
 \emph{The metric.} This distance is a metric on finite measures, and
 \eqref{prelim:eq-SHK} defines a metric on probability measures. The
@@ -224,6 +351,55 @@ $\sigma$-finite, and the statements about the energy carry the hypothesis
 under which its negative part is finite, that is, $\ezero>-\infty$ or a
 finite reference measure.
 
+\emph{Lower semicontinuity.} Lemma~\ref{prelim:lsc} is formalised in full
+for the relaxed energy \eqref{prelim:eq-energy}, in both of its cases:
+for a finite reference measure $m$ and every convex $E$ with $E(0)=0$ that is
+continuous at $0$, including $\ezero=-\infty$; and for a reference measure
+that is finite on closed balls and finite $\ezero$. The energy is lower
+semicontinuous for narrow convergence of finite measures on a metric space,
+and for $\HK$ and $\SHK$ on a complete separable one. The formal proof does
+not use \cite[Thm.~2.34]{AFP00}: after subtracting an affine minorant, the
+energy is written as a supremum of functionals
+$\mu\mapsto\int\varphi\dd\mu+\int\psi\dd m$ with $\varphi,\psi$ bounded
+and continuous, and an infinite reference measure is reached by continuous
+cut-off functions. Only the forward implication, from convergence in $\HK$
+or $\SHK$ to narrow convergence, enters. With it,
+Corollary~\ref{tr:global} is formalised for the relaxed energy on measures
+in both cases.
+
+\emph{Transport--growth.} The two upper bounds of Lemma~\ref{prelim:tg}
+are formalised: \eqref{prelim:eq-tg-upper} for a finite source measure on
+any measurable space, measurable maps and square-integrable factors, with
+target a separable metric space, and the split-source bound
+\eqref{prelim:eq-tg-split} for finitely many pieces. For the optimal pair
+\eqref{prelim:eq-tg-opt}, the step from optimal potentials to the maps is
+formalised, on a separable real Hilbert space and for every $\tau>0$, under
+a regularity hypothesis: let $(\varphi_0,\varphi_1)$ be an optimal pair of
+Borel potentials for $\mu_0,\mu_1$, and let $D$ be a Borel set such that
+$\varphi_0$ is finite near every point of $D$ and differentiable there, and
+such that $D$ carries the part of $\mu_0$ on the points of its support at
+distance less than $\pi/2$ from the support of $\mu_1$. Then the minimiser
+of \eqref{prelim:eq-LET} is unique and concentrated on the graph of
+$\bfT(x)=x+\boldsymbol{\arctan}(\tau\nabla\varphi_0(x))$, where
+$\boldsymbol{\arctan}(0)=0$ and
+$\boldsymbol{\arctan}(v)=\arctan(|v|)\,v/|v|$ for $v\ne0$. If moreover
+$\mu_1$ gives no mass to the points of its support at distance at least
+$\pi/2$ from the support of $\mu_0$, then $\bfT$ and
+$q=\ee^{2\tau\varphi_0}\sqrt{1+\tau^2|\nabla\varphi_0|^2}$ on $D$, extended by
+$\bfT(x)=x$ and $q=0$, satisfy \eqref{prelim:eq-tg-opt}, and every pair
+satisfying \eqref{prelim:eq-tg-opt} has the same $q$ $\mu_0$-almost
+everywhere and the same $\bfT$ $\mu_0$-almost everywhere on $\{q>0\}$. The
+existence statement \eqref{prelim:eq-tg-opt} of the lemma is formalised as
+stated, with no interface: for a compact convex set $X$ with nonempty
+interior in a finite-dimensional real inner product space, $\mu_0$ with a
+density positive almost everywhere on $X$ and any finite $\mu_1$ on $X$,
+there are Borel maps $\bfT:X\to X$ and $q:X\to[0,\infty)$ satisfying
+\eqref{prelim:eq-tg-opt}, where $\HK$ is the distance of $\calM(X)$; the
+case $\mu_1=0$ is included. The regularity hypothesis is obtained there
+from a Lipschitz optimal potential and Rademacher's theorem. The
+second-order regularity of optimal potentials of \cite{LMS23} is not
+formalised and is not used.
+
 \emph{Far cuts.} The far-cut inequality \eqref{prelim:eq-farcut} and the
 identity \eqref{prelim:eq-far}. The objective \eqref{prelim:eq-LET} is
 defined for finite plans, and for every plan of finite objective the
@@ -240,54 +416,37 @@ hypothesis. Further, Lemma~\ref{shk:farcut} with its
 strictness statement, in the form of an equivalence; and the optimality
 of the constant in Remark~\ref{shk:farcut-sharp}.
 
-\emph{Geodesics between separated measures.} For measures carried by two
-sets at distance at least $\pi/2$: the values
-$\HK^2(\mu_0,\mu_1)=\mu_0(X)+\mu_1(X)$ and $\SHK(\nu_0,\nu_1)=\pi/2$ of
-Lemma~\ref{tr:geo-unique} and Corollary~\ref{tr:geo-unique-shk}, and that
-the curves \eqref{tr:eq-reaction} and \eqref{tr:eq-reaction-shk} are
-geodesics; and, for two Dirac masses at the endpoints of a geodesic of the
-base of length exactly $\pi/2$, the two different geodesics of
-Remark~\ref{tr:rem-strict}. If every point of the support of one measure
-is at distance larger than $\pi/2$ from every point of the support of the
-other, the curves \eqref{tr:eq-reaction} and \eqref{tr:eq-reaction-shk}
-are the only geodesics; this gives Lemma~\ref{tr:geo-unique} and
-Corollary~\ref{tr:geo-unique-shk} in full. Lemma~\ref{tr:geo-unique}
-also holds when one of the two finite measures is zero.
+\emph{Theorem~\ref{prelim:LMS}, sufficiency.} The sufficiency
+part of Theorem~\ref{prelim:LMS} itself is formalised, in the following
+form. Let $\Om\subset\R^d$, $d\ge1$, be closed, let $E:[0,\infty)\to\R$ be
+convex and continuous at $0$ with $E(0)=0$, and suppose that $\Om$ has
+finite Lebesgue measure or that $\ezero>-\infty$. If
+\eqref{prelim:eq-LMScond} holds with a constant $\lambda\in\R$, then for
+every constant-speed geodesic $(\mu_t)_{t\in[0,1]}$ of $(\calM(\Om),\HK)$
+with $\sfE(\mu_0)<\infty$ and $\sfE(\mu_1)<\infty$,
+\[
+  \sfE(\mu_t)\le(1-t)\sfE(\mu_0)+t\,\sfE(\mu_1)
+    -\frac\lambda2\,t(1-t)\,\HK^2(\mu_0,\mu_1),\qquad t\in[0,1],
+\]
+where $\sfE$ is \eqref{prelim:eq-energy} with its singular term and $\HK$
+is built from the Euclidean distance restricted to $\Om$. Convexity of
+$\Om$ and a nonempty interior are not used; measures with a singular part,
+a zero endpoint and $\Einf=+\infty$ are included. The statement concerns
+given geodesics; that any two finite measures are joined by a geodesic is
+formalised when $\Om$ is closed and convex, as stated above. The formal proof follows \cite[Theorem~7.2]{LMS23} up to the
+density formula; it then bounds the energy per unit mass, $E(c)/c$ on the
+absolutely continuous part and $\Einf$ on the singular part, at
+$\mu_t$-almost every point $x$ by the convex combination of its values at
+the two endpoints of the characteristic through $x$, weighted by the
+squared growth factors $q_{t\to0}(x)^2$ and $q_{t\to1}(x)^2$, minus
+$\frac\lambda2t(1-t)$ times the squared speed
+$4\xi_t(x)^2+|\nabla\xi_t(x)|^2$, and integrates against $\mu_t$; it does
+not treat the absolutely continuous and the
+singular part of the geodesic as two separate geodesics, as that proof
+does.
 
-\emph{The necessary condition.} Theorem~\ref{tr:necessary} is formalised
-in full, for the relaxed energy \eqref{prelim:eq-energy} and the metric
-$\SHK$ on the probability measures, with a Haar measure as reference, over
-a compact convex set with nonempty interior and diameter larger than
-$\pi/2$ in a finite-dimensional normed space, and over a closed set with
-nonempty interior in a finite-dimensional real inner-product space of
-positive dimension: for $E$ convex with $E(0)=0$ and
-finite $\ezero=E'_+(0)$, weak geodesic $\lambda$-convexity
-implies $\Einf<\infty$, the bound \eqref{tr:eq-necessary}, and $E(c)=\ezero
-c$ if $\lambda=0$. With it, the assertion of
-Corollary~\ref{tr:consequences}(iii) that no constant larger than
-$2(\ezero-\Einf)$ is possible is formalised. The three examples of
-Remark~\ref{tr:rem-consequences} are formalised on the compact convex
-domains just described: no
-$\lambda\in\R$ is possible for $E(c)=c^m$ with $m>1$, for $E(c)=c\log c$,
-and for $E(c)=-c^q$ with $\frac12<q<1$, together with the bound
-$\lambda\le-2mh^{m-1}$ and the two expansions printed there; for
-$0<q\le\frac12$ the profile \eqref{tr:eq-profile} is convex, so these test
-geodesics give no obstruction.
-
-\emph{Sums of powers.} For $E(c)=\sum_i\alpha_ic^{p_i}$ with $\alpha_i\ge0$,
-$p_i\ge1$ and at least one term with $\alpha_i>0$, $p_i>1$, the relaxed
-energy is identified with the functional of Theorem~\ref{tr:powers} (the
-integral on absolutely continuous measures, $+\infty$ otherwise), and the
-two bounds used in its proof are formalised for measures: $\sfE(a\mu)\le
-a^p\sfE(\mu)$ for $a\ge1$, and the radial derivative at a probability
-measure of finite energy exists as a right limit and equals
-$2\sum_ip_i\alpha_i\int\rho^{p_i}\le2p\,\sfE$. The scalar condition of
-Theorem~\ref{prelim:LMS} with $\lambda=0$ is proved for these densities in
-every dimension. Both conclusions of Theorem~\ref{tr:powers} then follow
-for measures, by the lower semicontinuity below and the sufficiency part of
-Theorem~\ref{prelim:LMS}, which is formalised separately (end of this
-paragraph); the combined statement is given under ``Consequences for
-measures''. Of its proof in \cite{LMS23}, the
+\emph{Theorem~\ref{prelim:LMS}, sufficiency: the parts of the proof in
+\cite{LMS23}.} Of the proof of the sufficiency part in \cite{LMS23}, the
 scalar step is formalised, for every real-valued density satisfying the condition of
 Theorem~\ref{prelim:LMS} and with no smoothness assumed: along twice
 differentiable positive curves $(\rho,\gamma)$ obeying the curvature
@@ -302,7 +461,7 @@ $\Xi_s$ with the common Lipschitz
 gradient, the base maps $\bfT_{s\to t}$, the radius factors $q_{s\to t}$ and
 the spatial Jacobians $\delta_s(t,x)=\det\mathrm{D}\bfT_{s\to t}(x)$, the derivative
 being taken within $\Xi_s$, as in \cite[Sect.~4]{LMS23} with the corrections
-recorded during the formalisation; for each $s$ there is one Borel set
+listed in Appendix~\ref{sec:errata}; for each $s$ there is one Borel set
 $D\subseteq\Xi_s$ with $\Leb(\Xi_s\setminus D)=0$ such that, for every $x\in D$,
 the curvature conditions \cite[(5.12)]{LMS23} hold at every $t\in(0,1)$ and,
 for every $m>0$, the function
@@ -407,34 +566,10 @@ $b_t=(\bfT_{s\to t})\pfw(q_{s\to t}^2\mu_s^\perp)$, $t\in[0,1]$, are
 constant-speed $\HK$ geodesics; $\mu_t=a_t+b_t$ and $b_t\perp\Leb$ for
 every $t\in[0,1]$; and for $0<t<1$, $a_t\ll\Leb$, so that $a_t$ and $b_t$
 are the absolutely continuous and the singular part of $\mu_t$. Absolute
-continuity of $a_0$ and $a_1$ is not asserted. Finally the sufficiency
-part of Theorem~\ref{prelim:LMS} itself is formalised, in the following
-form. Let $\Om\subset\R^d$, $d\ge1$, be closed, let $E:[0,\infty)\to\R$ be
-convex and continuous at $0$ with $E(0)=0$, and suppose that $\Om$ has
-finite Lebesgue measure or that $\ezero>-\infty$. If
-\eqref{prelim:eq-LMScond} holds with a constant $\lambda\in\R$, then for
-every constant-speed geodesic $(\mu_t)_{t\in[0,1]}$ of $(\calM(\Om),\HK)$
-with $\sfE(\mu_0)<\infty$ and $\sfE(\mu_1)<\infty$,
-\[
-  \sfE(\mu_t)\le(1-t)\sfE(\mu_0)+t\,\sfE(\mu_1)
-    -\frac\lambda2\,t(1-t)\,\HK^2(\mu_0,\mu_1),\qquad t\in[0,1],
-\]
-where $\sfE$ is \eqref{prelim:eq-energy} with its singular term and $\HK$
-is built from the Euclidean distance restricted to $\Om$. Convexity of
-$\Om$ and a nonempty interior are not used; measures with a singular part,
-a zero endpoint and $\Einf=+\infty$ are included. The statement concerns
-given geodesics; that any two finite measures are joined by a geodesic is
-formalised when $\Om$ is closed and convex, as stated above. The formal proof follows \cite[Theorem~7.2]{LMS23} up to the
-density formula; it then bounds the energy per unit mass, $E(c)/c$ on the
-absolutely continuous part and $\Einf$ on the singular part, at
-$\mu_t$-almost every point $x$ by the convex combination of its values at
-the two endpoints of the characteristic through $x$, weighted by the
-squared growth factors $q_{t\to0}(x)^2$ and $q_{t\to1}(x)^2$, minus
-$\frac\lambda2t(1-t)$ times the squared speed
-$4\xi_t(x)^2+|\nabla\xi_t(x)|^2$, and integrates against $\mu_t$; it does
-not treat the absolutely continuous and the
-singular part of the geodesic as two separate geodesics, as that proof
-does.
+continuity of $a_0$ and $a_1$ is not asserted.
+
+\emph{Theorem~\ref{prelim:LMS}, converse, and
+Theorem~\ref{nc:LMS-pointwise}.}
 Lean also proves the converse of Theorem~\ref{prelim:LMS} under its stated
 hypotheses in every dimension. For $d\ge1$, the isotropic test of
 Appendix~\ref{nc:sec-lms} gives $B_\lambda(c)\ge0$ from weak geodesic
@@ -448,18 +583,67 @@ regularity theorem of \cite{LMS23} for general tight optimal pairs of
 potentials, which includes their second-order differentiability almost
 everywhere; neither is used in this paper. The first-order
 differentiability needed for Lemma~\ref{prelim:tg} is formalised (see
-``Transport--growth'' below).
+``Transport--growth'' above).
 
-For Theorem~\ref{tr:rigidity}, Lean proves all three implications on a
-compact convex domain with nonempty interior and diameter greater than
-$\pi/2$, for every $0<q<1$. Outside the range \eqref{tr:eq-qrange},
-the negative midpoint defect at the centre of the test ball remains strictly
-negative after integration. Proposition~\ref{nc:engine} gives the exact
-squared $\HK$ distance and the common midpoint of all $\HK$ geodesics
-after a separated Dirac probability is added. A geodesic witnessing weak
-$\SHK$ convexity would then satisfy the chord inequality at the
-normalisation of that midpoint, contrary to
-Lemmas~\ref{nc:shk-asymp} and~\ref{nc:dilution}.
+\emph{Geodesics between separated measures.} For measures carried by two
+sets at distance at least $\pi/2$: the values
+$\HK^2(\mu_0,\mu_1)=\mu_0(X)+\mu_1(X)$ and $\SHK(\nu_0,\nu_1)=\pi/2$ of
+Lemma~\ref{tr:geo-unique} and Corollary~\ref{tr:geo-unique-shk}, and that
+the curves \eqref{tr:eq-reaction} and \eqref{tr:eq-reaction-shk} are
+geodesics; and, for two Dirac masses at the endpoints of a geodesic of the
+base of length exactly $\pi/2$, the two different geodesics of
+Remark~\ref{tr:rem-strict}. If every point of the support of one measure
+is at distance larger than $\pi/2$ from every point of the support of the
+other, the curves \eqref{tr:eq-reaction} and \eqref{tr:eq-reaction-shk}
+are the only geodesics; this gives Lemma~\ref{tr:geo-unique} and
+Corollary~\ref{tr:geo-unique-shk} in full. Lemma~\ref{tr:geo-unique}
+also holds when one of the two finite measures is zero.
+
+\emph{Geodesics in the spherical space.} Geodesicity of $(\calM(X),\HK)$
+implies that of $(\calP(X),\SHK)$, in particular for closed convex
+subsets of complete separable normed spaces.
+For distinct probabilities $\nu_0,\nu_1$, the
+geodesics of the two spaces correspond to each other by the
+reparametrisation and rescaling of Proposition~\ref{prelim:cone}.
+This bijection extends to $\HK$ endpoints $r_i^2\nu_i$ for $r_i>0$.
+Normalisation at the reparametrised time recovers the $\SHK$ geodesic \cite[Thm.~2.7]{LaM19}.
+Lean proves Lemma~\ref{tr:lift} in full, including both identities in
+\eqref{tr:eq-lift} at every affine time.
+
+\emph{The necessary condition.} Theorem~\ref{tr:necessary} is formalised
+in full, for the relaxed energy \eqref{prelim:eq-energy} and the metric
+$\SHK$ on the probability measures, with a Haar measure as reference, over
+a compact convex set with nonempty interior and diameter larger than
+$\pi/2$ in a finite-dimensional normed space, and over a closed set with
+nonempty interior in a finite-dimensional real inner-product space of
+positive dimension: for $E$ convex with $E(0)=0$ and
+finite $\ezero=E'_+(0)$, weak geodesic $\lambda$-convexity
+implies $\Einf<\infty$, the bound \eqref{tr:eq-necessary}, and $E(c)=\ezero
+c$ if $\lambda=0$. With it, the assertion of
+Corollary~\ref{tr:consequences}(iii) that no constant larger than
+$2(\ezero-\Einf)$ is possible is formalised. The three examples of
+Remark~\ref{tr:rem-consequences} are formalised on the compact convex
+domains just described: no
+$\lambda\in\R$ is possible for $E(c)=c^m$ with $m>1$, for $E(c)=c\log c$,
+and for $E(c)=-c^q$ with $\frac12<q<1$, together with the bound
+$\lambda\le-2mh^{m-1}$ and the two expansions printed there; for
+$0<q\le\frac12$ the profile \eqref{tr:eq-profile} is convex, so these test
+geodesics give no obstruction.
+
+\emph{Sums of powers: convexity on sublevels.} For $E(c)=\sum_i\alpha_ic^{p_i}$ with $\alpha_i\ge0$,
+$p_i\ge1$ and at least one term with $\alpha_i>0$, $p_i>1$, the relaxed
+energy is identified with the functional of Theorem~\ref{tr:powers} (the
+integral on absolutely continuous measures, $+\infty$ otherwise), and the
+two bounds used in its proof are formalised for measures: $\sfE(a\mu)\le
+a^p\sfE(\mu)$ for $a\ge1$, and the radial derivative at a probability
+measure of finite energy exists as a right limit and equals
+$2\sum_ip_i\alpha_i\int\rho^{p_i}\le2p\,\sfE$. The scalar condition of
+Theorem~\ref{prelim:LMS} with $\lambda=0$ is proved for these densities in
+every dimension. Both conclusions of Theorem~\ref{tr:powers} then follow
+for measures, by the lower semicontinuity above and the sufficiency part of
+Theorem~\ref{prelim:LMS}, which is formalised separately (see
+``Theorem~\ref{prelim:LMS}, sufficiency'' above); the combined statement is given under ``Consequences for
+measures''.
 
 \emph{Consequences for measures.} With the sufficiency part of
 Theorem~\ref{prelim:LMS} the following are formal statements about measures
@@ -501,55 +685,25 @@ for $\Om$ of finite Lebesgue measure or $\ezero>-\infty$, as in
 Corollary~\ref{tr:consequences}(i). The derivative limits equal $\inf G'$
 at zero and $\sup G'=\Einf$ at infinity. The stated $\SHK$ constant is
 zero exactly for $E(c)=-\alpha\sqrt{c}+\beta c$, with $\alpha\ge0$.
+Example~\ref{ex:ex-d2}(b) is formalised on the
+actual measure spaces, with the sharpness of its constant on $\SHK$ on
+compact convex domains with nonempty interior and diameter greater than
+$\pi/2$. Example~\ref{ex:ex-bern}(b), (c) and (d) are formalised for
+the printed densities on the actual measure spaces, in every dimension
+$d\ge1$: the constants on $\HK$ and on $\SHK$, the effect of a drift, and
+the sharpness of the constant on $\SHK$ on compact convex domains with
+nonempty interior and diameter greater than $\pi/2$.
 
-\emph{Lower semicontinuity.} Lemma~\ref{prelim:lsc} is formalised in full
-for the relaxed energy \eqref{prelim:eq-energy}, in both of its cases:
-for a finite reference measure $m$ and every convex $E$ with $E(0)=0$ that is
-continuous at $0$, including $\ezero=-\infty$; and for a reference measure
-that is finite on closed balls and finite $\ezero$. The energy is lower
-semicontinuous for narrow convergence of finite measures on a metric space,
-and for $\HK$ and $\SHK$ on a complete separable one. The formal proof does
-not use \cite[Thm.~2.34]{AFP00}: after subtracting an affine minorant, the
-energy is written as a supremum of functionals
-$\mu\mapsto\int\varphi\dd\mu+\int\psi\dd m$ with $\varphi,\psi$ bounded
-and continuous, and an infinite reference measure is reached by continuous
-cut-off functions. Only the forward implication, from convergence in $\HK$
-or $\SHK$ to narrow convergence, enters. With it,
-Corollary~\ref{tr:global} is formalised for the relaxed energy on measures
-in both cases.
-
-\emph{Transport--growth.} The two upper bounds of Lemma~\ref{prelim:tg}
-are formalised: \eqref{prelim:eq-tg-upper} for a finite source measure on
-any measurable space, measurable maps and square-integrable factors, with
-target a separable metric space, and the split-source bound
-\eqref{prelim:eq-tg-split} for finitely many pieces. For the optimal pair
-\eqref{prelim:eq-tg-opt}, the step from optimal potentials to the maps is
-formalised, on a separable real Hilbert space and for every $\tau>0$, under
-a regularity hypothesis: let $(\varphi_0,\varphi_1)$ be an optimal pair of
-Borel potentials for $\mu_0,\mu_1$, and let $D$ be a Borel set such that
-$\varphi_0$ is finite near every point of $D$ and differentiable there, and
-such that $D$ carries the part of $\mu_0$ on the points of its support at
-distance less than $\pi/2$ from the support of $\mu_1$. Then the minimiser
-of \eqref{prelim:eq-LET} is unique and concentrated on the graph of
-$\bfT(x)=x+\boldsymbol{\arctan}(\tau\nabla\varphi_0(x))$, where
-$\boldsymbol{\arctan}(0)=0$ and
-$\boldsymbol{\arctan}(v)=\arctan(|v|)\,v/|v|$ for $v\ne0$. If moreover
-$\mu_1$ gives no mass to the points of its support at distance at least
-$\pi/2$ from the support of $\mu_0$, then $\bfT$ and
-$q=\ee^{2\tau\varphi_0}\sqrt{1+\tau^2|\nabla\varphi_0|^2}$ on $D$, extended by
-$\bfT(x)=x$ and $q=0$, satisfy \eqref{prelim:eq-tg-opt}, and every pair
-satisfying \eqref{prelim:eq-tg-opt} has the same $q$ $\mu_0$-almost
-everywhere and the same $\bfT$ $\mu_0$-almost everywhere on $\{q>0\}$. The
-existence statement \eqref{prelim:eq-tg-opt} of the lemma is formalised as
-stated, with no interface: for a compact convex set $X$ with nonempty
-interior in a finite-dimensional real inner product space, $\mu_0$ with a
-density positive almost everywhere on $X$ and any finite $\mu_1$ on $X$,
-there are Borel maps $\bfT:X\to X$ and $q:X\to[0,\infty)$ satisfying
-\eqref{prelim:eq-tg-opt}, where $\HK$ is the distance of $\calM(X)$; the
-case $\mu_1=0$ is included. The regularity hypothesis is obtained there
-from a Lipschitz optimal potential and Rademacher's theorem. The
-second-order regularity of optimal potentials of \cite{LMS23} is not
-formalised and is not used.
+\emph{Rigidity.} For Theorem~\ref{tr:rigidity}, Lean proves all three implications on a
+compact convex domain with nonempty interior and diameter greater than
+$\pi/2$, for every $0<q<1$. Outside the range \eqref{tr:eq-qrange},
+the negative midpoint defect at the centre of the test ball remains strictly
+negative after integration. Proposition~\ref{nc:engine} gives the exact
+squared $\HK$ distance and the common midpoint of all $\HK$ geodesics
+after a separated Dirac probability is added. A geodesic witnessing weak
+$\SHK$ convexity would then satisfy the chord inequality at the
+normalisation of that midpoint, contrary to
+Lemmas~\ref{nc:shk-asymp} and~\ref{nc:dilution}.
 
 \emph{Minimisers on compact domains.} Lemma~\ref{cp:exist} is formalised
 for measures with no interface, on a compact metric space with a finite
@@ -566,21 +720,6 @@ its convergence assertions are described under ``Flows on compact
 domains'' below. This
 concerns the compact domains of
 Section~\ref{sec:compact} only.
-
-\emph{Minimisers on unbounded domains.} Lemmas~\ref{hk:minimiser}
-and~\ref{shk:minimiser} and Theorem~\ref{sub:resolvent} are formalised for
-measures, on a proper separable metric space with a $\sigma$-finite
-reference measure that is finite on closed balls; this includes every
-closed subset of $\R^d$ with Lebesgue measure, so that convexity and a
-nonempty interior are not needed. For Lemma~\ref{hk:minimiser} the
-hypotheses are those printed, and in addition every minimiser is shown to
-have finite energy, whatever the energy of $\mu_0$. For
-Lemma~\ref{shk:minimiser} they are those printed. For
-Theorem~\ref{sub:resolvent} all four assertions are formalised: $c>0$;
-existence of a minimiser under \eqref{sub:eq-tau}; $\sfE(\mu_1)\le c$ for
-every minimiser; and the existence of the scheme for every choice of the
-minimisers, in the form that every finite sequence of exact steps extends
-to an infinite scheme.
 
 \emph{No transport towards higher density.} Lemma~\ref{cp:nouphill} is
 formalised for measures with no interface, on a complete separable metric
@@ -674,25 +813,6 @@ separately. The inequality $\sfE(v_j)\le\sfE(\mu)$ for the cell averages is
 proved for every finite measure $\mu$, with singular part and with
 $\Einf=\infty$.
 
-\emph{Invariant sets.} Of Lemma~\ref{cp:invariance}, the nestedness of the
-sets $A_j$ and the conditions \ref{cp:A2} and~\ref{cp:A3} are formalised
-for measures with no interface, in $(\calM(X),\HK)$ and in
-$(\calP(X),\SHK)$, on a compact metric space with a finite reference
-measure of full support, under the hypothesis of the lemma that $\sfE$ is
-weakly geodesically $\lambda$-convex in the respective space. For
-\ref{cp:A2} in the HK case the statement is the printed one: with $\tau_*$
-as in the proof, for every $\tau\le\tau_*$, every $n\le\lceil T/\tau\rceil$
-and every choice of minimisers of the first $n$ steps, the $n$-th iterate
-lies in a set $A_j$ whose index depends only on $j_0$, $T$ and the
-constants, and a minimiser of the next step exists; in the SHK case the
-density bounds are preserved for every step size and the cutoff is
-$\min\{1,(2\ell+1)^{-1}\}$. Condition \ref{cp:A3} is the recovery lemma
-above. Condition \ref{cp:A1} follows from Proposition~\ref{cp:semiconc},
-which is formalised for measures (next paragraph), with constants
-$\kappa_j$ that serve for the density classes and for the sets $A_j$; with
-it the lemma is formalised completely, for a compact subset of a
-finite-dimensional Euclidean space.
-
 \emph{Semiconcavity and the local angle condition.}
 Proposition~\ref{cp:semiconc} is formalised for measures with no
 interface. For the concavity assertion of part~\ref{cp:it-semiHK}: for a compact subset $X$ of a finite-dimensional Euclidean
@@ -733,6 +853,25 @@ from zero; it bounds the distance between two geodesics at two small times
 by the cost of the resulting coupling and passes to the limit under the
 integral. For $\SHK$ the inequality is transferred from the cone to its
 base.
+
+\emph{Invariant sets.} Of Lemma~\ref{cp:invariance}, the nestedness of the
+sets $A_j$ and the conditions \ref{cp:A2} and~\ref{cp:A3} are formalised
+for measures with no interface, in $(\calM(X),\HK)$ and in
+$(\calP(X),\SHK)$, on a compact metric space with a finite reference
+measure of full support, under the hypothesis of the lemma that $\sfE$ is
+weakly geodesically $\lambda$-convex in the respective space. For
+\ref{cp:A2} in the HK case the statement is the printed one: with $\tau_*$
+as in the proof, for every $\tau\le\tau_*$, every $n\le\lceil T/\tau\rceil$
+and every choice of minimisers of the first $n$ steps, the $n$-th iterate
+lies in a set $A_j$ whose index depends only on $j_0$, $T$ and the
+constants, and a minimiser of the next step exists; in the SHK case the
+density bounds are preserved for every step size and the cutoff is
+$\min\{1,(2\ell+1)^{-1}\}$. Condition \ref{cp:A3} is the recovery lemma
+above. Condition \ref{cp:A1} follows from Proposition~\ref{cp:semiconc},
+which is formalised for measures (previous paragraph), with constants
+$\kappa_j$ that serve for the density classes and for the sets $A_j$; with
+it the lemma is formalised completely, for a compact subset of a
+finite-dimensional Euclidean space.
 
 \emph{Flows on compact domains.} For a compact subset $X$ of a
 finite-dimensional Euclidean space, a finite reference measure of full
@@ -806,7 +945,8 @@ density between $m$ and $M$ and \eqref{sub:eq-growth} holds, again for
 every optimal plan. The one-step
 inequality \eqref{hk:eq-onestep} is formalised for every optimal plan with
 such a radius bound, with the constant $\pi/(2\sqrt2)$, in $\HK$ and in
-$\SHK$. 
+$\SHK$.
+
 \emph{Uniform bounds on bounded domains.} Proposition~\ref{hk:tight} is
 formalised for measures: for $\Om$ closed and convex, $R$ so large that
 $\OmR$ has nonempty interior, and under \ref{hk:H1} and \ref{hk:H2}, the
@@ -827,16 +967,39 @@ admissible compact truncation, with $C_1=\pi K_{T,\omega}^2\sqrt{T\omega}$
 and $\omega=E'(M)$ for initial densities bounded by $M$ and supported in
 $\bar B_{R_0}$. The same conditions on $\rho$ apply.
 
-\emph{Geodesics in the spherical space.} Geodesicity of $(\calM(X),\HK)$
-implies that of $(\calP(X),\SHK)$, in particular for closed convex
-subsets of complete separable normed spaces.
-For distinct probabilities $\nu_0,\nu_1$, the
-geodesics of the two spaces correspond to each other by the
-reparametrisation and rescaling of Proposition~\ref{prelim:cone}.
-This bijection extends to $\HK$ endpoints $r_i^2\nu_i$ for $r_i>0$.
-Normalisation at the reparametrised time recovers the $\SHK$ geodesic \cite[Thm.~2.7]{LaM19}.
-Lean proves Lemma~\ref{tr:lift} in full, including both identities in
-\eqref{tr:eq-lift} at every affine time.
+\emph{Minimisers on unbounded domains.} Lemmas~\ref{hk:minimiser}
+and~\ref{shk:minimiser} and Theorem~\ref{sub:resolvent} are formalised for
+measures, on a proper separable metric space with a $\sigma$-finite
+reference measure that is finite on closed balls; this includes every
+closed subset of $\R^d$ with Lebesgue measure, so that convexity and a
+nonempty interior are not needed. For Lemma~\ref{hk:minimiser} the
+hypotheses are those printed, and in addition every minimiser is shown to
+have finite energy, whatever the energy of $\mu_0$. For
+Lemma~\ref{shk:minimiser} they are those printed. For
+Theorem~\ref{sub:resolvent} all four assertions are formalised: $c>0$;
+existence of a minimiser under \eqref{sub:eq-tau}; $\sfE(\mu_1)\le c$ for
+every minimiser; and the existence of the scheme for every choice of the
+minimisers, in the form that every finite sequence of exact steps extends
+to an infinite scheme.
+
+\emph{Flows on subdomains.} For an isometry $i$ into a pseudometric space,
+a curve solves the $\EVI$ for $\phi\circ i$ if and only if its image
+solves it for the functional equal to $\phi$ on the range of $i$ and
+$+\infty$ elsewhere; when the domain of $i$ is a metric space, an $\EVI$
+flow is transported in the same way. The same equivalence holds for the
+sublevel solutions of Definition~\ref{sub:def-sol}, with the same
+constants $\lambda_c$.
+For a closed subset $A$ of a complete separable metric space, a
+$\sigma$-finite reference measure and an energy whose negative part is
+finite on the measures concerned, this gives:
+an $\EVI_\lambda$ flow of the relaxed energy on $\calM(A)$ or $\calP(A)$
+is, after extension by zero, an $\EVI_\lambda$ flow for the ambient energy
+restricted to the measures carried by $A$; and for sums of powers, a
+family of sublevel solutions on $\calP(A)$ starting from every
+probability of finite energy gives, after extension by zero, such a family
+for the ambient energy restricted to the probabilities carried by $A$.
+This is how the compact flows on $\OmR$ enter
+Sections~\ref{sec:hk-unbdd} to~\ref{sec:sublevel}.
 
 \emph{Flows on unbounded domains.} Theorems~\ref{hk:main}
 and~\ref{shk:main} are formalised for measures, with no interface: for
@@ -848,7 +1011,7 @@ the contraction with factor $\ee^{-\lambda t}$; the convergence
 \eqref{hk:eq-exhaust} of the flows on $\OmR$, respectively of the flows
 from the normalised restrictions, uniformly on $[0,T]$; and the rate
 $C\,R^{-1/6}$ for data supported in $\bar B_{R_0}$ and
-$R\ge\max\{2R_0,1,R_{\min}\}$. The library chooses $R_{\min}$ from $\Om$.
+$R\ge\max\{2R_0,1,R_{\min}\}$. In the formal statement $R_{\min}$ is a fixed function of $\Om$.
 In $\HK$ the rate requires $\sfE(\mu_0)<\infty$, with $C=C(T,\lambda,\ezero,\mu_0(\Om),\sfE(\mu_0))$.
 In $\SHK$ it holds for every such probability with $C=C(T,\lambda,\omega)$. In Theorem~\ref{shk:main} the threshold
 $\max\{2R_0,1,R_{\min}\}$ is thus explicit and independent of $T$ and
@@ -887,26 +1050,7 @@ $\int_s^T|\dot u|^2\le\phi(u(s))-\phi(u(T))$ for $0\le s\le T$. Consequently
 the regularity assertions of Theorem~\ref{sub:abstract}(iii) and of the
 theorems on sums of powers follow from their assertion (i).
 
-\emph{Flows on subdomains.} For an isometry $i$ into a pseudometric space,
-a curve solves the $\EVI$ for $\phi\circ i$ if and only if its image
-solves it for the functional equal to $\phi$ on the range of $i$ and
-$+\infty$ elsewhere; when the domain of $i$ is a metric space, an $\EVI$
-flow is transported in the same way. The same equivalence holds for the
-sublevel solutions of Definition~\ref{sub:def-sol}, with the same
-constants $\lambda_c$.
-For a closed subset $A$ of a complete separable metric space, a
-$\sigma$-finite reference measure and an energy whose negative part is
-finite on the measures concerned, this gives:
-an $\EVI_\lambda$ flow of the relaxed energy on $\calM(A)$ or $\calP(A)$
-is, after extension by zero, an $\EVI_\lambda$ flow for the ambient energy
-restricted to the measures carried by $A$; and for sums of powers, a
-family of sublevel solutions on $\calP(A)$ starting from every
-probability of finite energy gives, after extension by zero, such a family
-for the ambient energy restricted to the probabilities carried by $A$.
-This is how the compact flows on $\OmR$ enter
-Sections~\ref{sec:hk-unbdd} to~\ref{sec:sublevel}.
-
-\emph{Sums of powers.} The bounded and unbounded cases of
+\emph{Sums of powers: the flow.} The bounded and unbounded cases of
 Theorem~\ref{sub:powers-compact} are formalised for measures under their
 printed hypotheses. In the exhaustion proof every initial probability
 admits a sequence of compactly supported probabilities of bounded density
@@ -929,17 +1073,6 @@ Corollary~\ref{sub:powers-measure-data} is formalised for measures on
 bounded and unbounded closed convex domains with nonempty interior,
 including the density of the finite-energy probabilities.
 
-Theorem~\ref{tr:T1} is formally proved for measures by applying the
-abstract cone theorem to the cone of finite measures over the
-probabilities. Theorems~\ref{tr:necessary}, \ref{tr:powers},
-\ref{ex:Kd} and~\ref{ex:shifted} and Corollary~\ref{tr:global} are also
-formalised for measures under their printed hypotheses.
-Theorem~\ref{ex:d2} is formalised under its printed hypotheses.
-So is Theorem~\ref{ex:bernstein}. The measure-level existence and convergence
-results include Theorem~\ref{cp:main}, Corollary~\ref{cp:weakstrong} and
-Theorems~\ref{hk:main}, \ref{hk:mm}, \ref{shk:main}, \ref{shk:mm} and
-\ref{sub:powers-compact}, in the form described above.
-
 \subsection*{What the formalisation returned to the paper}
 
 Several hypotheses turned out not to be needed, or statements to hold in a
@@ -961,8 +1094,8 @@ On a compact convex $X\subset\R^d$ with nonempty interior and $d\ge1$,
 weak geodesic $\lambda$-convexity in $\HK$ or in $\SHK$ forces $E$ to be
 continuous at zero, as one sees by testing the energy on midpoints of
 explicit pairs of measures. The $\HK$ flow takes values in $\calM(X)$ and
-the $\SHK$ flow in $\calP(X)$. The dimension restriction matters for $\HK$.
-On $\R^0$, the density $E(0)=1$, $E(c)=0$ for $c>0$ gives a strongly
+the $\SHK$ flow in $\calP(X)$. The restriction $d\ge1$ cannot be dropped for
+$\HK$: on $\R^0$, the density $E(0)=1$, $E(c)=0$ for $c>0$ gives a strongly
 geodesically $0$-convex energy for which the zero measure has finite energy
 but admits neither a first minimising step nor an EVI solution starting
 there.

@@ -47,6 +47,10 @@ Write
 \begin{equation}\label{cp:eq-Mdelta}
  \calM_\delta(X)=\{\rho\Leb:\delta\le\rho\le\delta^{-1}\},\quad0<\delta<1.
 \end{equation}
+We revisit the lower density bound for one $\HK$ step, the accumulated
+error estimate, the statements quoted without proof, and the hypotheses of
+the abstract existence theorem.
+
 \emph{Lower density.} \cite[Prop.~4.3]{LaM22} bounds the density of a
 minimiser of one $\HK$ step from below in terms of a lower bound for the
 density of $\mu_0$. The proof ends, in the case
@@ -244,7 +248,10 @@ gain in squared distance is of first order and exceeds the energy of the
 added mass. For the upper bound the roles are exchanged: the competitor
 reduces the growth factor where it is large and thereby removes mass from
 the region of high density. If $e<0$ this costs energy, and the hypothesis
-$1+2\tau e>0$ makes the gain in distance larger than the cost.
+$1+2\tau e>0$ makes the gain in distance larger than the cost. The
+thresholds $b$ in (i) and $a$ in (ii) are the densities at which the slope
+$e$ of $E$ is used to price the added or removed mass; in (iii) they are
+taken equal to the current bounds.
 
 \begin{proposition}[Density bounds for $\HK$]\label{cp:density-hk}
 Let $\tau>0$, let $\mu_0=\rho_0\Leb\in\calM(X)$ with $\rho_0>0$ a.e.\ in $X$,
@@ -544,6 +551,10 @@ $\lambda$-convex (Definition~\ref{prelim:convexity}(c)). We put
 \[
  \ell:=-\min\{\lambda,0\}\ge0,\qquad\hat\lambda:=-2(\ell+1).
 \]
+The constant $\hat\lambda$ is the one with which the approximate $\EVI$ of
+Proposition~\ref{cp:approxEVI} holds; the loss from $\lambda$ to
+$\hat\lambda$ is recovered in Step~3 of the proof of
+Theorem~\ref{cp:abstract}.
 A geodesic $\gamma$ joining two points of $\dom\phi$ is called
 \emph{admissible} if $\phi$ is $(-\ell)$-convex along it, that is, if
 $t\mapsto\phi(\gamma_t)+\frac\ell2\sfd^2(\gamma_0,\gamma_1)t^2$ is convex on
@@ -571,7 +582,10 @@ where for each $n$ one \emph{admissible} geodesic $\gamma_{x_nx_{n+1}}$ and
 one geodesic $\gamma_{x_nx_{n-1}}$ are fixed, and define the
 \emph{admissible geodesic interpolant}
 $u^\tau(t):=\gamma_{x_nx_{n+1}}((t-n\tau)/\tau)$ for
-$t\in[n\tau,(n+1)\tau]$. The error function of \cite[(5.17)]{LaM22} is
+$t\in[n\tau,(n+1)\tau]$. The error function below is the error term in the
+approximate $\EVI$ of Proposition~\ref{cp:approxEVI}; part (3) of the plan
+is that its integral over $[0,T]$ is of order $\tau$
+(Lemma~\ref{cp:error}). The error function of \cite[(5.17)]{LaM22} is
 $\Er^{\tau,\kappa}(t):=\Er_n$ for $t\in[n\tau,(n+1)\tau)$ with
 \begin{equation}\label{cp:eq-Er}
  \Er_0:=(1+2\ell)\,d_1^2+\big(1+(1-\ell\tau)^{-1}\big)\varsigma_0^2,\qquad
@@ -1042,6 +1056,12 @@ argument.
 
 \begin{proof}[Proof of \ref{cp:it-semiSHK}]
 Put $A_\delta=\calP(X)\cap\calM_\delta(X)$.
+Step~1 proves semiconcavity of $\tfrac12\HK^2(\cdot,w)$ along the
+corresponding HK geodesics, for every observer
+$w\in(A_\delta)^{\rm g}_{\SHK}$. Step~2 places the endpoints and observers
+in a common SHK ball of uniform radius less than $\pi/2$. Step~3 applies
+\cite[Prop.~2.27(B)]{LaM19} with unit radii to transfer the estimate to
+SHK.
 
 \emph{Step 1: the cover.} Let $(\mu_s)$ be an HK geodesic between
 $\eta_0,\eta_1\in A_\delta$. By \eqref{prelim:eq-mass} and $\HK^2\le2$ on
@@ -1218,6 +1238,10 @@ as in Proposition~\ref{cp:density-hk}\ref{cp:it-iter}, $a$ as in
 \[
  \tau_*:=\min\Big\{1,\ \frac1{4a+1},\ \frac1{2\ell+1},\ \frac1{4U+1}\Big\}.
 \]
+The four entries give $\tau\le1$, $2a\tau<1$ for Lemma~\ref{cp:exist},
+$\ell\tau\le\frac12$ for the standing assumptions of
+Section~\ref{cp:ss-error}, and $\tau U\le\frac14$ for
+\eqref{cp:eq-iterexp}.
 For $\tau\le\tau_*$ minimisers exist at every step by
 Lemma~\ref{cp:exist}, all iterates have positive densities by
 Proposition~\ref{cp:density-hk}\ref{cp:it-low}, and for

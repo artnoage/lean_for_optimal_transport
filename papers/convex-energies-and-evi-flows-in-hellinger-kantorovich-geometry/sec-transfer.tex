@@ -211,8 +211,10 @@ $\Gamma$. So $\sigma$ is the only $\SHK$ geodesic from $\nu_0$ to $\nu_1$.
 \end{proof}
 
 \begin{remark}[Radial derivative of internal energies]\label{tr:radial}
-For the internal energies of Definition~\ref{prelim:energy} the radial
-derivative can be computed under a finiteness condition. If
+For an internal energy the radial derivative has an integral formula if
+$\sfE(r_0^2\nu)<\infty$ for some $r_0>1$. The example below shows how the
+formula can fail, which is why Theorem~\ref{tr:T1} uses the radial
+derivative itself. If
 $\nu=\rho\,\Leb+\nu^s\in\calP(\Om)$ and $\sfE(r_0^2\nu)<\infty$ for some
 $r_0>1$, then $\sfE(\nu)<\infty$ and, by monotone convergence of the
 difference quotients of the convex function $E$,
@@ -229,9 +231,8 @@ by the constant
 \]
 Both sums are less than $1$, and this gives $\int_0^1\rho\dd x=1$.
 The right-hand side of \eqref{tr:eq-radial-formula} is finite while
-$\sfE(r^2\nu)=+\infty$ for every $r>1$, so $D_r\sfE(\nu)=+\infty$. For this reason
-Theorem~\ref{tr:T1} is formulated with the radial derivative
-\eqref{tr:eq-Dr} itself; no proof below uses \eqref{tr:eq-radial-formula}.
+$\sfE(r^2\nu)=+\infty$ for every $r>1$, so $D_r\sfE(\nu)=+\infty$.
+No proof below uses \eqref{tr:eq-radial-formula}.
 \end{remark}
 
 The simplest application is to energies with $\Einf<\infty$: the radial
@@ -261,16 +262,19 @@ Corollary~\ref{tr:consequences}, and in the existence theorem on unbounded
 domains (Theorem~\ref{shk:main}).
 
 \begin{remark}\label{tr:rem-LaM}
-The transfer in \cite[Prop.~A.1]{LaM22} assumes a nonpositive energy
-homogeneous in the radius with degree at least $1/2$. Here any degree
-$p>0$ works for such an energy, since $D_r\sfE=p\sfE\le0$; here $p$ is the
-degree in the radius $r$, $\sfE(r^2\nu)=r^p\sfE(\nu)$, so that $p=2q$ if
-$\sfE(r^2\nu)=r^{2q}\sfE(\nu)$ as in Proposition~\ref{tr:negpowers}; homogeneity
+The transfer in \cite[Prop.~A.1]{LaM22} assumes a nonpositive energy that
+is homogeneous in the radius with degree at least $1/2$. Write the degree
+in the radius $r$ as $p$, so that $\sfE(r^2\nu)=r^p\sfE(\nu)$; for $\sfE_q$
+of Proposition~\ref{tr:negpowers}, $p=2q$. For a lower semicontinuous
+energy that is strongly geodesically $\Lambda$-convex on the cone and
+finite and nonpositive on the sphere, $D_r\sfE=p\sfE\le0$, so
+Theorem~\ref{tr:T1} applies with $C=0$ for every degree $p>0$. Homogeneity
 itself is unnecessary: the proof of Proposition~\ref{tr:negpowers} uses,
-besides convexity on the cone and lower semicontinuity, only that $\sfE$ is
-finite and nonpositive on the sphere and that $D_r\sfE\le2q\,\sfE$ there.
-For the mass functional, $\Lambda=C=2$, consistently
-with constancy on the sphere.
+besides strong geodesic $0$-convexity on the cone and lower
+semicontinuity, only that $\sfE$ is finite and nonpositive on the sphere
+and that $D_r\sfE\le2q\,\sfE$ there. As a check, for the mass functional
+$\Lambda=C=2$, and Theorem~\ref{tr:T1} gives the constant $0$,
+consistently with constancy on the sphere.
 \end{remark}
 
 \subsection{Power functionals are semiconvex on sublevels}
@@ -333,6 +337,9 @@ energy along the geodesic.
 In this subsection $d\ge1$ and the domain is a compact convex set $X$ with
 nonempty interior: for $q<1$ the energy $-\int\rho^q$ has $\ezero=-\infty$ and is not
 bounded below on measures of fixed mass on an unbounded domain.
+The result of this subsection sharpens the convexity found in \cite{LaM22}
+and gives the implication $(3)\Rightarrow(2)$ of
+Theorem~\ref{tr:rigidity} below.
 
 For $q\in(0,1)$ let $\sfE_q(\mu)=-\int_X\rho^q\dd x$ for
 $\mu=\rho\,\Leb+\mu^s$; here $\Einf=0$. By \cite[Ex.~6.4, Cor.~7.3]{LMS23}
@@ -680,6 +687,10 @@ is weakly geodesically $\lambda'$-convex on $(\calP(\Om),\SHK)$ satisfies
 $\lambda'\le2(\ezero-\Einf)=\lambda-2\Einf$.
 \end{proof}
 
+By Remark~\ref{prelim:normalisation}, the hypothesis $\lambda=2\ezero$ in
+(iii) says that $E-\ezero c$ satisfies the LMS condition with constant $0$.
+Then the transferred constant $\lambda-2\Einf$ equals the upper bound
+$2(\ezero-\Einf)$ of Theorem~\ref{tr:necessary}.
 In general, for $\diam X>\pi/2$, finite $\ezero$ and $\Einf$, and $\sfE$
 strongly geodesically $\Lambda$-convex on $(\calM(X),\HK)$, the best constant
 on $(\calP(X),\SHK)$, weak or strong, lies between $\Lambda-2\Einf$ and

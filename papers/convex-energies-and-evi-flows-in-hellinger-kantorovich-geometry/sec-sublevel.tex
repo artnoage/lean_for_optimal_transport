@@ -73,6 +73,10 @@ $0\le s_0<s_1\le1$ and $\vartheta\in[0,1]$,
 \end{equation}
 \end{definition}
 
+Inequality \eqref{sub:eq-SL} for all $s_0<s_1$ and $\vartheta$ says that
+$\phi$ is $\lambda_c$-convex along $\gamma$ in the sense of
+Definition~\ref{prelim:convexity}(a); this is what makes every such
+geodesic admissible in the proof of Theorem~\ref{sub:abstract}.
 No continuity of $c\mapsto\lambda_c$ or of $g$ is assumed. The geodesic
 $\gamma$ need not stay in $\calX_c$; it stays in $\calX_{g(c)}$. With
 $s_0=0$, $s_1=1$, \eqref{sub:eq-SL} is the endpoint inequality
@@ -749,6 +753,18 @@ solutions is not treated.
 \end{remark}
 
 \subsection{Extension to measure data}\label{sub:ss-extension}
+
+Contraction on a fixed finite sublevel gives no uniform estimate for
+approximations whose initial energies tend to infinity. Test the sublevel
+EVI with a finite-energy observer $w$. While the solution stays close to
+$w$, the linear bound on $-\lambda_c$ allows half of the energy above the
+lower bound $m$ of $\phi$ to be absorbed. The resulting integral inequality
+bounds the accumulated energy uniformly on a short interval for nearby
+initial data. Monotonicity also gives the positive-time bound
+$\phi(S_tx)-m\le2M+\sfd^2(x,w)/t$. The integral bound controls the product
+of the sublevel contraction factors, giving the local Lipschitz estimate
+needed to extend the flow to $\overline{\dom\phi}$. The sums of powers
+satisfy the required linear bound by \eqref{sub:eq-lam}.
 
 \begin{theorem}[Extension under a linear bound on the sublevel constants]
 \label{sub:linear-extension}

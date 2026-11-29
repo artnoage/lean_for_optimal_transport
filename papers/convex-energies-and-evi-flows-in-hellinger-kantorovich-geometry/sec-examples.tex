@@ -303,6 +303,11 @@ $2(\ezero-\Einf)$ on $\SHK$.
 \end{theorem}
 
 \begin{proof}
+The idea is to write $A=(A-\kappa R)+\kappa R$ in $B_{2\ezero}$ and to ask
+for which $\kappa$ the part proportional to $R$ is a positive semidefinite
+quadratic form. This holds exactly for $\kappa\ge\kappa_d$, and for
+$\kappa=\kappa_d$ that part is a perfect square; so \eqref{ex:eq-Kd} is the
+weakest condition $A\ge\kappa R$ for which this splitting works.
 Let $H=E-\ezero u\ge0$. Convexity also gives $R\ge0$.
 Since $u(2E'-2\ezero)/4=(R+H)/2$, expansion gives
 \begin{equation}\label{ex:eq-sos}
@@ -645,7 +650,10 @@ In the proof we bound $F_\lambda$ from below by $R^2$ times a number that
 depends only on $d$, $q$ and $\lambda$. The second term $R\,(4A-dR)$ of
 $F_\lambda$ can be negative, and the first has to compensate it: Step~1
 compares $A$ with $R$, Step~2 compares $R$ with the factor
-$u(2E'-\lambda)$, and Step~3 combines them.
+$u(2E'-\lambda)$, and Step~3 combines them. Step~3 gives
+$F_\lambda\ge R^2[4\theta d(q-a)+4q-d]$ for $\lambda=-2q\theta$,
+$\theta\ge1$; the number $b$ in (a) is the smallest $\theta\ge0$ for which
+the bracket is nonnegative.
 
 \begin{proof}
 We write $w=1+u$, $z=w^{q-1}\in(0,1]$ and, for $E=E_q$,
@@ -781,7 +789,10 @@ McCann's condition is convexity of $E$. For $d=1$ we have $Q=A$ and
 $F_\lambda=A\,u\,(2E'-\lambda)+R\,(4A-R)$. Besides the one-dimensional
 members of the class of Theorem~\ref{ex:bernstein}
 (Example~\ref{ex:ex-bern}), the following two density functions can be
-treated directly. The second one is increasing and has $\Einf>0$.
+treated directly. The second density is increasing and has $\Einf>0$. For
+the drift $\beta\ge0$ in Theorem~\ref{ex:bernstein}, every density in that
+class is nonincreasing. Both examples have spherical rate $-2$, sharp on
+the domains of diameter $>\pi/2$ specified above.
 
 \begin{proposition}[Two examples for $d=1$]\label{ex:d1}
 Let $d=1$.

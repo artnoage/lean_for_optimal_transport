@@ -175,9 +175,10 @@ convex $\Om$ \cite{LMS18}.
 
 \begin{remark}[Dependence among the quoted facts]\label{prelim:rem-dependence}
 Some of the facts quoted in Propositions~\ref{prelim:HKfacts}
-and~\ref{prelim:cone} follow from the others. We keep the citations and
-record the dependence; it has been verified formally, see
-Appendix~\ref{sec:verification}.
+and~\ref{prelim:cone} follow from the others. We retain the citations.
+Readers interested in the formal verification can see here which metric
+facts the first part of Appendix~\ref{sec:verification} assumes and which
+it derives.
 
 (i) The lower bound in \eqref{prelim:eq-massbound} follows from
 $\HK^2(\mu,0)=\mu(\Om)$ and the triangle inequality of $\HK$. For
@@ -364,7 +365,7 @@ along one geodesic for each pair of endpoints, is what the proof of
 between absolutely continuous measures and its Step~4 an arbitrary geodesic.
 The converse part is proved in \cite[Thm.~7.5]{LMS23} under strong
 convexity; that weak convexity suffices is proved in
-Appendix~\ref{nc:sec-lms}, using Theorem~\ref{nc:LMS-pointwise} for $d\ge1$ and the singleton argument for $d=0$.
+Appendix~\ref{nc:sec-lms}, using Theorem~\ref{nc:LMS-pointwise} for $d\ge1$ and, in the degenerate case $d=0$ where $\Om$ is a point, a direct argument.
 In \cite{LMS23} the density $E$ may take the value $+\infty$; we use finite
 $E$ only, and the unbounded case is available exactly when $\ezero$ is
 finite. We say that \emph{$E$ satisfies the Liero--Mielke--Savar\'e
@@ -405,7 +406,9 @@ in which $A$, $R$ and $E'$ are evaluated at $u$.
 Proposition~\ref{ex:reduced} shows that, for $d\ge1$ and
 $E\in C([0,\infty))\cap C^2((0,\infty))$ with $E(0)=0$, the condition
 \eqref{prelim:eq-LMScond} holds if and only if $B_\lambda(u)$ is positive
-semidefinite for all $u>0$ and, when $d\ge2$, $R\ge0$. For $\lambda=0$ the
+semidefinite for all $u>0$ and, when $d\ge2$, $R\ge0$. Here $Q$ is $d$
+times the upper left entry of $B_\lambda$, and $F_\lambda=4d\det B_\lambda$.
+For $\lambda=0$ the
 matrix $B_0(u)$ is the matrix of \cite[Proposition~6.1]{LMS23}.
 
 \subsection{EVI and minimizing movements}\label{prelim:ss-EVI}
@@ -468,6 +471,10 @@ in that estimate gives $\phi(u(t))\le\phi(u_0)$ when the latter is finite;
 this conclusion does not follow from lower semicontinuity alone.
 The results cited from \cite{MuS20} use the numbering of arXiv:1810.03939v1.
 
+In the limiting arguments below we obtain the integrated inequality first.
+We check that, under the hypotheses of Proposition~\ref{prelim:EVIprop},
+this inequality places the curve in $\overline{\dom\phi}$ at every positive
+time.
 The cited characterisation is stated for curves with values in
 $\overline{\dom\phi}$. A curve as in Proposition~\ref{prelim:EVIprop}
 that satisfies \eqref{prelim:eq-intEVI} has this property. Fix $s>0$ and
@@ -582,6 +589,10 @@ Then \eqref{prelim:eq-MSslope} holds for every $u_0\in D$ and $t>0$, with
 $\bar U_\tau(t)=U^{\lceil t/\tau\rceil}$.
 \end{enumerate}
 \end{theorem}
+Part (a) gives convergence of the scheme once the flow is known to exist
+(Theorems~\ref{cp:main}, \ref{hk:mm} and~\ref{shk:mm}); part (b), which
+needs no convexity, is used in Section~\ref{sec:sublevel}, where convexity
+holds only on sublevels.
 Part (b) is \cite[Thm.~5.5]{MuS20} with the parameters $\eta=\eps=0$ there;
 it needs neither geodesics nor convexity, and the sequence need not be a
 minimizing movement. The second estimate of part (a) is the case of an
@@ -640,7 +651,8 @@ change from the original probability to the renormalised one is controlled
 by the oscillation $\omega$ of $E'$.
 
 \begin{lemma}[Truncation]\label{prelim:trunc}
-Put $P_R\mu=\mu|_{\bar B_R}$. Then, the energy bound for finite $\ezero$,
+Put $P_R\mu=\mu|_{\bar B_R}$. The distance estimate below holds for every
+$\mu$, and the energy estimate holds when $\ezero$ is finite:
 \begin{equation}\label{prelim:eq-truncHK}
  \HK^2(\mu,P_R\mu)\le\mu(\Om\setminus\bar B_R),\qquad
  \sfE(P_R\mu)\le\sfE(\mu)+\ezero^-\mu(\Om\setminus\bar B_R).
