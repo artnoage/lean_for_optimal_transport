@@ -649,7 +649,7 @@ Depends on: `E11`, `E5`, `E9`, `G0.6`, `LMS23.P7.1`, `LMS23.T7.2`, `R1.2`, `R2.2
 
 ### `LMS23.T7.2` — LMS23 Theorem 7.2 (sufficiency) for real-valued densities: completed paper proof
 
-For real-valued E: [0,inf) -> R convex, continuous at 0, with E(0)=0 (no smoothness; c_E = inf), N_{lambda,E} satisfying (1.25b,c) and Omega as in (7.4b), the relaxed energy is strongly lambda-convex along every HK geodesic: Steps 1, 3' and 4 of claude/R6-thm72-gaps.md.
+For real-valued E: [0,inf) -> R convex, continuous at 0, with E(0)=0 (no smoothness; c_E = inf), N_{lambda,E} satisfying (1.25b,c) and Omega as in (7.4b), the relaxed energy is strongly lambda-convex along every HK geodesic: Steps 1, 3' and 4 of the completed paper proof (a working note of the project, not part of the paper).
 
 Lean: `lmsSufficiency_relaxedEnergy_subdomain`
 
