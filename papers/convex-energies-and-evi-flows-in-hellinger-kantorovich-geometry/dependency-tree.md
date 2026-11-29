@@ -1,6 +1,6 @@
 # Dependency tree
 
-158 statements, all formalised in Lean. For each: the statement, the Lean theorems, and the
+156 statements, all formalised in Lean. For each: the statement, the Lean theorems, and the
 statements it depends on. Names of Lean theorems are relative to the namespace `EVIPaper`.
 
 ## HK foundations in Lean (LMS18, LaM19)
@@ -885,7 +885,7 @@ Depends on: `C1`, `S2`
 
 ## Manuscript §5: compact domains
 
-### `cp:semiconc` — Semiconcavity with observers in the geodesic cover (Proposition 5.20)
+### `cp:semiconc` — Semiconcavity with observers in the geodesic cover (Proposition 5.18)
 
 For 0 < delta < 1 there is kappa(X,delta) such that HK^2/2 (resp. SHK^2/2) is kappa-semiconcave along geodesics between delta-density-bounded measures, and LAC holds: the geometric hypothesis (G_kappa).
 
@@ -917,35 +917,19 @@ Lean: `Sec5.cp_density_shk`, `Sec5.cp_density_shk_iter`
 
 Depends on: `E4`, `E5`, `E6`, `X3`, `cp:density-hk`, `cp:nouphill`, `prelim:energy`
 
-### `cp:firstvar` — First variation of the squared distance (Lemma 5.8)
-
-The one-sided derivative of d^2(gamma_xy(t), v)/2 at 0 is bounded by -d(x,y) d(x,v) cos of the upper angle. Statement due to Savaré and Muratori–Savaré, quoted without proof.
-
-Lean: `cp_firstvar`
-
-### `cp:CS` — Cauchy–Schwarz type estimate under LAC (Lemma 5.9)
-
-If LAC holds at x, the upper angles of three geodesics from x satisfy a Cauchy–Schwarz type inequality. Statement due to Savaré and Muratori–Savaré, quoted without proof.
-
-Lean: `cp_CS`
-
-### `cp:deriv` — Derivative of the squared distance (Lemma 5.11)
+### `cp:deriv` — Derivative of the squared distance (Lemma 5.9)
 
 Under kappa-semiconcavity and LAC, the derivative of the squared distance to an observer along a geodesic is controlled by that along a second geodesic. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
 Lean: `cp_deriv0`, `cp_deriv`, `cp_deriv0_secant`, `cp_deriv_secant`, `GeomHyp.deriv`
 
-Depends on: `cp:CS`, `cp:firstvar`
-
-### `cp:euler` — Discrete Euler inequalities (Lemma 5.12)
+### `cp:euler` — Discrete Euler inequalities (Lemma 5.10)
 
 For an exact step: directional inequality, slope bound |d phi|(x_{n+1}) <= d(x_n,x_{n+1})/tau and energy inequality. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
 Lean: `cp_euler_dir`, `cp_euler_slope`, `cp_euler_energy`, `cp_euler_slope_step`, `Standing.cp_euler_d2`, `Standing.cp_euler_d3`, `Standing.cp_eq_incr_slope`, `Standing.cp_eq_incr_dist`
 
-Depends on: `cp:firstvar`
-
-### `cp:error` — Corrected error estimate (Lemma 5.13)
+### `cp:error` — Corrected error estimate (Lemma 5.11)
 
 The accumulated error of the scheme over [0,T] is bounded by a telescoping sum of order tau (corrects LaM22 Lemma 5.17).
 
@@ -953,7 +937,7 @@ Lean: `Standing.cp_eq_telescope`, `Standing.cp_error`
 
 Depends on: `cp:euler`
 
-### `cp:approxEVI` — Approximate EVI for the interpolant (Proposition 5.14)
+### `cp:approxEVI` — Approximate EVI for the interpolant (Proposition 5.12)
 
 Standing assumptions of Section 5.4, T > 0, N = ceil(T/tau), A a set on which (G_kappa) holds and which contains x_0..x_N. Manuscript: for every admissible geodesic interpolant, every observer v in A^g and a.e. t in (0,T), the derivative of d^2(u(t),v)/2 satisfies the EVI up to the error Er(t). Lean: the same inequality for the upper right Dini derivative at every t in [0,T), for observers v in A^g of finite energy, with A satisfying the derivative-only hypothesis DerivGeomHyp.
 
@@ -961,7 +945,7 @@ Lean: `Standing.cp_approxEVI`
 
 Depends on: `cp:deriv`, `cp:euler`
 
-### `cp:abstract` — Abstract generation theorem (Theorem 5.16)
+### `cp:abstract` — Abstract generation theorem (Theorem 5.14)
 
 Complete geodesic metric space, phi proper, lsc, weakly geodesically lambda-convex; nested sets A_1 in A_2 in ... in dom |d phi| and constants kappa_j >= 0 with (A1) the geometric hypothesis (G_{kappa_j}) on A_j, (A2) for data in the union the schemes stay in some A_j up to time T for small steps, (A3) the union is dense in energy (see cp:abstract for the exact form). Then there is a unique EVI_lambda flow on the closure of dom phi, the limit of the schemes from regular data.
 
@@ -969,7 +953,7 @@ Lean: `cp_abstract'`
 
 Depends on: `MuS20.EVI`, `cp:approxEVI`, `cp:error`, `cp:euler`
 
-### `cp:strong` — Strong convexity a posteriori (Corollary 5.19)
+### `cp:strong` — Strong convexity a posteriori (Corollary 5.17)
 
 Under the assumptions of the abstract theorem phi is lambda-convex along every geodesic joining points of its domain inside the closure of the domain.
 
@@ -977,7 +961,7 @@ Lean: `cp_strong'`, `cp_strong_of_abstract'`
 
 Depends on: `cp:abstract`, `prelim:MS-convex`
 
-### `cp:exist` — Existence of minimisers on compact X (Lemma 5.21)
+### `cp:exist` — Existence of minimisers on compact X (Lemma 5.19)
 
 Lean statement (compact metric space X, complete and second countable, with a finite reference measure; E convex on [0,inf), continuous at 0, E(0) = 0; the relaxed energy with its singular term). (SHK) For every tau > 0 and every probability y there is a minimiser of nu -> E(nu) + SHK^2(y,nu)/(2 tau) over all probabilities, and every minimiser has finite energy if E(y) < inf. (HK) Let a, b >= 0 with E(c) >= -a c - b for c >= 0, tau > 0 and 2 a tau < 1. For every finite measure y there is a minimiser of the HK step functional over all finite measures, and every minimiser has finite energy if E(y) < inf. (Uniform form) There is tau_e > 0 such that an HK minimiser exists for all 0 < tau <= tau_e and all y. The printed lemma is the case X compact convex in R^d with Lebesgue measure.
 
@@ -985,7 +969,7 @@ Lean: `Sec5.cp_exist_hk`, `Sec5.cp_exist_shk`, `Sec5.cp_exist_hk_uniform`, `Sec5
 
 Depends on: `E5`, `E7`, `R6`, `S3.top`, `X3`, `prelim:energy`, `prelim:lsc`
 
-### `cp:recovery` — Recovery by regular measures (Lemma 5.22)
+### `cp:recovery` — Recovery by regular measures (Lemma 5.20)
 
 Lean statement (compact metric space X, finite reference measure m with full support, that is m(U) > 0 for every nonempty open U; E convex on [0,inf), continuous at 0, E(0) = 0; the relaxed energy). For every finite measure mu [every probability], of finite energy or not, there are z_j, each absolutely continuous with density in [delta_j, 1/delta_j] for some delta_j in (0,1) and with finite descending slope in HK [in SHK], such that z_j -> mu in HK [SHK] and E(z_j) -> E(mu) in the extended reals. If a probability mu has density at most M, the densities of the z_j are at most M. Consequently these regular measures are dense in both spaces and the closure of the domain of the energy is the whole space. The printed lemma has Lebesgue measure on a compact convex X and supposes finite energy.
 
@@ -993,7 +977,7 @@ Lean: `Sec5.cp_recovery_hk`, `Sec5.cp_recovery_shk`, `Sec5.cp_recovery_shk_densi
 
 Depends on: `E7`, `S3.top`, `X3`, `cp:density-hk`, `cp:density-shk`, `cp:euler`, `cp:exist`, `cp:nouphill`, `prelim:energy`, `prelim:lsc`
 
-### `cp:invariance` — Invariant sets (Lemma 5.23)
+### `cp:invariance` — Invariant sets (Lemma 5.21)
 
 If E is weakly geodesically lambda-convex, the sets of delta_j-density-bounded measures of finite slope satisfy (A1)-(A3) of the abstract theorem.
 
@@ -1001,7 +985,7 @@ Lean: `MeasureInterface.cp_invariance`, `Sec5.cp_invariance_hk`, `Sec5.cp_invari
 
 Depends on: `cp:density-hk`, `cp:density-shk`, `cp:euler`, `cp:exist`, `cp:recovery`, `cp:semiconc`
 
-### `cp:main` — Flows and minimizing movements on compact domains (Theorem 5.24)
+### `cp:main` — Flows and minimizing movements on compact domains (Theorem 5.22)
 
 X in R^d compact convex with nonempty interior, E finite, convex, lsc, E(0)=0, relaxed energy weakly geodesically lambda-convex on (M(X),HK) [resp. (P(X),SHK)]. (i) A unique EVI_lambda flow on the closure of dom E, which is the whole space, with the properties of Proposition 2.15. (ii) For mu0 in dom E and all small tau (all tau > 0 for SHK) exact schemes exist, and the piecewise constant and all geodesic interpolants converge locally uniformly to the flow, with the error bound (2.30).
 
@@ -1009,7 +993,7 @@ Lean: `Sec5.cp_main_hk_finite_energy`, `Sec5.cp_main_shk_finite_energy`, `Sec5.c
 
 Depends on: `E7`, `E8`, `FIX.mm-finite-energy`, `MuS20.EVI`, `S3.geo`, `S3.top`, `X3`, `cp:abstract`, `cp:euler`, `cp:exist`, `cp:invariance`, `cp:recovery`, `prelim:MS-error`, `prelim:energy`, `prelim:envelope`
 
-### `cp:weakstrong` — Weak and strong convexity coincide (Corollary 5.25)
+### `cp:weakstrong` — Weak and strong convexity coincide (Corollary 5.23)
 
 X, E, lambda as in Theorem 5.24 (X compact convex with nonempty interior, E finite convex lsc, E(0)=0). If the relaxed energy is weakly geodesically lambda-convex on (M(X),HK) [on (P(X),SHK)], then it is strongly geodesically lambda-convex there.
 

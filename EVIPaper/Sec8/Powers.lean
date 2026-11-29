@@ -63,7 +63,7 @@ noncomputable def powerE (α p : ι → ℝ) (c : ℝ) : ℝ := ∑ i, α i * c 
 /-- `E'(c) = ∑ᵢ αᵢ pᵢ c^{pᵢ-1}`. -/
 noncomputable def powerE' (α p : ι → ℝ) (c : ℝ) : ℝ := ∑ i, α i * p i * c ^ (p i - 1)
 
-/-- The coefficient of the maximal power in (3.7), summing all terms of exponent `P`.
+/-- The coefficient of the maximal power in the sum `sub:eq-E`, summing all terms of exponent `P`.
 Author: codex. -/
 noncomputable def powerTopCoefficient (α p : ι → ℝ) (P : ℝ) : ℝ :=
   ∑ i, if p i = P then α i else 0

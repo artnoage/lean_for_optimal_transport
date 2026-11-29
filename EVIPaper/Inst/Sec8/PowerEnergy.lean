@@ -677,8 +677,8 @@ variable [MetricSpace X] [BorelSpace X] [SecondCountableTopology X] [CompleteSpa
 variable {μ ν : SHKMeasure X} {τ ℓ M : ℝ}
 
 /-- The power-minimizing step preserves its density band and every optimal half-angle plan
-obeys the pointwise sharp bound, followed by the uniform bound of (132.8).
-Positive target radius forces positive source radius and distance strictly below π/2. -/
+obeys the pointwise sharp bound, followed by the uniform bound in `sub:eq-growth`.
+Positive target radius forces positive source radius and distance strictly below π/2. (codex) -/
 theorem sub_growth_optimal_plan (hτ : 0 < τ) (h3 : 3 * τ * powerE' α p M < 1)
     (hμ : μ.toHKMeasure.toFiniteMeasure.toMeasure ≪ m)
     (hstep : IsMMStep (powerGrowthEnergy m hα hp) τ μ ν) (hℓ : 0 < ℓ) (hℓM : ℓ ≤ M)
@@ -1339,7 +1339,7 @@ theorem sub_eq_tight [m.IsOpenPosMeasure] {ν : SHKMeasure X} {M T t R₀ ρ : �
     (hinner : ∀ᵐ x ∂ν.toProbabilityMeasure.toMeasure, height x ≤ R₀) (ht : t ∈ Icc 0 T) :
     let ω := powerE' α p M
     (S t ν).toProbabilityMeasure.toMeasure.real {x | ρ ≤ height x} ≤
-      2 * Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by
+      Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by
   intro ω
   have H := sub_flow_cutoff_le m hα hp hSL hS hsemi hac hM (radialTailCutoffBCF hρ hh)
     (radialTailCutoff_lipschitzWith hρ hh) (fun x ↦ ⟨radialTailCutoff_nonneg _ _ x,
@@ -1350,10 +1350,7 @@ theorem sub_eq_tight [m.IsOpenPosMeasure] {ν : SHKMeasure X} {M T t R₀ ρ : �
   apply (real_outerMass_le_integral_radialTailCutoff (S t ν).toProbabilityMeasure.toMeasure hρ hh).trans
   apply H.trans
   change Real.pi / 2 * (2 / ρ) * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) ≤ _
-  have hc : 0 ≤ Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by positivity
-  linarith only [hc, show 2 * Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ =
-    2 * (Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ) by ring, show Real.pi / 2 * (2 / ρ) * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) =
-    Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ by ring]
+  exact le_of_eq (by ring)
 
 end EVIPaper.Sec8
 
@@ -1385,7 +1382,7 @@ structure CompactPowerTightFlow (K : Set V) [CompactSpace K] (m : Measure K) [Is
     ∀ T : ℝ, 0 ≤ T → ∀ ρ : ℝ, 0 < ρ → 2 * R₀ ≤ ρ →
       let ω := powerE' α p M
       sSup ((fun t ↦ (S t ν).toProbabilityMeasure.toMeasure.real ((Subtype.val : K → V) ⁻¹' (ball 0 ρ)ᶜ)) ''
-        Icc 0 T) ≤ 2 * Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ
+        Icc 0 T) ≤ Real.pi * Sec7.shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ
 
 private theorem powerSL_of_subsingleton {Y : Type*} [MetricSpace Y] [Subsingleton Y]
     {φ : Y → EReal} (hb : NeverBot φ) {P : ℝ} (hP : 0 ≤ P) :
@@ -1779,7 +1776,7 @@ theorem sub_powers_nested_tight (m : Measure V) [m.IsAddHaarMeasure] {Ω : Set V
         (∀ᵐ z : A₀ ∂ν.toProbabilityMeasure.toMeasure, ‖((z : Ω) : V)‖ ≤ R₀) →
         let ω := powerE' α p M
         (F t ν).toProbabilityMeasure.toMeasure.real {z | ρ ≤ ‖((z : Ω) : V)‖} ≤
-          2 * Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by
+          Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by
   intro K₀ A₀ hK spaceA mΩ mA finA φ
   let : IsClosed Ω := hΩ
   let : IsClosed K₀ := hK.isClosed
@@ -1861,7 +1858,7 @@ def IntrinsicPowerTightFlow (R : ℝ) (F : ℝ → SHKMeasure (hkExhaustionSet h
     ∀ R₀ ρ : ℝ, 0 < ρ → 2 * R₀ ≤ ρ → (∀ᵐ (z : A) ∂ν.toProbabilityMeasure.toMeasure, height (z : X) ≤ R₀) →
       let ω := powerE' α p M
       (F t ν).toProbabilityMeasure.toMeasure.real {z : A | ρ ≤ height (z : X)} ≤
-        2 * Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ
+        Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ
 
 /-- An intrinsic flow bound controls the tail of its ambient extension with the same cap and coefficient. -/
 theorem IntrinsicPowerTightFlow.tail_extend {R' R₀ ρ T t M : ℝ} {F : ℝ → SHKMeasure (hkExhaustionSet height R') →
@@ -1871,7 +1868,7 @@ theorem IntrinsicPowerTightFlow.tail_extend {R' R₀ ρ T t M : ℝ} {F : ℝ �
     (hρ : 0 < ρ) (h2 : 2 * R₀ ≤ ρ) (ht : t ∈ Icc 0 T) :
     let ω := powerE' α p M
     shkExhaustionTail height ρ (extendFlow SHKMeasure.extend F t x) ≤
-      2 * Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by
+      Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω) / ρ := by
   intro ω
   let A := hkExhaustionSet height R'
   have hc : IsClosed A := isClosed_hkExhaustionSet hg.continuous R'
@@ -1958,7 +1955,7 @@ noncomputable def powerMeasureExhaustion : SubExhaustion φ (powerLam P) where
     let R₁ := max (max R₀ 1) (2 * R₀)
     have hR₁ : R₀ ≤ R₁ := (le_max_left R₀ 1).trans (le_max_left _ _)
     have h₁ : 1 ≤ R₁ := (le_max_right R₀ 1).trans (le_max_left _ _)
-    refine ⟨2 * Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω), R₁, by positivity, hR₁, h₁, ?_⟩
+    refine ⟨Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω), R₁, by positivity, hR₁, h₁, ?_⟩
     intro R R' hR hRR t ht
     have hRR' := hR₁.trans (hR.trans hRR)
     exact (hF R' (hR₀.trans hRR')).tail_extend m hα hp hg hx.2 hRR' hx.1.2.1 hM hcap
@@ -2226,7 +2223,7 @@ open MeasureTheory Set Metric Filter Topology Sec2 Sec5 Sec6 Sec7
 
 /-- The coefficient in the uniform probability tail (sub:eq-tight). -/
 noncomputable def powerTailConstant (ω T : ℝ) : ℝ :=
-  2 * Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω)
+  Real.pi * shkTightK ω T ^ 2 * Real.sqrt (T * ω)
 
 /-- A common starting radius for all compactly supported probabilities with upper density
 cap `M` and support radius `R₀`, where `ω = E′(M)`. -/

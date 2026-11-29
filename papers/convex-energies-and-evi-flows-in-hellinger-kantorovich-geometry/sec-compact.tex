@@ -83,8 +83,7 @@ Savar\'e \cite{Sav07} and are part of the forthcoming work
 \cite{MuSII}; \cite{LaM22} states them without proof and refers to these
 works. We do the same for Lemmas~\ref{cp:deriv} and~\ref{cp:euler} and
 Proposition~\ref{cp:approxEVI}, which give these statements in the form
-needed here, and for the two auxiliary Lemmas~\ref{cp:firstvar}
-and~\ref{cp:CS}. Compared with
+needed here. Compared with
 \cite{LaM22}, convexity of the functional is required along one geodesic
 for each pair of points only. For the proofs we refer to
 \cite{MuSII}. Example~\ref{cp:ex-error} shows that the bound of
@@ -430,13 +429,12 @@ minimality.
 \subsection{Angles and the derivative of the squared distance}\label{cp:ss-geom}
 
 From here to the end of Section~\ref{cp:ss-abstract} we work in the abstract
-setting of \cite[Sec.~5]{LaM22}. We state the first variation of the
-squared distance to an observer $v$ along a geodesic
-(Lemma~\ref{cp:firstvar}), an inequality of Cauchy--Schwarz type under the
-local angle condition (Lemma~\ref{cp:CS}), and the resulting derivative
-estimate (Lemma~\ref{cp:deriv}), which is \cite[Prop.~5.7]{LaM22}. These
-three statements belong to the approach of Savar\'e \cite{Sav07}; for
-their proofs we refer to \cite{MuSII}. Let
+setting of \cite[Sec.~5]{LaM22}.
+We state the derivative estimate for the squared distance to an observer
+$v$ along a geodesic (Lemma~\ref{cp:deriv}), which is
+\cite[Prop.~5.7]{LaM22}. It belongs to the approach of Savar\'e
+\cite{Sav07}; for its proof we refer to \cite{MuSII}.
+Let
 $(\calX,\sfd)$ be a geodesic metric space; $\mathrm{Geod}(x,y)$ denotes the set
 of constant-speed geodesics $\gamma_{xy}:[0,1]\to\calX$ from $x$ to $y$. For
 $A\subset\calX$ the \emph{geodesic cover} is
@@ -477,32 +475,6 @@ scalar product of $y-x$ and $z-x$, and $\Delta$ is the norm of their sum.
 In the scheme, $\Delta$ will measure how far the step into a node and the
 step out of it are from being opposite and of equal length.
 
-\begin{lemma}[First variation of the squared distance]\label{cp:firstvar}
-Let $x,y,v\in\calX$, $\gamma_{xy}\in\mathrm{Geod}(x,y)$ and
-$\gamma_{xv}\in\mathrm{Geod}(x,v)$. Then
-\begin{equation}\label{cp:eq-firstvar}
- \limsup_{t\downarrow0}\frac{\sfd^2(\gamma_{xy}(t),v)-\sfd^2(x,v)}{2t}
- \le-\langle\gamma_{xy},\gamma_{xv}\rangle_{\rm up}.
-\end{equation}
-\end{lemma}
-
-
-The Euler--Lagrange inequality at a node contains the product of the
-geodesic \emph{back} to the previous node with the geodesic to the
-observer, while the derivative of the squared distance along the
-interpolant contains the product with the geodesic \emph{forward} to the
-next node. The next lemma compares the two; it is the only place where the
-local angle condition is used.
-
-\begin{lemma}[An estimate of Cauchy--Schwarz type]\label{cp:CS}
-Suppose that LAC holds at $x\in\calX$. Then for all geodesics
-$\gamma_{xy},\gamma_{xz},\gamma_{xv}$ emanating from $x$,
-\begin{equation}\label{cp:eq-CS}
- \langle\gamma_{xy},\gamma_{xv}\rangle_{\rm up}
- +\langle\gamma_{xz},\gamma_{xv}\rangle_{\rm up}
- \ge-\sfd(x,v)\,\Delta(\gamma_{xy},\gamma_{xz}).
-\end{equation}
-\end{lemma}
 
 
 The second geometric ingredient is semiconcavity of the squared distance

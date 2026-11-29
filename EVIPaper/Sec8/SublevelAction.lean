@@ -67,8 +67,8 @@ private theorem lipschitzOnWith_of_short_steps {u : ℝ → X} {a b L δ : ℝ}
   rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hxy.le), neg_sub]
   simpa [hnd, mul_left_comm (n : ℝ) L] using hsum
 
-/-- The Lipschitz constant on `[a,b]` from (137.2), written with the square of the
-contraction factor.  Its parameter `k` is the nonnegative part of minus the EVI constant. -/
+/-- The positive-time Lipschitz bound used for Lemma `sub:restrict`, written with the square
+of the contraction factor. Its parameter `k` is the nonnegative part of minus the EVI constant. (codex) -/
 noncomputable def sublevelLipschitzBound (E : ℝ → ℝ) (k a b : ℝ) : ℝ :=
   Real.sqrt ((2 / a) * Real.exp (k * (b - a / 2)) ^ 2 *
     ((1 + k * (a / 2) * Real.exp (k * (a / 2)) / 3) * (E (a / 2) - E (3 * a / 2))))

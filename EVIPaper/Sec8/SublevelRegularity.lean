@@ -27,8 +27,8 @@ open scoped NNReal ENNReal
 
 variable {X : Type*} [MetricSpace X] {φ : X → EReal} {C κ : ℝ} {u : ℝ → X}
 
-/-- **Lemma `sub:restrict`, positive-time Lipschitz estimate.** On `[a,b]` the constant is
-given by (137.2), including its dependence on the horizon for negative curvature. -/
+/-- **Lemma `sub:restrict`, positive-time Lipschitz estimate.** On `[a,b]`, `sublevelLipschitzBound` gives
+an explicit constant, including its dependence on the horizon for negative curvature. (codex) -/
 theorem sub_restrict_lipschitzOn (h : IsBaseSolution φ C κ u) (hbot : NeverBot φ)
     (hlsc : LowerSemicontinuous φ) {a b : ℝ} (ha : 0 < a) :
     LipschitzOnWith
