@@ -895,19 +895,19 @@ Depends on: `E4`, `E5`, `E6`, `X3`, `cp:density-hk`, `cp:nouphill`, `prelim:ener
 
 ### `cp:firstvar` — First variation of the squared distance (Lemma 5.8)
 
-The one-sided derivative of d^2(gamma_xy(t), v)/2 at 0 is bounded by -d(x,y) d(x,v) cos of the upper angle. Statement due to Savaré and Muratori–Savaré; the paper quotes it without proof and Lean proves it.
+The one-sided derivative of d^2(gamma_xy(t), v)/2 at 0 is bounded by -d(x,y) d(x,v) cos of the upper angle. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
 Lean: `cp_firstvar`
 
 ### `cp:CS` — Cauchy–Schwarz type estimate under LAC (Lemma 5.9)
 
-If LAC holds at x, the upper angles of three geodesics from x satisfy a Cauchy–Schwarz type inequality. Statement due to Savaré and Muratori–Savaré; the paper quotes it without proof and Lean proves it.
+If LAC holds at x, the upper angles of three geodesics from x satisfy a Cauchy–Schwarz type inequality. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
 Lean: `cp_CS`
 
 ### `cp:deriv` — Derivative of the squared distance (Lemma 5.11)
 
-Under kappa-semiconcavity and LAC, the derivative of the squared distance to an observer along a geodesic is controlled by that along a second geodesic. Statement due to Savaré and Muratori–Savaré; the paper quotes it without proof and Lean proves it.
+Under kappa-semiconcavity and LAC, the derivative of the squared distance to an observer along a geodesic is controlled by that along a second geodesic. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
 Lean: `cp_deriv`
 
@@ -915,7 +915,7 @@ Depends on: `cp:CS`, `cp:firstvar`
 
 ### `cp:euler` — Discrete Euler inequalities (Lemma 5.12)
 
-For an exact step: directional inequality, slope bound |d phi|(x_{n+1}) <= d(x_n,x_{n+1})/tau and energy inequality. Statement due to Savaré and Muratori–Savaré; the paper quotes it without proof and Lean proves it.
+For an exact step: directional inequality, slope bound |d phi|(x_{n+1}) <= d(x_n,x_{n+1})/tau and energy inequality. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
 Lean: `cp_euler_dir`, `cp_euler_slope`
 
@@ -923,7 +923,7 @@ Depends on: `cp:firstvar`
 
 ### `cp:error` — Corrected error estimate (Lemma 5.13)
 
-The accumulated error of the scheme over [0,T] is bounded by a telescoping sum of order tau (corrects LaM22 Lemma 5.17, an estimate of Savaré and Muratori–Savaré quoted there; the paper states the corrected form without proof and Lean proves it).
+The accumulated error of the scheme over [0,T] is bounded by a telescoping sum of order tau (corrects LaM22 Lemma 5.17).
 
 Lean: `Standing.cp_error`
 

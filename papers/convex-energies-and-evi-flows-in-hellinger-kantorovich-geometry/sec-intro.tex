@@ -68,8 +68,8 @@ the method or the geometry.
 The purpose of this paper is to close both gaps as far as possible and to
 determine where they cannot be closed. The two questions interact: energies
 on the sphere that work on unbounded domains must be bounded below there,
-which $-\int\rho^q$ is not, so the second gap on the sphere cannot even be
-posed before the first is addressed.
+which $-\int\rho^q$ is not, so on the sphere the question of unbounded
+domains cannot even be posed before new energies are found.
 
 \subsection{Convexity on the sphere: what is possible}
 
@@ -101,7 +101,7 @@ $\lambda$-convex on the sphere for any $\lambda$. For the negative powers,
 where $E'(0^+)=-\infty$, a different test family gives a complete answer
 (Theorem~\ref{tr:rigidity}): on such domains $-\int\rho^q$ is semiconvex on
 the sphere exactly in the cases found in \cite{LaM22}. So that list was
-complete, and new examples have to be of a different kind: convex energies
+complete, and we look for new examples of a different kind: convex energies
 with bounded derivative that satisfy the criterion of \cite{LMS23}.
 
 \emph{New energies.} The criterion of \cite{LMS23} is a matrix condition on
@@ -183,7 +183,12 @@ with constant $\lambda_c$ against every observer of energy at most $c$
 (Theorem~\ref{sub:abstract}); it is unique, contracts on sublevels, and is
 the limit of the scheme. We apply this to $\sum_i\alpha_ic^{p_i}$, $p_i>1$,
 on compact domains and, combining it with the exhaustion argument, on
-unbounded domains (Theorem~\ref{sub:powers-compact}). The notion of an EVI on energy
+unbounded domains (Theorem~\ref{sub:powers-compact}). Because $\lambda_c$
+decreases at most linearly in $c$ for these energies, the flow extends by
+continuity from data of finite energy to every initial probability
+measure, with an $L^p$ density and a local energy bound of order $t^{-1}$
+at positive times (Theorem~\ref{sub:linear-extension},
+Corollary~\ref{sub:powers-measure-data}). The notion of an EVI on energy
 sublevels is not ours: sublevel semiconvexity in a finite-dimensional
 setting is studied in \cite{LMTZ25}, where a theory of sublevel EVI in the
 spherical Hellinger geometry is announced \cite{MST25}, and sublevel EVI
@@ -201,9 +206,10 @@ Section~\ref{sec:sublevel}.
 Every result above uses the compact-domain theorem of \cite{LaM22} as its
 base, and the sublevel theory repeats its proof with different constants.
 We therefore went through that proof in detail. Part of it rests on
-estimates for the minimizing movement scheme that are due to Savar\'e
-\cite{Sav07} and to Muratori and Savar\'e \cite{MuS20,MuSII}; \cite{LaM22}
-quotes them without proof, and so do we. We
+estimates for the minimizing movement scheme that were developed by
+Savar\'e \cite{Sav07,Sav11} and are part of the forthcoming work of
+Muratori and Savar\'e \cite{MuSII}; \cite{LaM22} quotes them without proof,
+and so do we, with the one exception named below. We
 found four points that need correction (Section~\ref{sec:compact}):
 \begin{itemize}[leftmargin=2em]
 \item an inequality in the proof of the lower density bound for one $\HK$
@@ -212,15 +218,16 @@ found four points that need correction (Section~\ref{sec:compact}):
  sets of density-bounded measures, which fails;
 \item it requires compact energy sublevels, which fails for admissible
  energies on $\calM(X)$, for instance $E(c)=-c$ and $E(c)=-c^q$;
-\item the error estimate for the interpolants, one of the quoted
- statements, is false as stated: one term is of order $\kappa\tau$, not
- $\kappa\tau^2$.
+\item the error estimate for the interpolants is false in the form
+ printed in \cite[Lemma~5.17]{LaM22}: one term is of order $\kappa\tau$,
+ not $\kappa\tau^2$.
 \end{itemize}
 Each has a repair: a different competitor in the density bound; smaller
 sets, reached by one step of the scheme; completeness in place of
 compactness; and a telescoping estimate in place of the stated one.
 The quoted estimates are stated in Section~\ref{sec:compact} in the form
-needed, with references for their proofs. The resulting theorem
+needed, with references for their proofs; the corrected error estimate is
+proved there. The resulting theorem
 (Theorem~\ref{cp:main}) gives existence and uniqueness of the
 EVI$_\lambda$ flow and convergence of the scheme on compact domains. The
 question along which geodesics the energy has to be convex needs care: the

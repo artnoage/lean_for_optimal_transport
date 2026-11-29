@@ -39,8 +39,9 @@ geometry*, and the Lean library `EVIPaper` that checks it.
   of the paper says exactly what is formalised, at which scope, and what is taken from the
   literature.
 - **Formalising means reading every cited statement literally.** In doing so the agents found a
-  number of small mistakes in the arXiv versions of the papers this work relies on, my own earlier
-  paper among them. They are listed with their corrections in Appendix E of the paper; none of
+  number of small mistakes in the papers this work relies on, my own earlier paper among them.
+  They were found in the latest arXiv versions, which are the versions the agents read, not in
+  the published articles; a point may already be corrected there. They are listed with their corrections in Appendix E of the paper; none of
   them, as far as we could determine, affects a main result of those papers.
 
 In my view the formalisation is the main contribution of the project, more than the theorems.
@@ -123,7 +124,9 @@ import EVIPaper
 
 open EVIPaper
 
--- your statement about `hkDistance`, `relaxedEnergy`, `IsEVIFlow`, ...
+-- your statement about `hkDistance`, `relaxedEnergy`, `Sec2.IsEVIFlow`, ...
+-- (most names live in a sub-namespace such as `EVIPaper.Sec2`; the dependency
+-- tree and your editor's search show the full name)
 ```
 
 To find the Lean name of a statement of the paper, look it up in

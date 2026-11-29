@@ -9,11 +9,14 @@ the hypothesis of Assumption~A of \cite{LaM22}. A posteriori $\sfE$ is then
 strongly geodesically $\lambda$-convex (Corollary~\ref{cp:weakstrong}).
 Sections~\ref{sec:hk-unbdd}--\ref{sec:sublevel} are built on this theorem,
 so we give the proof in detail. The estimates for the minimizing movement
-scheme are due to Savar\'e \cite{Sav07,Sav11} and to Muratori and Savar\'e
-\cite{MuS20,MuSII}. As in \cite{LaM22}, we state them without proof, in
-Sections~\ref{cp:ss-geom} and~\ref{cp:ss-error}, and refer to these works. Four points of \cite{LaM22}
+scheme were developed by Savar\'e \cite{Sav07,Sav11} and are part of the
+forthcoming work of Muratori and Savar\'e \cite{MuSII}. As in \cite{LaM22},
+we state them without proof, in Sections~\ref{cp:ss-geom}
+and~\ref{cp:ss-error}, and refer to these works; the one exception is the
+corrected error estimate, Lemma~\ref{cp:error}, which is proved. Four points of \cite{LaM22}
 need correction; they are stated in Section~\ref{cp:ss-points}.
 Remark~\ref{cp:rem-scope} lists what is still taken from the literature.
+
 
 The proof follows the plan of \cite{LaM22} and has four parts.
 \begin{enumerate}[label=\textup{(\arabic*)}]
@@ -75,19 +78,20 @@ this factor is necessary.
 
 \emph{Statements quoted without proof.} The derivative estimate for the
 squared distance \cite[Prop.~5.7]{LaM22} and the estimates for the scheme
-\cite[Lemma~5.13, Prop.~5.14, Cor.~5.16, Lemma~5.17]{LaM22} are due to
-Savar\'e \cite{Sav07,Sav11} and to Muratori and Savar\'e \cite{MuSII}; they
-are stated in \cite{LaM22} without proof, with a reference to these works,
-of which \cite{MuSII} is in preparation. We do the same.
-Lemmas~\ref{cp:firstvar}, \ref{cp:CS}, \ref{cp:deriv} and~\ref{cp:euler}
-and Proposition~\ref{cp:approxEVI} are these statements in the form needed
-here: convexity of the functional is required along one geodesic for each
-pair of points only, and observers range over a geodesic cover. Their
-proofs are those of the cited works. Example~\ref{cp:ex-error} shows that
-the last of the quoted estimates is false as stated;
-Lemma~\ref{cp:error} is its corrected form, which we prove; the proof
-uses the telescoping argument of the cited works. All six statements, in
-the form given here, have been verified formally (Appendix~\ref{sec:verification}).
+\cite[Lemma~5.13, Prop.~5.14, Lemma~5.17]{LaM22} were developed by
+Savar\'e \cite{Sav07,Sav11} and are part of the forthcoming work
+\cite{MuSII}; \cite{LaM22} states them without proof and refers to these
+works. We do the same for Lemmas~\ref{cp:deriv} and~\ref{cp:euler} and
+Proposition~\ref{cp:approxEVI}, which give these statements in the form
+needed here, and for the two auxiliary Lemmas~\ref{cp:firstvar}
+and~\ref{cp:CS}, which are taken from \cite{Sav11}. Compared with
+\cite{LaM22}, convexity of the functional is required along one geodesic
+for each pair of points only. For the proofs we refer to
+\cite{Sav11,MuSII}. Example~\ref{cp:ex-error} shows that the bound of
+\cite[Lemma~5.17]{LaM22} is false in the form printed there; we make no
+statement about its form in \cite{Sav11,MuSII}. Lemma~\ref{cp:error} is a
+corrected form, which we prove from Lemma~\ref{cp:euler} by the
+telescoping argument indicated in \cite{LaM22}.
 
 \emph{Hypotheses of the abstract theorem.} \cite[Thm.~5.9]{LaM22} requires
 nested sets $A_\kappa\subset\dom\slope\phi$, compact sublevels of $\phi$, and
@@ -431,8 +435,8 @@ squared distance to an observer $v$ along a geodesic
 (Lemma~\ref{cp:firstvar}), an inequality of Cauchy--Schwarz type under the
 local angle condition (Lemma~\ref{cp:CS}), and the resulting derivative
 estimate (Lemma~\ref{cp:deriv}), which is \cite[Prop.~5.7]{LaM22}. These
-three statements are due to Savar\'e \cite{Sav07,Sav11}; for their proofs
-we refer to \cite{Sav11,MuSII}. Let
+three statements are taken from the work of Savar\'e \cite{Sav11}; for
+their proofs we refer to \cite{Sav11,MuSII}. Let
 $(\calX,\sfd)$ be a geodesic metric space; $\mathrm{Geod}(x,y)$ denotes the set
 of constant-speed geodesics $\gamma_{xy}:[0,1]\to\calX$ from $x$ to $y$. For
 $A\subset\calX$ the \emph{geodesic cover} is
@@ -607,8 +611,8 @@ Part \ref{cp:it-dir} of the next lemma is the Euler--Lagrange inequality in
 the direction of an arbitrary point $v$, the discrete form of the $\EVI$.
 The outcome of parts \ref{cp:it-slope}--\ref{cp:it-abc} is that
 $d_n\le C\tau$ on bounded time intervals when the initial slope is finite.
-The statements of this subsection are those of \cite{Sav11,MuSII}, as quoted
-in \cite{LaM22}, except for the corrected estimate of
+The statements of this subsection are those quoted in \cite{LaM22} from
+\cite{Sav11,MuSII}, in the form needed here, except for the corrected estimate of
 Lemma~\ref{cp:error}, which is proved here; for the other proofs we refer
 to these works.
 
@@ -698,14 +702,10 @@ With $\tau\le1$ and $\varsigma_0\le M$,
 \]
 \end{proof}
 
-The last step combines the geometric and the variational estimate. On
-$(n\tau,(n+1)\tau)$ the derivative estimate \eqref{cp:eq-deriv} bounds the
-derivative of the squared distance from the interpolant to the observer by
-the product of the \emph{backward} geodesic with the geodesic to the
-observer, plus error terms, and \eqref{cp:eq-dir} at $x_n$ bounds this
-product by $\phi(v)-\phi(x_n)$. The inequality is obtained with the
-constant $\hat\lambda$, which is smaller than $\lambda$; this loss is
-recovered in the proof of Theorem~\ref{cp:abstract}.
+The last statement of this subsection is the approximate $\EVI$ for the
+interpolant. It holds with the constant $\hat\lambda$, which is smaller
+than $\lambda$; this loss is recovered in the proof of
+Theorem~\ref{cp:abstract}.
 
 \begin{proposition}[Approximate EVI for the interpolant]\label{cp:approxEVI}
 Let the standing assumptions hold, let $T>0$, $N=\lceil T/\tau\rceil$, and let
@@ -720,23 +720,20 @@ every observer $v\in A^{\rm g}$ and a.e.\ $t\in(0,T)$,
 \end{proposition}
 
 
-We record two elementary inequalities for later use. Let
-$t\in(n\tau,(n+1)\tau)$, $u=u^\tau(t)$, $a=d_{n+1}$, and for an observer
-$v$ put $R=\sfd(u,v)$ and $r=\sfd(x_n,v)$. By admissibility of the
-interpolating geodesic $\gamma_{x_nx_{n+1}}$ and
+We record an elementary energy bound for later use. Let
+$t\in(n\tau,(n+1)\tau)$, $u=u^\tau(t)$ and $a=d_{n+1}$. By admissibility
+of the interpolating geodesic $\gamma_{x_nx_{n+1}}$ and
 $\phi(x_{n+1})\le\phi(x_n)$,
 \begin{equation}\label{cp:eq-phiu}
- \phi(u)\le\phi(x_n)+\frac\ell8a^2,\qquad r^2\le2R^2+2a^2 ,
+ \phi(u)\le\phi(x_n)+\frac\ell8a^2 .
 \end{equation}
-the second inequality because $\sfd(x_n,u)\le a$.
 
 \begin{remark}[No exceptional set]\label{cp:rem-dini}
 The exceptional null set in Proposition~\ref{cp:approxEVI} can be avoided:
 \eqref{cp:eq-approxEVI} holds at every $t\in[0,T)$ if the derivative is
 read as the upper right Dini derivative, which is the derivative of
-Definition~\ref{prelim:EVI}. One uses \eqref{cp:eq-secant} in place of
-\eqref{cp:eq-deriv} on the interval $[n\tau,(n+1)\tau)$ that contains $t$;
-the rest of the computation is pointwise in $t$. We do not need this form
+Definition~\ref{prelim:EVI}; this form rests on \eqref{cp:eq-secant} in
+place of \eqref{cp:eq-deriv}. We do not need this form
 in the text. It has been verified formally, see
 Appendix~\ref{sec:verification}.
 \end{remark}
@@ -903,10 +900,10 @@ them.
 $t\mapsto\phi(u^\tau(t))$. In the formal proof the approximate $\EVI$ is
 used in integrated form on an interval $[t,t']$ contained in one interval of
 each of the two partitions, with the energy $\phi(x_n)$ at the left node in
-place of $\phi(u^\tau(t))$; it follows from \eqref{cp:eq-secant} in the
-same way as Proposition~\ref{cp:approxEVI}. When the two inequalities are
+place of $\phi(u^\tau(t))$; this is the form of
+Proposition~\ref{cp:approxEVI} that rests on \eqref{cp:eq-secant}. When the two inequalities are
 added, the energies of the two observers are bounded by the node energies
-through the first inequality in \eqref{cp:eq-phiu}, and the node energies
+through \eqref{cp:eq-phiu}, and the node energies
 cancel. Letting $t'\downarrow t$ gives the differential inequality for the
 upper right Dini derivative of $t\mapsto F(t,t)$ at every $t\in[0,T)$, and
 \eqref{cp:eq-cauchy} follows with the same constant. In Step~2 the node
@@ -972,7 +969,7 @@ $0\le s<t\le T$ and all regular observers in $K$. This inequality passes
 to every $v\in\dom\phi$ that is the limit, in distance and in energy, of
 regular points lying in $K$.
 
-The proofs are unchanged; here is why. The energy decreases along the
+The statements hold in this localised form, for the following reason. The energy decreases along the
 scheme, so the nodes lie in $\{\phi\le\phi(x_0)\}\subset K$ by
 \ref{cp:K1}. The points of an admissible interpolant lie in $K$ by
 \ref{cp:K3}, and the limit curve lies in $\{\phi\le\phi(x_0)\}$.
@@ -981,13 +978,11 @@ others:
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item between consecutive nodes: in
  Lemma~\ref{cp:euler}\ref{cp:it-energy} and~\ref{cp:it-abc}, in
- \eqref{cp:eq-telescope}, in the first inequality of \eqref{cp:eq-phiu},
+ \eqref{cp:eq-telescope}, in \eqref{cp:eq-phiu},
  and for the continuity of the energies in Step~1;
-\item from a node to the observer: in \eqref{cp:eq-dir}, as it is used in
- Proposition~\ref{cp:approxEVI} for $n\ge1$;
+\item from a node to the observer: in \eqref{cp:eq-dir};
 \item from $x_0$ to the observer: in
- Lemma~\ref{cp:euler}\ref{cp:it-slope}, as it is used in
- Proposition~\ref{cp:approxEVI} for $n=0$;
+ Lemma~\ref{cp:euler}\ref{cp:it-slope};
 \item from $x_0$ to a point of an interpolant or of the limit curve: in
  the lower bound \eqref{cp:eq-lowerphi} of Step~2.
 \end{enumerate}
@@ -1201,9 +1196,10 @@ Writing $r_j=\HK(y_j,z_j)$, $M_j=y_j(X)$, minimality,
 \]
 when $a\tau_j\le1/8$. In SHK instead
 $r_j^2\le2\tau_j(\sfE(y_j)+a+bV)\to0$.
-Minimality and lower semicontinuity give energy convergence, and the first
-inequality of Lemma~\ref{cp:euler}\ref{cp:it-abc}, which uses minimality
-only, gives $\slope{\sfE}(z_j)\le r_j/\tau_j<\infty$.
+Minimality and lower semicontinuity give energy convergence, and the
+slope estimate for a minimiser of one step, which is classical
+\cite{AGS05} and uses minimality only, gives
+$\slope{\sfE}(z_j)\le r_j/\tau_j<\infty$.
 Propositions~\ref{cp:density-hk} and~\ref{cp:density-shk} give positive
 lower and finite upper density bounds. For HK, fix
 $e_1\in\partial E(1)$, require $1+2\tau_j\min\{e_1,0\}>0$, and apply
@@ -1398,8 +1394,8 @@ Theorem~\ref{prelim:MS-error} only for
 Theorem~\ref{cp:main}\ref{cp:it-mm}. The first
 variation of the squared distance, the estimate under the local angle
 condition, the derivative estimate \eqref{cp:eq-deriv}, the discrete Euler
-inequalities, the approximate EVI for the interpolants and the error
-estimate are quoted from \cite{Sav07,Sav11,MuSII}, as explained in
-Section~\ref{cp:ss-points}. Everything else used in the proof of
+inequalities and the approximate EVI for the interpolants are quoted from
+\cite{Sav11,MuSII}, as explained in Section~\ref{cp:ss-points}; the
+corrected error estimate is proved from them. Everything else used in the proof of
 Theorem~\ref{cp:main} is proved in this section.
 \end{remark}
