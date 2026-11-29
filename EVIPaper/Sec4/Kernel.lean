@@ -26,8 +26,10 @@ Paper: `sec-examples.tex`, Proposition `ex:kernel` (`ex:eq-kernelF`), `ex:eq-dil
   `LMSCondition d (-2 (β + m(ℝ)))`; `dilation_kernel` identifies the integrand with
   `-bc/(b + c^{1/d})` (`ex:eq-dilK`).
 
-Not proved here: the slopes `E'(0⁺) = -(β + |m|)`, `E'_∞ = -β` of the Bernstein density,
-its convexity and `C¹` regularity, and Lemma `ex:stieltjes`.
+`Sec4/Bernstein.lean` proves convexity and the two endpoint slopes of the Bernstein density.
+`Sec4/BernsteinRegularity.lean` gives its `C¹` regularity on the closed half-line.
+The integral representations in Lemma `ex:stieltjes` are in `Sec4/Stieltjes.lean`.
+References checked by codex.
 -/
 
 @[expose] public section

@@ -29,6 +29,51 @@ open EVIPaper.Sec2
 /-- The density dilation `c ↦ a E(c/a)`. -/
 noncomputable def dilation (a : ℝ) (E : ℝ → ℝ) (c : ℝ) : ℝ := a * E (c / a)
 
+/-- Lemma `ex:dilation`. At differentiability points the positive dilation has the
+original derivative at the rescaled argument (codex). -/
+theorem hasDerivAt_dilation {a c e : ℝ} {E : ℝ → ℝ} (ha : 0 < a)
+    (hE : HasDerivAt E e (c / a)) : HasDerivAt (dilation a E) e c := by
+  convert (hE.comp c ((hasDerivAt_id c).div_const a)).const_mul a using 1
+  · rfl
+  · field_simp [ha.ne']
+
+/-- Lemma `ex:dilation` for restricted derivatives, including the left and right
+derivatives when the two sets are the corresponding half-lines (codex). -/
+theorem hasDerivWithinAt_dilation {a c e : ℝ} {E : ℝ → ℝ} {s t : Set ℝ} (ha : 0 < a)
+    (hE : HasDerivWithinAt E e t (c / a)) (hst : MapsTo (fun x ↦ x / a) s t) :
+    HasDerivWithinAt (dilation a E) e s c := by
+  convert (hE.comp c ((hasDerivAt_id c).div_const a).hasDerivWithinAt hst).const_mul a using 1
+  · rfl
+  · field_simp [ha.ne']
+
+private theorem dilation_quotient_range (E : ℝ → ℝ) {a : ℝ} (ha : 0 < a) :
+    range (fun c : Ioi (0 : ℝ) ↦ ((dilation a E c / c : ℝ) : EReal)) =
+      range (fun c : Ioi (0 : ℝ) ↦ ((E c / c : ℝ) : EReal)) := by
+  ext r
+  constructor
+  · rintro ⟨c, rfl⟩
+    refine ⟨⟨c / a, div_pos c.property ha⟩, ?_⟩
+    apply congrArg ((↑) : ℝ → EReal)
+    change E (c / a) / (c / a) = a * E (c / a) / c
+    simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
+    ac_rfl
+  · rintro ⟨c, rfl⟩
+    refine ⟨⟨c * a, mul_pos c.property ha⟩, ?_⟩
+    apply congrArg ((↑) : ℝ → EReal)
+    change a * E (c * a / a) / (c * a) = E c / c
+    rw [mul_div_cancel_right₀ _ ha.ne']
+    field_simp [ha.ne', c.property.ne']
+
+/-- A positive dilation preserves the extended initial slope, including `⊥` (codex). -/
+theorem slopeZero_dilation (E : ℝ → ℝ) {a : ℝ} (ha : 0 < a) :
+    slopeZero (dilation a E) = slopeZero E :=
+  congrArg sInf (dilation_quotient_range E ha)
+
+/-- A positive dilation preserves the extended recession slope, including `⊤` (codex). -/
+theorem slopeInf_dilation (E : ℝ → ℝ) {a : ℝ} (ha : 0 < a) :
+    slopeInf (dilation a E) = slopeInf E :=
+  congrArg sSup (dilation_quotient_range E ha)
+
 /-- Scaling only the rho coordinate is a linear map. -/
 def rhoScale (t : ℝ) : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) where
   toFun z := (t * z.1, z.2)

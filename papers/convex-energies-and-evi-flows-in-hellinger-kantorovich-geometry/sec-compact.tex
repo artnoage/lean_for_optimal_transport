@@ -209,7 +209,8 @@ On probabilities $\SHK$ is a strictly increasing function of $\HK$
 contradicted as soon as $\sfE(\mu_1^t)\le\sfE(\mu_1)$ for some $t\in(0,1)$.
 
 \emph{Step 2: absolute continuity.}
-Suppose $\mu_1$ has a singular part $\mu_1^s\ne0$, concentrated on a
+In this step $\rho_1$ denotes the density of the absolutely continuous part
+of $\mu_1$. Suppose $\mu_1$ has a singular part $\mu_1^s\ne0$, concentrated on a
 Lebesgue null set $B$. Then $\Einf<\infty$, because the energy is finite.
 Since $\int_{\bfT^{-1}(B)}q^2\dd\mu_0=\mu_1(B)>0$ and $\mu_0(B)=0$, the set
 $\{q>0\}\cap\bfT^{-1}(B)\setminus B$ has positive $\mu_0$-measure. Choose a
@@ -266,8 +267,7 @@ then for every $a>0$ and every $e\in\partial E(a)$ with $1+2\tau e>0$,
  \qquad\text{a.e.\ in }X .
 \end{equation}
 \item\label{cp:it-iter} \emph{Iteration.} Suppose $0<l\le\rho_0\le u<\infty$.
-Choose $e_l\in\partial E(l)$ and $e_u\in\partial E(u)$ (the same element if
-$l=u$) and put $L:=\max\{e_l,0\}$, $U:=\max\{-e_u,0\}$. If $2\tau U<1$ and
+Choose $e_l\in\partial E(l)$ and $e_u\in\partial E(u)$ and put $L:=\max\{e_l,0\}$, $U:=\max\{-e_u,0\}$. If $2\tau U<1$ and
 $\mu_n=\rho_n\Leb$, $n=1,2,\dots,N$, are successive minimisers
 $($$\mu_n$ minimises $\frac1{2\tau}\HK^2(\mu_{n-1},\cdot)+\sfE$$)$, then
 \begin{equation}\label{cp:eq-iter}
@@ -435,7 +435,7 @@ squared distance to an observer $v$ along a geodesic
 (Lemma~\ref{cp:firstvar}), an inequality of Cauchy--Schwarz type under the
 local angle condition (Lemma~\ref{cp:CS}), and the resulting derivative
 estimate (Lemma~\ref{cp:deriv}), which is \cite[Prop.~5.7]{LaM22}. These
-three statements are due to Savar\'e \cite{Sav07}; for
+three statements belong to the approach of Savar\'e \cite{Sav07}; for
 their proofs we refer to \cite{MuSII}. Let
 $(\calX,\sfd)$ be a geodesic metric space; $\mathrm{Geod}(x,y)$ denotes the set
 of constant-speed geodesics $\gamma_{xy}:[0,1]\to\calX$ from $x$ to $y$. For
@@ -611,10 +611,10 @@ Part \ref{cp:it-dir} of the next lemma is the Euler--Lagrange inequality in
 the direction of an arbitrary point $v$, the discrete form of the $\EVI$.
 The outcome of parts \ref{cp:it-slope}--\ref{cp:it-abc} is that
 $d_n\le C\tau$ on bounded time intervals when the initial slope is finite.
-The statements of this subsection are those quoted in \cite{LaM22} from
-\cite{Sav07,MuSII}, in the form needed here, except for the corrected estimate of
-Lemma~\ref{cp:error}, which is proved here; for the other proofs we refer
-to these works.
+The statements of this subsection are those that \cite{LaM22} states
+without proof, in the form needed here, except for the corrected estimate of
+Lemma~\ref{cp:error}, which is proved here. They belong to the approach of
+Savar\'e \cite{Sav07}; for the other proofs we refer to \cite{MuSII}.
 
 \begin{lemma}[Discrete Euler inequalities]\label{cp:euler}
 Under the standing assumptions the following holds for every $n\ge0$.
@@ -635,8 +635,9 @@ $(1-\ell\tau)\,d_{n+1}/\tau\le \varsigma_n$,\ \ $(1-\ell\tau)\varsigma_{n+1}\le 
 Consequently
 \begin{equation}\label{cp:eq-incr}
  \varsigma_n\le(1-\ell\tau)^{-n}\varsigma_0,\qquad
- d_n\le\tau(1-\ell\tau)^{-n}\varsigma_0\le\tau\,\ee^{2\ell n\tau}\varsigma_0 .
+ d_n\le\tau(1-\ell\tau)^{-n}\varsigma_0\le\tau\,\ee^{2\ell n\tau}\varsigma_0 ,
 \end{equation}
+the second for $n\ge1$.
 \end{enumerate}
 \end{lemma}
 
@@ -1054,10 +1055,13 @@ but its proof gives the assertion for every geodesic and every observer in
 the geodesic cover, by three facts: \cite[Lemma~6.2]{LaM22}
 $($\cite[Lemma~4.9]{LaM19}$)$ bounds the marginal densities and the transport
 distance for \emph{any} optimal plan between measures of a class
-$\widetilde{\calM}_{d_1,d_2}(X)$ defined by bounds on the mass of balls;
+$\widetilde{\calM}_{d_1,d_2}(X)$ defined by bounds on the mass of balls of
+radius $d_1$, where $0<d_1<\frac\pi2$ $($this upper bound is a hypothesis of
+\cite[Lemma~4.9]{LaM19}; it is missing in \cite[Lemma~6.2]{LaM22}, which
+fails for $d_1=\frac\pi2$$)$;
 \cite[Lemma~6.3]{LaM22} $($\cite[Lemma~4.10]{LaM19}$)$ places \emph{any}
 constant-speed geodesic between two points of $\calM_\delta(X)$ in this
-class, which therefore contains the geodesic cover; and the proof starts
+class with such a radius, which therefore contains the geodesic cover; and the proof starts
 from an arbitrary geodesic between points of $\calM_\delta(X)$ and uses of
 the observer only that it lies in this class. LAC is
 \cite[Thm.~4.2]{LaM19}.
@@ -1218,7 +1222,8 @@ density between two positive constants and finite slope.
 \begin{lemma}[Invariant sets]\label{cp:invariance}
 Assume that $\sfE$ is weakly geodesically $\lambda$-convex on
 $(\calM(X),\HK)$, respectively on $(\calP(X),\SHK)$, and define for $j\in\N$,
-$j\ge2$,
+$j\ge2$ $($the numbering in Theorem~\ref{cp:abstract} starts at $1$; shift
+the index$)$,
 \begin{equation}\label{cp:eq-Aj}
  A_j:=\calM_{1/j}(X)\cap\{\slope{\sfE}\le j\},\qquad\text{respectively}\qquad
  A_j:=\calP(X)\cap\calM_{1/j}(X)\cap\{\slope{\sfE}\le j\},
@@ -1244,7 +1249,7 @@ as in Proposition~\ref{cp:density-hk}\ref{cp:it-iter}, $a$ as in
 For $\tau\le\tau_*$ minimisers exist at every step by
 Lemma~\ref{cp:exist}, all iterates have positive densities by
 Proposition~\ref{cp:density-hk}\ref{cp:it-low}, and for
-$n\le N=\lceil T/\tau\rceil$, that is $n\tau<T+1$,
+$n\le N=\lceil T/\tau\rceil$, hence $n\tau<T+1$,
 \eqref{cp:eq-iterexp} gives
 $l\,\ee^{-4L(T+1)}\le\rho_n\le u\,\ee^{8U(T+1)}$. By \eqref{cp:eq-incr},
 which holds under weak convexity,
@@ -1282,7 +1287,8 @@ $\tau>0$ $($for all $\tau>0$ in the $\SHK$ case$)$ exact minimizing movement
 schemes started at $\mu_0$ exist, and for every choice of the minimisers the
 piecewise constant interpolants and all geodesic interpolants converge to
 $t\mapsto S_t\mu_0$ locally uniformly on $[0,\infty)$ as $\tau\downarrow0$.
-For $0<\tau<1$ and $12\ell\tau\le1$, where $\ell=-\min\{\lambda,0\}$, the
+For every exact scheme with step $0<\tau<1$ and $12\ell\tau\le1$, where
+$\ell=-\min\{\lambda,0\}$, the
 piecewise constant interpolant satisfies \eqref{prelim:eq-MSerror} with
 $\phi=\sfE$ and convexity constant $-\ell$.
 \end{enumerate}
@@ -1358,8 +1364,12 @@ argument; see Remark~\ref{cp:rem-local} and
 Theorem~\ref{sub:abstract}.
 
 (b) \emph{Energies.} The theorem covers the energies of
-Theorem~\ref{prelim:LMS} and the spherical examples of
-Sections~\ref{sec:transfer} and~\ref{sec:examples}, including energies
+Theorem~\ref{prelim:LMS} and those spherical examples of
+Sections~\ref{sec:transfer} and~\ref{sec:examples} that are weakly
+geodesically $\lambda$-convex on the whole of $(\calP(X),\SHK)$ for some
+$\lambda\in\R$ $($for $\int\rho^m$, $m>1$, on a domain of diameter larger
+than $\frac\pi2$ there is no such $\lambda$ by Theorem~\ref{tr:necessary};
+see Section~\ref{sec:sublevel}$)$, including energies
 with infinite slope at density-bounded measures or noncompact sublevels
 (Examples~\ref{cp:ex-slope} and~\ref{cp:ex-sublevel}). Unlike the original
 proofs, the proofs given here do not use differentiability or strict
@@ -1394,8 +1404,9 @@ Theorem~\ref{prelim:MS-error} only for
 Theorem~\ref{cp:main}\ref{cp:it-mm}. The first
 variation of the squared distance, the estimate under the local angle
 condition, the derivative estimate \eqref{cp:eq-deriv}, the discrete Euler
-inequalities and the approximate EVI for the interpolants are quoted from
-\cite{Sav07,MuSII}, as explained in Section~\ref{cp:ss-points}; the
+inequalities and the approximate EVI for the interpolants are stated
+without proof and belong to the approach of \cite{Sav07}; their proofs are
+part of \cite{MuSII}, as explained in Section~\ref{cp:ss-points}; the
 corrected error estimate is proved from them. Everything else used in the proof of
 Theorem~\ref{cp:main} is proved in this section.
 \end{remark}

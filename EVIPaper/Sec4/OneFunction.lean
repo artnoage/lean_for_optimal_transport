@@ -28,9 +28,11 @@ The substitution `E(c) = s^{d-1} G(s)`, `s = c^{1/d}`, is written `Eof d G c = c
 * `ex_d2` — **sufficiency** in Theorem `ex:d2`: for `d = 2`, `P ≥ 0`, `G'' ≥ 0` and
   `2G' ≥ λ` imply `LMSCondition 2 λ E`.
 
-The "only if" directions (`ex_Cd_iff`, `ex_d2_iff`, `ex_d2_iff_density`) are in
-`Sec4/ReducedConverse.lean`.  Not proved: the statements about the best constant,
-`E'_∞ = G'(∞)`, and Remark `ex:rem-d2`.
+`Sec4/ReducedConverse.lean` proves the converses (`ex_Cd_iff`, `ex_d2_iff`, `ex_d2_iff_density`).
+`Sec4/EndpointSlopes.lean` gives the best scalar constant and identifies the recession slope
+with the limiting profile derivative. For Remark `ex:rem-d2`, see `Sec4/DimensionTwoExamples.lean`
+for the boundary identities, `Sec4/NonsmoothSecants.lean` for the nonsmooth characterization,
+and `Inst/Sec4/InternalEnergy.lean` for sharpness on measures. References checked by codex.
 -/
 
 @[expose] public section

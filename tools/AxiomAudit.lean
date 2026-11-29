@@ -246,6 +246,10 @@ audited here once.
 #print axioms EVIPaper.Sec4.Bform_sos
 #print axioms EVIPaper.Sec4.ex_Kd
 #print axioms EVIPaper.Sec4.Nfun_dilation
+#print axioms EVIPaper.Sec4.hasDerivAt_dilation
+#print axioms EVIPaper.Sec4.hasDerivWithinAt_dilation
+#print axioms EVIPaper.Sec4.slopeZero_dilation
+#print axioms EVIPaper.Sec4.slopeInf_dilation
 #print axioms EVIPaper.Sec4.dilation_mixture_properties
 #print axioms EVIPaper.Sec4.Fq_kernel
 #print axioms EVIPaper.Sec4.ex_kernel
