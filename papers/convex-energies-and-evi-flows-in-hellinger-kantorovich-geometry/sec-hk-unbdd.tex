@@ -56,9 +56,11 @@ $R\ge\max\{2R_0,1,R_{\min}\}$.
 Bounded densities of compact support have finite energy and are dense in
 $\calM(\Om)$ (truncate, then average over finite partitions). Thus
 $\overline{\dom\sfE}=\calM(\Om)$, without moment assumptions.
-Examples include $\sum_i\alpha_ic^{p_i}+\beta c$, $p_i>1$, with
-$\lambda=2\beta$, the Bernstein energies, and the shifted powers of
-Section~\ref{sec:examples}. The hypothesis $\ezero> -\infty$ is substantive:
+Examples include the finite sums $\sum_i\alpha_ic^{p_i}+\beta c$ with
+$\alpha_i\ge0$, $p_i>1$ and $\beta\in\R$, for which $\lambda=2\beta$, the
+Bernstein energies, and the shifted powers in the parameter ranges of
+Theorem~\ref{ex:shifted}. The sign condition matters: convexity of a signed
+sum of powers does not imply~\ref{hk:H2}. The hypothesis $\ezero> -\infty$ is substantive:
 for $E=-c^q$, $0<q<1$, spreading fixed mass $m$ over volume $V$ gives energy
 $-m^qV^{1-q}\to-\infty$ at bounded HK cost. Adding arbitrarily small such
 mass makes the energy unbounded below in every HK ball on an unbounded
@@ -171,7 +173,7 @@ The constants do not depend on $R$.
 First take regular initial data on $\Om_R$, that is, with density between
 two positive constants and finite slope (Section~\ref{cp:ss-abstract}).
 Density bounds persist by Proposition~\ref{cp:density-hk}.
-For $\tau\ezero^-\le1/10$, Lemma~\ref{hk:growth} gives
+For $\tau\ezero^-\le1/10$ and $\tau\le T$, Lemma~\ref{hk:growth} gives
 $k^{2n}\le\ee^{5\ezero^-n\tau}\le K_T$ and $\mu_n(\Om)\le K_TM_0$ for
 $n\tau\le T$. Minimality and the lower bound in
 \eqref{prelim:eq-energybounds} give the action bound
@@ -195,7 +197,9 @@ Iteration, $k^{2(n-j)},k^{3/2}\le K_T$, and \eqref{hk:eq-action} yield
  \int\varphi\dd\mu_n\le K_T\int\varphi\dd\mu_0
  +\tfrac\pi2 L K_T^{5/2}\sqrt{M_0TD_T}.
 \end{equation}
-Theorem~\ref{cp:main}\ref{cp:it-mm} on $\Om_R$ passes this bound to the flow.
+Theorem~\ref{cp:main}\ref{cp:it-mm} on $\Om_R$ passes this bound to the flow:
+for $t\le T$ use the steps $\tau=t/m$, $m\to\infty$, for which $t$ is a node
+with $m\tau=t\le T$.
 For general
 finite-energy initial data use the energy-recovery sequence of
 Lemma~\ref{cp:recovery}; contraction passes the curves to the limit, while
@@ -214,7 +218,7 @@ on the larger ball, but $u^{R'}(s)$ may charge $\Om_{R'}\setminus\Om_R$ and
 is then not a point of the space on which $u^R$ satisfies its EVI. We use
 the truncation $P_Ru^{R'}(s)$ as observer instead. By
 \eqref{prelim:eq-truncHK} this costs an error of order $\sqrt\eps$ in the distance
-and $\eps$ in the energy, where $\eps\sim1/R$ bounds the mass of
+and raises the energy by at most a multiple of $\eps$, where $\eps\sim1/R$ bounds the mass of
 $u^{R'}(s)$ outside $B_R$. The error in the distance enters once for each
 time interval on which the EVI is applied, however short, so it cannot be
 absorbed in a differential inequality. We therefore apply the EVI on a grid
@@ -370,7 +374,7 @@ $J(\mu)\ge[k^{-1}M-2\sqrt{MM_0}+M_0]/(2\tau)$ by
 \eqref{prelim:eq-energybounds} and \eqref{prelim:eq-massbound}.
 Thus $\inf J$ is finite and minimizing sequences have bounded mass.
 Let $F=\Om\setminus B_{\rho+\pi/2}$,
-$\eps=\mu_0(\Om\setminus B_\rho)$ and $a=\mu(F)\ge\eps$.
+$\eps=\mu_0(\Om\setminus B_\rho)$ and $a=\mu(F)$.
 The far-cut estimate of Lemma~\ref{prelim:split} and
 $\sfE(\mu)-\sfE(\mu|_{F^c})\ge\ezero a$ give
 \begin{equation}\label{hk:eq-cutJ}
@@ -378,11 +382,12 @@ $\sfE(\mu)-\sfE(\mu|_{F^c})\ge\ezero a$ give
 \end{equation}
 For a minimizing sequence $\mu^j$, let
 $\delta_j=J(\mu^j)-\inf J\to0$. Solving the resulting quadratic yields
-$a_j\le4k^2(\eps+\tau k^{-1}\delta_j)$ when $a_j\ge\eps$.
+$a_j\le4k^2(\eps+\tau k^{-1}\delta_j)$ for $a_j=\mu^j(F)$.
 Consequently
 \[
  \limsup_j\mu^j(\Om\setminus B_{\rho+\pi/2})
- \le\max\{1,4k^2\}\mu_0(\Om\setminus B_\rho)\longrightarrow0.
+ \le4k^2\mu_0(\Om\setminus B_\rho)\longrightarrow0
+ \qquad(\rho\to\infty).
 \]
 The finitely many initial members cause no tightness problem. Prokhorov's
 theorem and lower semicontinuity of HK and $\sfE$ give a minimizer.
@@ -398,7 +403,7 @@ $\sigma$ which that estimate prescribes; Lemma~\ref{prelim:envelope} gives
 finiteness only for small $\sigma$.
 
 \begin{theorem}[Exact minimizing movements]\label{hk:mm}
-Under Theorem~\ref{hk:main}, let $\lambda_0=\min\{\lambda,0\}$ and assume
+Under the hypotheses of Theorem~\ref{hk:main}, let $\lambda_0=\min\{\lambda,0\}$ and assume
 $0<\tau<1$, $-12\lambda_0\tau\le1$, $1+2\tau\ezero>0$.
 Every finite-energy initial value admits exact steps on $\calM(\Om)$.
 Every resulting scheme satisfies the two estimates of
@@ -411,10 +416,12 @@ from those values converges locally uniformly to the flow.
 
 \begin{proof}
 Lemma~\ref{hk:minimiser} gives exact steps, and minimality keeps their
-energies finite. The LMS criterion makes $\dom\sfE$ geodesic, so
+energies finite. The space $(\calM(\Om),\HK)$ is geodesic and $\sfE$ is
+geodesically $\lambda_0$-convex by \ref{hk:H2}, so
 Theorem~\ref{prelim:MS-error}(a) applies to the EVI flow, which is an
 $\EVI_{\lambda_0}$ flow as well. For its envelope,
-convexity along $t^2c\mathbf1_A\Leb$, first as $t\downarrow0$ and then
+convexity along $t^2c\mathbf1_A\Leb$, for a Borel set $A\subset\Om$ with
+$0<|A|<\infty$, first as $t\downarrow0$ and then
 $c\downarrow0$, gives $\lambda\le2\ezero$. Let
 $\sigma=\int_0^{3\sqrt{\tau t_\tau}}\ee^{\lambda_0r}\dd r$. Then
 $1+2\sigma\ezero>0$: if $\lambda_0<0$, then $\sigma<1/|\lambda_0|$ and
