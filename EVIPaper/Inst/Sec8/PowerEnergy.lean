@@ -2135,6 +2135,61 @@ theorem sub_powers_unbdd_regularizing_extension :
 
 end EVIPaper.Sec8
 
+namespace EVIPaper.Sec8
+
+open MeasureTheory Set Sec2
+
+/-- Corollary 8.13 (`sub:powers-measure-data`). On every closed convex Euclidean
+domain with nonempty interior, the finite-energy power flow extends uniquely by
+continuity to all probabilities. At positive times its density lies in `Lᴾ` for
+the largest exponent `P`, it satisfies the local energy bound, and every shift
+satisfies the integrated EVI at each admissible level. — codex -/
+theorem sub_powers_measure_data {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Fintype ι] [Nonempty ι]
+    {Ω : Set V} [hΩ : IsClosed Ω] (hc : Convex ℝ Ω) (hi : (interior Ω).Nonempty)
+    {α p : ι → ℝ} (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
+    let P := Finset.univ.sup' Finset.univ_nonempty p
+    let A := P * 2 ^ (P + 1)
+    let ref := (volume : Measure V).comap (Subtype.val : Ω → V)
+    letI : SigmaFinite ref := sigmaFinite_subdomainReference hΩ.measurableSet volume
+    let φ := powerEuclideanEnergy (Ω := Ω) volume (fun i ↦ (hα i).le) hp
+    ∃ S F : ℝ → SHKMeasure Ω → SHKMeasure Ω,
+      (∀ ν ∈ dom φ, S 0 ν = ν ∧ IsSublevelSolution φ (powerLam P) (fun t ↦ S t ν)) ∧
+      IsLinearSublevelExtensionOn φ S F univ 0 A 0 ∧
+      (∀ t ≥ 0, Continuous (F t) ∧ ∀ G : SHKMeasure Ω → SHKMeasure Ω, Continuous G →
+        (∀ ν ∈ dom φ, G ν = S t ν) → G = F t) ∧
+      (∀ ν t, 0 < t → (F t ν).toProbabilityMeasure.toMeasure ≪ ref ∧
+        MemLp (measureDensity (F t ν).toHKMeasure ref) (ENNReal.ofReal P) ref) ∧
+      (∀ ν, ∀ w ∈ dom φ, dist ν w ^ 2 < 1 / A → ∀ t > 0,
+        φ (F t ν) ≤ ((3 * (φ w).toReal + dist ν w ^ 2 / t : ℝ) : EReal)) ∧
+      (∀ ν s, 0 < s → ∀ c : ℝ, φ (F s ν) ≤ (c : EReal) → ∀ w ∈ sublevel φ c,
+        ∀ a b : ℝ, 0 ≤ a → a < b → EVIInequality φ (-(A * c)) (fun h ↦ F (s + h) ν) w a b) := by
+  intro P A ref φ
+  let _ : SigmaFinite ref := sigmaFinite_subdomainReference hΩ.measurableSet volume
+  have hmax (i : ι) : p i ≤ P := Finset.le_sup' p (Finset.mem_univ i)
+  obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := ι)) p
+  have hP : 0 < P := (zero_lt_one.trans (hp j)).trans_le (hmax j)
+  obtain ⟨S, F, hS, hF, hunique⟩ := sub_powers_unbdd_regularizing_extension volume hc hi
+    (fun i ↦ (hα i).le) hp ⟨j, hα j⟩ hmax
+  have hlsc : LowerSemicontinuous φ := (lowerSemicontinuous_powerRelaxedEnergy_ball ref
+    (subdomainReference_closedBall_ne_top volume hΩ) (fun i ↦ (hα i).le) (fun i ↦ (hp i).le)).comp
+      SHKMeasure.lipschitzWith_toHKMeasure.continuous
+  have hn (ν : SHKMeasure Ω) : 0 ≤ φ ν :=
+    powerRelaxedEnergy_nonneg ref (fun i ↦ (hα i).le) (fun i ↦ (hp i).le) ν.toHKMeasure
+  refine ⟨S, F, hS, hF, hunique, ?_, ?_, ?_⟩
+  · intro ν t ht
+    exact (powerEuclideanEnergy_mem_dom_iff_memLp volume (fun i ↦ (hα i).le) hp
+      hmax ⟨j, hα j, hj.symm⟩ (F t ν)).mp (hF.enters ν (mem_univ ν) t ht)
+  · intro ν w hw hdist t ht
+    exact hF.power_energy_all_time hP hlsc hn (fun z hz ↦ (hS z hz).2) hw hdist ht
+  · intro ν s hs c hlevel
+    have hshift := hF.shift_solution (fun z hz ↦ (hS z hz).2) (mem_univ ν) hs
+    have hc₀ : 0 ≤ c := EReal.coe_nonneg.mp ((hn _).trans hlevel)
+    simpa only [powerLam_of_nonneg P hc₀, A] using
+      hshift.evi c (by simpa only [add_zero] using hlevel)
+
+end EVIPaper.Sec8
+
 /-! ### Uniform dependence in (sub:eq-cauchy) and Theorem `sub:powers-unbdd`(v) (codex) -/
 
 namespace EVIPaper.Sec8

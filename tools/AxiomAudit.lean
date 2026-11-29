@@ -5067,3 +5067,7 @@ end LETConcentrationAuxiliaries
 #print axioms EVIPaper.Sec5.hkStep_upperChemicalPotential_scaled
 #print axioms EVIPaper.Sec5.hkStep_upperChemicalPotential_scaled_with_vacuum
 #print axioms EVIPaper.Sec5.hkStep_upperChemicalPotential
+
+-- codex. The single measure-level statements of Theorem 3.2 and Corollary 8.13.
+#print axioms EVIPaper.Sec3.tr_T1_measures
+#print axioms EVIPaper.Sec8.sub_powers_measure_data

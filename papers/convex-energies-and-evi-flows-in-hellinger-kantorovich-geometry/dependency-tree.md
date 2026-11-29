@@ -9,9 +9,13 @@ statements it depends on. Names of Lean theorems are relative to the namespace `
 
 Lean definitions of HKMeasure/SHKMeasure, the physical cone with cutoff pi, homogeneous marginals, the finite-cost infimum defining HK^2, densities and the guarded relaxed energy.
 
+Lean: `HKMeasure`, `SHKMeasure`, `PhysicalCone`, `PhysicalCone.costSq`, `homogeneousMarginal`, `AdmissiblePlan`, `hkCostInf`, `measureDensity`, `relaxedEnergy`
+
 ### `G11` — Physical cone: metric, Borel structure, second countability
 
 For a Borel metric base X the cone C(X) with d^2 = r0^2 + r1^2 - 2 r0 r1 cos(d ∧ pi) is a metric space whose measurable structure is Borel; it is second countable/complete if X is.
+
+Lean: `PhysicalCone.dist_sq`, `PhysicalCone.instBorelSpace`, `PhysicalCone.instSecondCountableTopology`, `PhysicalCone.instCompleteSpace`
 
 Depends on: `X3`
 
@@ -19,11 +23,15 @@ Depends on: `X3`
 
 Finite plans with a common marginal can be glued; the homogeneous three-plan gluing keeps exact adjacent costs and admissibility.
 
+Lean: `FinitePlan.exists_gluing`, `exists_homogeneous_gluing`, `admissiblePlan_outer_of_adjacent`
+
 Depends on: `X3`
 
 ### `M5` — Prokhorov compactness for finite measures
 
 Bounded mass and uniformly small mass outside compact sets give compact narrow closure; the converse holds on complete separable metric spaces; the narrow topology is metrizable.
+
+Lean: `FiniteMeasureOps.isCompact_closure_of_mass_le_of_tight`, `FiniteMeasureOps.isCompact_closure_iff_mass_bounded_and_tight`, `FiniteMeasureOps.metrizableSpace_finiteMeasure`
 
 ### `E16` — The cutoff-pi and cutoff-pi/2 cone infima agree
 
@@ -45,6 +53,8 @@ Depends on: `G11`, `M2`
 
 Every pair of finite measures on a complete second-countable metric space has an optimal probability plan on the joint-radius sphere of the cone.
 
+Lean: `exists_sphericalPlan_attaining_hkCostInf`
+
 Depends on: `G11`, `M5`
 
 ### `E9` — Scaling identity (2.5) and scaling of optimal plans
@@ -58,6 +68,8 @@ Depends on: `E5`
 ### `E6` — LET = HK^2, attainment, correspondence of optimal plans
 
 On a Polish metric base the logarithmic entropy-transport minimum equals HK^2 for all finite measures, is attained, and its minimisers correspond to optimal cone plans (all of LMS18 Thm 7.20 with the corrected Lemma 7.9(iii)).
+
+Lean: `LogEntropyTransport.iInf_objective_eq_hkDistance_sq`, `LogEntropyTransport.exists_ordinaryPlan_minimizes`, `LogEntropyTransport.exists_minimizer_lifting_dilatedActivePlan`
 
 Depends on: `E16`, `E4`, `E5`, `M2`
 
@@ -129,6 +141,8 @@ Depends on: `E4`, `E5`, `E6`
 
 (P(X),SHK) is complete and separable and SHK metrises narrow convergence on a complete second-countable Borel metric base; P(X) is compact for compact X.
 
+Lean: `SHKMeasure.instCompleteSpace`, `SHKMeasure.instSeparableSpace`, `SHKMeasure.metricTopology_eq_narrowTopology`, `SHKMeasure.instCompactSpace`
+
 Depends on: `E7`, `S1`
 
 ### `S3.geo` — SHK is geodesic; correspondence of SHK and HK geodesics
@@ -142,6 +156,8 @@ Depends on: `E8`, `G3`, `S2`, `tr:lift.unique`
 ### `P3.1` — Interface (c): radial growth bound of relaxed energies
 
 For a probability nu on a nonempty complete second-countable Borel metric base, a sigma-finite reference, a real L >= E'_inf, and the negative part of the energy finite on every finite measure (supplied by a finite reference or by e0 > -inf): E(r^2 nu) <= E(s^2 nu) + L (r^2 - s^2) for 0 < s <= r, singular part included.
+
+Lean: `Sec3.radialGrowthBound_relaxedEnergy`, `relaxedEnergy_smul_le`
 
 Depends on: `S2`, `prelim:energy`
 
@@ -197,17 +213,23 @@ Depends on: `MuS20.EVI`
 
 E(mu) = ∫ E(rho) dx + E'_inf mu^s(Omega) for convex E continuous at 0 with E(0)=0, Omega bounded or e0 > -inf; it satisfies e0 mu(Omega) <= E(mu) <= E'_inf mu(Omega).
 
+Lean: `relaxedEnergy`, `Sec2.prelim_eq_energybounds`, `energyNegative_ne_top_of_slopeZero_ne_bot`, `energyNegative_ne_top_of_finite_reference`
+
 Depends on: `X3`
 
 ### `prelim:dominated` — Dominated measures (Lemma 2.9)
 
 For nu <= mu the energy of nu is controlled by that of mu (signed restriction estimate), under Omega bounded or e0 > -inf.
 
+Lean: `relaxedEnergy_dominated`, `relaxedEnergy_le_of_dominated`, `relaxedEnergy_restrict_add_le`
+
 Depends on: `prelim:energy`
 
 ### `prelim:lsc` — Lower semicontinuity of the relaxed energy (Lemma 2.10)
 
 The relaxed energy is lower semicontinuous for narrow convergence, for HK and for SHK: finite reference measure and any admissible E, or ball-finite reference and finite e0.
+
+Lean: `LSC.lowerSemicontinuous_relaxedEnergy_narrow_finite`, `LSC.lowerSemicontinuous_relaxedEnergy_narrow_of_slopeZero_ne_bot`, `LSC.lowerSemicontinuous_relaxedEnergy_hk_finite`, `LSC.lowerSemicontinuous_relaxedEnergy_shk_finite`, `LSC.lowerSemicontinuous_relaxedEnergy_hk_shk_of_slopeZero_ne_bot`
 
 Depends on: `E7`, `prelim:energy`
 
@@ -263,6 +285,8 @@ Depends on: `prelim:LMS.nec`, `prelim:LMS.suff`
 
 For closed Omega' in Omega, HK and SHK restrict isometrically to measures on Omega', the set of such measures is closed, energies agree, and EVI on Omega' is EVI on Omega with observers on Omega'.
 
+Lean: `Sec2.prelim_normalise_subdomain_dist`, `HKMeasure.isClosedEmbedding_extend`, `SHKMeasure.isClosedEmbedding_extend`, `relaxedEnergy_extend`, `Sec2.prelim_normalise_hk_evi`, `Sec2.prelim_normalise_shk_evi`
+
 Depends on: `E7`, `prelim:energy`
 
 ### `prelim:split` — Plan splitting (2.37) and far-cut inequality (2.38) (Lemma 2.22)
@@ -309,6 +333,8 @@ Lean: `tr_planar`
 
 If E is HK-lsc and strongly geodesically Lambda-convex on (M(Omega),HK), and D_r E <= C along an SHK geodesic nu of finite energy, then E is (Lambda - C)-convex along nu.
 
+Lean: `Sec3.tr_T1_measures`, `Sec3.tr_T1_HK`, `Sec3.tr_T1`
+
 Depends on: `S2`, `tr:planar`
 
 ### `tr:lift.unique` — Lift of a given SHK geodesic and its uniqueness (the Lean part of Lemma 3.4)
@@ -323,7 +349,7 @@ Depends on: `S2`
 
 mu0, mu1 in M(Omega) nonzero and not proportional, m_i = mu_i(Omega), nu_i = mu_i/m_i, delta = SHK(nu0,nu1) in (0,pi/2], z(t) = (1-t) sqrt(m0) + t sqrt(m1) e^{i delta} = |z(t)| e^{i theta(t)}. Then theta is continuous and increasing from 0 to delta and |z(1) - z(0)| = HK(mu0,mu1). If there is only one HK geodesic Gamma from mu0 to mu1, then there is only one SHK geodesic sigma from nu0 to nu1, and Gamma_t(Omega) = |z(t)|^2, sigma(theta(t)/delta) = Gamma_t/Gamma_t(Omega) for t in [0,1]. One direction only: uniqueness on the cone gives uniqueness on the sphere.
 
-Lean: `Sec3.tr_lift_measures`, `Sec3.tr_lift_chord_angle`, `Sec2.shkPositiveGeodesicEquiv`, `Sec2.shkPositiveGeodesicEquiv_normalize`, `CodexConeCoverage.chord_angle_continuous_increasing`, `CodexConeCoverage.unique_trace_with_formula`
+Lean: `Sec3.tr_lift_measures`, `Sec3.tr_lift_chord_angle`, `Sec2.shkPositiveGeodesicEquiv`, `Sec2.shkPositiveGeodesicEquiv_normalize`
 
 Depends on: `G3`, `S2`, `S3.geo`, `tr:lift.unique`
 
@@ -643,6 +669,8 @@ Lean: `EVIPaper.Sec2.LMSCurvature.convexOn_curve`, `EVIPaper.Sec2.LMSCurvature.w
 
 The only HK geodesic from 0 to mu1 is t^2 mu1 (and symmetrically).
 
+Lean: `HKMeasure.eq_scaleRadius_of_geodesic_from_zero`, `HKMeasure.eq_scaleRadius_of_geodesic_to_zero`
+
 Depends on: `tr:geo-unique`
 
 ### `G0.6` — Weak duality for HK at scale tau > 0
@@ -909,7 +937,7 @@ Lean: `cp_CS`
 
 Under kappa-semiconcavity and LAC, the derivative of the squared distance to an observer along a geodesic is controlled by that along a second geodesic. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
-Lean: `cp_deriv`
+Lean: `cp_deriv0`, `cp_deriv`, `cp_deriv0_secant`, `cp_deriv_secant`, `GeomHyp.deriv`
 
 Depends on: `cp:CS`, `cp:firstvar`
 
@@ -917,7 +945,7 @@ Depends on: `cp:CS`, `cp:firstvar`
 
 For an exact step: directional inequality, slope bound |d phi|(x_{n+1}) <= d(x_n,x_{n+1})/tau and energy inequality. Statement due to Savaré and Muratori–Savaré, quoted without proof.
 
-Lean: `cp_euler_dir`, `cp_euler_slope`
+Lean: `cp_euler_dir`, `cp_euler_slope`, `cp_euler_energy`, `cp_euler_slope_step`, `Standing.cp_euler_d2`, `Standing.cp_euler_d3`, `Standing.cp_eq_incr_slope`, `Standing.cp_eq_incr_dist`
 
 Depends on: `cp:firstvar`
 
@@ -925,7 +953,7 @@ Depends on: `cp:firstvar`
 
 The accumulated error of the scheme over [0,T] is bounded by a telescoping sum of order tau (corrects LaM22 Lemma 5.17).
 
-Lean: `Standing.cp_error`
+Lean: `Standing.cp_eq_telescope`, `Standing.cp_error`
 
 Depends on: `cp:euler`
 
@@ -949,7 +977,7 @@ Depends on: `MuS20.EVI`, `cp:approxEVI`, `cp:error`, `cp:euler`
 
 Under the assumptions of the abstract theorem phi is lambda-convex along every geodesic joining points of its domain inside the closure of the domain.
 
-Lean: `cp_strong'`
+Lean: `cp_strong'`, `cp_strong_of_abstract'`
 
 Depends on: `cp:abstract`, `prelim:MS-convex`
 
@@ -1101,6 +1129,8 @@ Depends on: `hk:main`, `hk:minimiser`, `prelim:MS-error`, `prelim:envelope`
 
 For E with bounded derivative and nu, mu of equal mass: |E(nu) - E(mu)| is controlled by omega times the mass of (nu - mu)^+; cut-and-renormalise bound.
 
+Lean: `Sec7.shk_eq_energy_measures`, `Sec2.prelim_eq_truncEs`
+
 Depends on: `prelim:energy`
 
 ### `shk:growth` — Growth bound for one SHK step (Lemma 7.3)
@@ -1221,6 +1251,6 @@ Depends on: `sub:restrict`
 
 Omega in R^d closed convex with nonempty interior, bounded or unbounded; E a sum of powers as in (8.10), p = max p_i, A = p 2^{p+1}. The flow of Theorem 8.7 extends uniquely by continuity to (P(Omega), SHK). For every initial probability nu_0 the measure u(t) has an L^p density at every t > 0; for w in dom E with SHK^2(nu_0,w) < 1/A: E(u(t)) <= 3E(w) + SHK^2(nu_0,w)/t; for s > 0 the shift satisfies (8.14) for every c >= E(u(s)) and observers of energy at most c.
 
-Lean: `Sec8.sub_powers_unbdd_regularizing_extension`, `Sec8.sub_powers_compact_regularizing_extension_of_linear_sublevels`, `IsLinearSublevelExtensionOn.power_energy_all_time`, `IsLinearSublevelExtensionOn.continuous_unique_map`, `powerEuclideanEnergy_mem_dom_iff_memLp`
+Lean: `Sec8.sub_powers_measure_data`, `Sec8.sub_powers_unbdd_regularizing_extension`, `Sec8.sub_powers_compact_regularizing_extension_of_linear_sublevels`, `IsLinearSublevelExtensionOn.power_energy_all_time`, `IsLinearSublevelExtensionOn.continuous_unique_map`, `powerEuclideanEnergy_mem_dom_iff_memLp`
 
 Depends on: `prelim:cone`, `sub:linear-extension`, `sub:powers-compact`

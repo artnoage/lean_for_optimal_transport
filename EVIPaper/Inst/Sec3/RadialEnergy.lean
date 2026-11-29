@@ -17,6 +17,39 @@ namespace EVIPaper.Sec3
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+open Filter Topology Sec2 in
+/-- Theorem 3.2 (`tr:T1`). On a given SHK geodesic, a uniform upper bound on the
+ordinary right radial derivative of a strongly HK-convex energy gives the printed
+real convexity inequality. The derivative may equal minus infinity. — codex -/
+theorem tr_T1_measures {X : Type*} [MeasurableSpace X] [MetricSpace X] [BorelSpace X]
+    [CompleteSpace X] [SecondCountableTopology X]
+    {φ : HKMeasure X → EReal} {Λ C : ℝ} (hlsc : LowerSemicontinuous φ)
+    (hbot : NeverBot φ) (hconv : StronglyGeodesicallyConvex φ Λ)
+    {ν : ℝ → SHKMeasure X} (hν : IsGeodesic ν)
+    (hfin : ∀ t ∈ Icc (0 : ℝ) 1, φ (ν t).toHKMeasure < ⊤)
+    (hr : ∀ t ∈ Icc (0 : ℝ) 1, ∃ D : EReal, D ≤ (C : EReal) ∧
+      Tendsto (fun h : ℝ ↦ ((h⁻¹ : ℝ) : EReal) *
+        (φ ⟨((1 + h) ^ 2).toNNReal • (ν t).toHKMeasure.toFiniteMeasure⟩ -
+          φ (ν t).toHKMeasure)) (𝓝[>] 0) (𝓝 D)) :
+    ConvexOn ℝ (Icc (0 : ℝ) 1) (fun t : ℝ ↦
+      (φ (ν t).toHKMeasure).toReal - (Λ - C) / 2 * dist (ν 0) (ν 1) ^ 2 * t ^ 2) := by
+  have hD : ∀ t ∈ Icc (0 : ℝ) 1,
+      rightDerivAtOne (fun r : ℝ ↦ φ (HKMeasure.hkSpace.scale r (ν t).toHKMeasure)) ≤
+        (C : EReal) := by
+    intro t ht
+    obtain ⟨D, hle, hlim⟩ := hr t ht
+    have hq : Tendsto
+        (radialQuot (fun r : ℝ ↦ φ (HKMeasure.hkSpace.scale r (ν t).toHKMeasure)))
+        (𝓝[>] 0) (𝓝 D) := by
+      change Tendsto (fun h : ℝ ↦ ((h⁻¹ : ℝ) : EReal) *
+        (φ (HKMeasure.hkSpace.scale (1 + h) (ν t).toHKMeasure) -
+          φ (HKMeasure.hkSpace.scale 1 (ν t).toHKMeasure))) (𝓝[>] 0) (𝓝 D)
+      rw [(HKMeasure.hkSpace (X := X)).scale_one]
+      exact hlim
+    exact hq.liminf_eq.le.trans hle
+  have H := tr_T1_HK (SHKMeasure.sphere (X := X)) hlsc hbot hconv hν hfin hD
+  exact H.convexOn hfin (fun t _ ↦ hbot (ν t).toHKMeasure)
+
 /-- A finite upper recession bound controls energy on every probability ray whenever
 the negative part is finite on all finite measures. The two Section 2 domain
 hypotheses each supply that guard. -/

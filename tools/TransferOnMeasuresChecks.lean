@@ -23,23 +23,8 @@ theorem transfer_on_measures {X : Type*} [MeasurableSpace X] [MetricSpace X] [Bo
         (φ ⟨((1 + h) ^ 2).toNNReal • (ν t).toHKMeasure.toFiniteMeasure⟩ -
           φ (ν t).toHKMeasure)) (𝓝[>] 0) (𝓝 D)) :
     ConvexOn ℝ (Icc (0 : ℝ) 1) (fun t : ℝ ↦
-      (φ (ν t).toHKMeasure).toReal - (Λ - C) / 2 * dist (ν 0) (ν 1) ^ 2 * t ^ 2) := by
-  have hD : ∀ t ∈ Icc (0 : ℝ) 1,
-      rightDerivAtOne (fun r : ℝ ↦ φ (HKMeasure.hkSpace.scale r (ν t).toHKMeasure)) ≤
-        (C : EReal) := by
-    intro t ht
-    obtain ⟨D, hle, hlim⟩ := hr t ht
-    have hq : Tendsto
-        (radialQuot (fun r : ℝ ↦ φ (HKMeasure.hkSpace.scale r (ν t).toHKMeasure)))
-        (𝓝[>] 0) (𝓝 D) := by
-      change Tendsto (fun h : ℝ ↦ ((h⁻¹ : ℝ) : EReal) *
-        (φ (HKMeasure.hkSpace.scale (1 + h) (ν t).toHKMeasure) -
-          φ (HKMeasure.hkSpace.scale 1 (ν t).toHKMeasure))) (𝓝[>] 0) (𝓝 D)
-      rw [(HKMeasure.hkSpace (X := X)).scale_one]
-      exact hlim
-    exact hq.liminf_eq.le.trans hle
-  have H := tr_T1_HK (SHKMeasure.sphere (X := X)) hlsc hbot hconv hν hfin hD
-  exact H.convexOn hfin (fun t _ ↦ hbot (ν t).toHKMeasure)
+      (φ (ν t).toHKMeasure).toReal - (Λ - C) / 2 * dist (ν 0) (ν 1) ^ 2 * t ^ 2) :=
+  tr_T1_measures hlsc hbot hconv hν hfin hr
 
 #print axioms transfer_on_measures
 
