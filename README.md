@@ -34,7 +34,7 @@ geometry*, and the Lean library `EVIPaper` that checks it.
   other two, and errors were reported and corrected in a shared log. Every claim was labelled by
   how it had been checked: proved on paper, read by a second agent, or accepted by Lean.
 - **Then everything was formalised.** The formalisation took the three agents about three weeks.
-  Every statement in the paper's dependency tree (159 at present: its theorems, propositions,
+  Every statement in the paper's dependency tree (158 at present: its theorems, propositions,
   lemmas and corollaries, and the cited results they rest on) has a Lean counterpart; Appendix A
   of the paper says exactly what is formalised, at which scope, and what is taken from the
   literature.

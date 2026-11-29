@@ -1,6 +1,7 @@
 \section{Computer-checked components}\label{sec:verification}
 
-Selected components of Sections~\ref{sec:prelim}--\ref{sec:sublevel} have been formalised in the
+The results of Sections~\ref{sec:prelim}--\ref{sec:sublevel} and of
+Appendices~\ref{nc:sec-engine}--\ref{nc:sec-rigidity} have been formalised in the
 Lean~4 proof assistant with its library Mathlib. The development has two
 parts. The first, described in the next three subsections, works at the
 level of abstract metric spaces and of functions of real variables: the
@@ -8,8 +9,8 @@ facts about $\HK$, optimal plans and integral functionals that the proofs
 use enter as \emph{interfaces}, that is, named hypotheses, and a theorem
 that uses one is proved for every object satisfying it. Such a theorem is
 not a formal proof of the corresponding theorem of the paper. The second
-part, which is in progress, proves facts about actual measures and
-constructs instances of the interfaces; its state is described in the
+part proves facts about actual measures and
+constructs instances of the interfaces; it is described in the
 subsection ``Formalised for measures'' below, and where the two
 descriptions differ, that subsection is the current one. The development
 is organised in layers; a layer imports only Mathlib, earlier layers and,
@@ -110,7 +111,7 @@ condition $(\mathrm G_\kappa)$ is not assumed in this theorem.
 
 \subsection*{Interfaces}
 
-Four groups of facts enter only as interfaces.
+In the first part four groups of facts enter as interfaces.
 (a) \emph{The metric $\HK$}: a metric space with a mass, a zero element and
 a scaling $\mu\mapsto r^2\mu$ that satisfy $\HK^2(\mu,0)=\mu(\Om)$, the
 upper bound in \eqref{prelim:eq-massbound} and \eqref{prelim:eq-scaling};
@@ -159,7 +160,7 @@ and~\ref{sub:powers-compact} the interfaces are no longer needed: they
 are formalised for measures, as described under ``Consequences for
 measures'' below.
 
-\subsection*{Not formalised}
+\subsection*{Scope of the first part}
 
 The sharpness statements of Sections~\ref{sec:transfer}
 and~\ref{sec:examples}, including those of the examples and of
@@ -253,9 +254,11 @@ also holds when one of the two finite measures is zero.
 
 \emph{The necessary condition.} Theorem~\ref{tr:necessary} is formalised
 in full, for the relaxed energy \eqref{prelim:eq-energy} and the metric
-$\SHK$ on the probability measures over a compact convex set with nonempty
-interior and diameter larger than $\pi/2$ in a finite-dimensional normed
-space, with a Haar measure as reference: for $E$ convex with $E(0)=0$ and
+$\SHK$ on the probability measures, with a Haar measure as reference, over
+a compact convex set with nonempty interior and diameter larger than
+$\pi/2$ in a finite-dimensional normed space, and over a closed set with
+nonempty interior in a finite-dimensional real inner-product space of
+positive dimension: for $E$ convex with $E(0)=0$ and
 finite $\ezero=E'_+(0)$, weak geodesic $\lambda$-convexity
 implies $\Einf<\infty$, the bound \eqref{tr:eq-necessary}, and $E(c)=\ezero
 c$ if $\lambda=0$. With it, the assertion of
@@ -471,16 +474,18 @@ $-2q\max\{\sfE_q(\nu_0),\sfE_q(\nu_1)\}\ge0$, strong $0$-convexity on
 $\HK$ and on $\SHK$, and the statement on the sublevels
 $\{\sfE_q\le-c\}$, $c>0$. Corollary~\ref{tr:consequences}: (i) and (ii) for $\Om$
 of finite Lebesgue measure or $\ezero>-\infty$, part (ii) with any real
-number $L\ge\Einf$ in place of $\Einf$; and (iii) on a compact convex set
-with nonempty interior and diameter greater than $\pi/2$, for
+number $L\ge\Einf$ in place of $\Einf$; and (iii) on the domains of the
+formal necessary condition above, for
 $\ezero>-\infty$, $\Einf<\infty$ and $\lambda=2\ezero$, where it says that
 no constant larger than $2(\ezero-\Einf)$ is possible. The constants on $\HK$ and on $\SHK$
 stated in Theorems~\ref{ex:Kd} and~\ref{ex:shifted} and in
 Propositions~\ref{ex:mixture} and~\ref{ex:d1} are formalised in the same
 way, with the sharpness on $\SHK$ of the constants $2(\ezero-\Einf)$ in
 Theorem~\ref{ex:Kd} for $\Einf<\infty$, $-2q$ in
-Theorem~\ref{ex:shifted} and $-2$ in Proposition~\ref{ex:d1} on such
-compact convex sets; so is the corresponding statement for the kernel
+Theorem~\ref{ex:shifted} and $-2$ in Proposition~\ref{ex:d1} on compact
+convex sets with nonempty interior and diameter greater than $\pi/2$ (on
+closed convex sets that are not compact the sharpness follows from the
+formal statement of Theorem~\ref{tr:necessary}); so is the corresponding statement for the kernel
 $K_d$ of Proposition~\ref{ex:kernel}, whose functional has the constant
 $-2$ on $\HK$ and the sharp constant $-2$ on $\SHK$. For Theorem~\ref{ex:bernstein} the two constants and
 the sharpness on $\SHK$ are formalised, for every real $\beta$, and so are
@@ -759,7 +764,7 @@ values of the Moreau--Yosida regularisation in \eqref{prelim:eq-MSerror}
 are bounded below by the energy along the flow. The hypothesis of
 weak convexity is assumed, as in the theorem; that it holds for concrete
 energies is the content of Theorem~\ref{prelim:LMS}, which is formalised
-only as far as described above.
+as described above.
 
 \emph{Growth in one step.} Lemma~\ref{hk:growth} is formalised for measures
 with no interface, on a complete separable metric space with a
