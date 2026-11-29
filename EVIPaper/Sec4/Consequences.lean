@@ -31,9 +31,8 @@ hypotheses on a functional `𝓔 : M → EReal` over an `HKSpace` with a `Sphere
 | `lms` | Theorem `prelim:LMS`, sufficiency (`LMSSufficiency`, Sec2) |
 | `growth` | proof of Corollary `tr:global`: `𝓔(r²ν) - 𝓔(s²ν) ≤ (r²-s²) L` whenever `E'_∞ ≤ L` (`RadialGrowthBound`, Sec3) |
 
-No instance for the actual measure energy is proved here (Mathlib has no `HK`).
-The scalar assumptions are explicit fields; the remaining implications are assumptions
-about that energy, not universal theorems about arbitrary functionals.
+`isInternalEnergy_relaxedEnergy_subdomain` in `Inst/Sec4/InternalEnergy.lean` supplies all
+six fields for the guarded relaxed energy on positive-dimensional closed Euclidean subdomains.
 
 `tr_consequences` composes them with Sections 2–3: if `E` satisfies `LMSCondition d λ E`
 (Sec2) then `𝓔` is strongly geodesically `λ`-convex on the cone and, if `E'_∞ ≤ L`,
@@ -41,8 +40,8 @@ strongly geodesically `(λ - 2L)`-convex on the sphere.  `ex_reduced_consequence
 `ex_Kd_consequences` are the composites with the reduced form and with the sufficient
 criterion of this section.
 
-Part (iii) of `tr:consequences` (sharpness) rests on Theorem `tr:necessary`, which is not
-formalised.
+For part (iii), `Inst/Sec4/ReactionEnergy.lean` proves `necessary_on_compact_convex` and
+uses it in `not_weaklyConvex_above_sharp_rate`. References checked by codex.
 -/
 
 @[expose] public section

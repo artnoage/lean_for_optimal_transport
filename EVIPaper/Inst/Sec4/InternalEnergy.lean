@@ -19,7 +19,7 @@ public import EVIPaper.Sec4.NonsmoothSecants
 public import EVIPaper.Sec4.OneDim
 public import EVIPaper.Sec4.ShiftedPowers
 
-/-! codex. Corollary 3.14(i),(ii) for the relaxed internal energy on finite measures
+/-! codex. Corollary `tr:consequences`(i),(ii) for the relaxed internal energy on finite measures
 and its restriction to probabilities. The induced Haar reference covers bounded domains
 and the unbounded case with finite slope at zero. -/
 
@@ -34,7 +34,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V]
 
 /-- The relaxed energy on a nonempty closed subdomain has all six properties used by the
-Section 4 examples, including lower semicontinuity, LMS sufficiency and radial growth. -/
+Section 4 examples in positive ambient dimension, including lower semicontinuity, LMS
+sufficiency and radial growth. The interface records its dimension hypothesis. -/
 theorem isInternalEnergy_relaxedEnergy_subdomain (m : Measure V) [m.IsAddHaarMeasure]
     {Ω : Set V} [Nonempty Ω] (hΩ : IsClosed Ω) (hd : 0 < Module.finrank ℝ V)
     {F : ℝ → ℝ} (hF : IsEnergyDensity F)
@@ -57,9 +58,11 @@ theorem isInternalEnergy_relaxedEnergy_subdomain (m : Measure V) [m.IsAddHaarMea
   · intro L hL
     exact Sec3.radialGrowthBound_relaxedEnergy hF ref hL (rayEnergy_negative_ne_top ref hF hdom)
 
-/-- Corollary 3.14(i),(ii) on the actual HK and SHK spaces. Every real upper bound
+/-- Corollary `tr:consequences`(i),(ii) on the actual HK and SHK spaces. Every real upper bound
 for the recession slope gives a transfer estimate. A probability on any SHK geodesic
-supplies the nonemptiness needed to invoke the sphere transfer. -/
+supplies the nonemptiness needed to invoke the sphere transfer. This declaration uses
+the positive-dimensional `IsInternalEnergy` interface. In dimension zero, the HK ray and
+the singleton sphere are covered in `Sec2/ZeroDimensionalConvexity.lean`. (codex) -/
 theorem tr_consequences_relaxedEnergy (m : Measure V) [m.IsAddHaarMeasure]
     {Ω : Set V} (hΩ : IsClosed Ω) (hd : 0 < Module.finrank ℝ V) {F : ℝ → ℝ} (hF : IsEnergyDensity F)
     (hdom : IsFiniteMeasure (m.comap (Subtype.val : Ω → V)) ∨ slopeZero F ≠ ⊥)
@@ -79,7 +82,7 @@ theorem tr_consequences_relaxedEnergy (m : Measure V) [m.IsAddHaarMeasure]
     L hL γ hγ h₀ h₁
 
 /-- The HK constant is `lam` and the SHK constant is `lam - 2 * (slopeInf F).toReal`
-when the recession slope is finite. -/
+on a positive-dimensional subdomain when the recession slope is finite. (codex) -/
 theorem tr_consequences_relaxedEnergy_of_slopeInf_ne_top (m : Measure V) [m.IsAddHaarMeasure]
     {Ω : Set V} (hΩ : IsClosed Ω) (hd : 0 < Module.finrank ℝ V) {F : ℝ → ℝ} (hF : IsEnergyDensity F)
     (hdom : IsFiniteMeasure (m.comap (Subtype.val : Ω → V)) ∨ slopeZero F ≠ ⊥)
@@ -697,7 +700,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 open Filter in
 open scoped Topology in
 /-- Remark 4.4(b). The profile limit identifies the initial density slope.
-The resulting SHK rate is sharp on the compact convex bodies of Corollary 3.14(iii). -/
+The resulting SHK rate is sharp on the compact convex bodies of Corollary `tr:consequences`(iii). -/
 theorem ex_rem_d2_sharp_relaxedEnergy (hΩ : IsClosed Ω) (hd : Module.finrank ℝ V = 2)
     {F F₁ F₂ : ℝ → ℝ} (hF : IsEnergyDensity F) (h₁ : ∀ c, 0 < c → HasDerivAt F (F₁ c) c)
     (h₂ : ∀ c, 0 < c → HasDerivAt F₁ (F₂ c) c) (hc : ConvexOn ℝ (Ioi 0) (Gof2 F))

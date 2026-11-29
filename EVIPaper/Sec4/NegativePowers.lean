@@ -15,8 +15,8 @@ public import EVIPaper.Sec4.ReducedConverse
 /-!
 # The negative powers `E(c) = -c^q`: the classification behind `tr:eq-qrange`
 
-Paper: `sec-transfer.tex`, `tr:eq-qrange` (Section `tr:ss-negpowers`) and Step 6 of the proof
-of Theorem `tr:rigidity`, with fact (F2).
+Paper: `tr:eq-qrange` in `sec-transfer.tex` and Appendix D, Step 2 of the proof of
+Theorem `tr:rigidity` in `sec-necessity.tex`. References checked by codex.
 
 **Layering.**  These statements are used by Section 3 of the paper (`tr:negpowers`,
 `tr:rigidity`), where `tr:eq-qrange` is a citation of \cite{LMS23}.  Their Lean proof rests
@@ -27,14 +27,14 @@ Ported from `NegativePowerCriterion.lean` of an earlier development by codex ont
 (`Bform`, `Rq`, `Aq`, `ex_reduced_iff`); Mathlib's `Matrix.PosSemidef` is not used.
 
 * `negPow q c = -c^q` with derivatives `negPow1`, `negPow2`.
-* `powerForm d q` — the quadratic form of the matrix `B(1)` of Step 6;
+* `powerForm d q` — the quadratic form of `B₀(1)` in Appendix D, Step 2;
   `Bform_negPow`: `(x,y) B_λ(c) (x,y)ᵀ = c^q · powerForm d q x y - (λc/4) y²`;
   `Bform_negPow_one`: at `c = 1`, `λ = 0` the form of `B_0(1)` is `powerForm`;
   `powerForm_det`: `det B(1) = (1-q)(1/2-q)((d+2)q-d)/(2d)`.
 * `QRange d q` — the range `tr:eq-qrange`; `powerForm_nonneg_iff`: `B(1) ≥ 0` iff
   `QRange d q`.
-* **`tr_rigidity_step6`** — outside the range, `B_0(1)` has a negative direction (what
-  Step 6 uses, to be fed into (F3)).
+* **`tr_rigidity_step6`** — outside the range, `B_0(1)` has a negative direction, used with
+  Lemma `nc:clause1` in Appendix D, Step 2.
 * **`tr_eq_qrange`** — `LMSCondition d 0 (-c^q)` iff `QRange d q`; and
   `lmsCondition_negPow_iff`: for every real `λ`, `LMSCondition d λ (-c^q)` iff `λ ≤ 0` and
   `QRange d q`.
@@ -101,7 +101,7 @@ theorem Aq_negPow (hc : 0 < c) : Aq (negPow2 q) c = q * (1 - q) * c ^ q := by
 
 end Quantities
 
-/-- The quadratic form of the matrix `B(1)` of Step 6 of the proof of `tr:rigidity`:
+/-- The quadratic form of `B₀(1)` in Appendix D, Step 2 of the proof of `tr:rigidity`:
 entries `(1-q)(q - (d-1)/d)`, `(1-q)(q - 1/2)`, `q(1/2 - q)`. -/
 noncomputable def powerForm (d : ℕ) (q x y : ℝ) : ℝ :=
   (1 - q) * (q - ((d : ℝ) - 1) / d) * x ^ 2 + 2 * ((1 - q) * (q - 1 / 2)) * x * y
@@ -117,13 +117,13 @@ theorem Bform_negPow {d : ℕ} {q c : ℝ} (hc : 0 < c) (lam x y : ℝ) :
   rw [Aq_negPow hc, Rq_negPow hc]
   linear_combination (1 / 2 * y ^ 2) * h1
 
-/-- **Step 6**: for `E(c) = -c^q` the matrix of (F2) at `c = 1` is `B(1)`. -/
+/-- For `E(c) = -c^q` the form of `B₀(1)` in Appendix D, Step 2 is `powerForm`. -/
 theorem Bform_negPow_one (d : ℕ) (q x y : ℝ) :
     Bform d 0 (negPow q) (negPow1 q) (negPow2 q) 1 x y = powerForm d q x y := by
   rw [Bform_negPow one_pos, Real.one_rpow]
   ring
 
-/-- **Step 6**: `det B(1) = (1-q)(1/2-q)((d+2)q-d)/(2d)`. -/
+/-- Appendix D, Step 2: `det B(1) = (1-q)(1/2-q)((d+2)q-d)/(2d)`. -/
 theorem powerForm_det {d : ℕ} (hd : d ≠ 0) (q : ℝ) :
     (1 - q) * (q - ((d : ℝ) - 1) / d) * (q * (1 / 2 - q)) - ((1 - q) * (q - 1 / 2)) ^ 2
       = (1 - q) * (1 / 2 - q) * (((d : ℝ) + 2) * q - d) / (2 * d) := by
@@ -202,9 +202,8 @@ theorem exists_negative_direction {d : ℕ} (hd : 1 ≤ d) {q : ℝ} (hq0 : 0 < 
   push Not at h
   exact hout ((powerForm_nonneg_iff hd hq0 hq1).1 h)
 
-/-- **Step 6 of the proof of `tr:rigidity`.**  Let `d ≥ 1` and `0 < q < 1`.  If `(d, q)` is
-not in the range `tr:eq-qrange`, then the matrix `B(1)` of (F2) for `E(c) = -c^q` (that is
-`B_0(1)`, `ex:eq-B` with `λ = 0`) has a negative direction. -/
+/-- Appendix D, Step 2 of `tr:rigidity`. For `d ≥ 1` and `0 < q < 1` outside
+`tr:eq-qrange`, the matrix `B₀(1)` of `ex:eq-B` for `E(c) = -c^q` has a negative direction. -/
 theorem tr_rigidity_step6 {d : ℕ} (hd : 1 ≤ d) {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
     (hout : ¬ QRange d q) :
     ∃ x y : ℝ, Bform d 0 (negPow q) (negPow1 q) (negPow2 q) 1 x y < 0 := by

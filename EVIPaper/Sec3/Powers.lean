@@ -38,8 +38,9 @@ geodesically `0`-convex on the cone, `D_r φ(ν) ≤ 2q φ(ν)`.  Conclusions fo
 `ν`: `φ(ν t) ≤ max {φ(ν 0), φ(ν 1)}` and `φ` is `λ`-convex along `ν` with
 `λ = -2q max {φ(ν 0), φ(ν 1)} ≥ 0`.
 
-Not formalised: the measure-level facts listed above for the concrete energies, and the
-range `tr:eq-qrange`.
+The concrete results are `tr_powers_subdomain_all_dims` in `Inst/Sec8/PowerEnergy.lean` and
+`tr_negpowers_on_measures` in `Inst/Sec4/NegativePowerEnergy.lean`. The exponent classification
+`tr_eq_qrange` is proved in `Sec4/NegativePowers.lean`. References checked by codex.
 -/
 
 @[expose] public section

@@ -9,7 +9,7 @@ public import EVIPaper.Found.M.SeparatedBlocks
 
 /-!
 Negative midpoint defect at the center of a radial negative-power perturbation.
-The derivative test is Lemma 145.2 in antigravity's proof of Theorem 3.16.
+Appendix D, Step 2 of Theorem `tr:rigidity` applies the derivative test from Lemma `nc:clause1`.
 
 Proofs by antigravity. Canonical integration and verification by codex.
 -/
@@ -309,7 +309,7 @@ theorem tr_rigidity_radial_profile {d : ℕ} (hd : 1 ≤ d) {q r : ℝ}
   exact ⟨α, β, τ, hτ.1, hτβ.trans hsmall,
     (mul_le_mul_of_nonneg_right hτβ hr).trans hsmallr, hneg, hF⟩
 
-/-- Geometric and scalar data for the radial test (Lemmas 145.1–145.2).
+/-- Geometric and scalar data for the radial test in Steps 1–2 of Theorem `tr:rigidity`.
 Compactness and a reference measure enter later in the construction. (codex) -/
 theorem tr_rigidity_radial_data {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [FiniteDimensional ℝ Y] {K : Set Y} (hconv : Convex ℝ K)

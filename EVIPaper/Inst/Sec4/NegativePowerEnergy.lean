@@ -250,7 +250,8 @@ theorem negPowerEnergy_restrict_add_compl {S : Set X} (hS : MeasurableSet S)
   by_cases h : x ∈ S <;> simp [h, Real.zero_rpow hq.ne']
 
 /-- Energies on disjoint carriers add, including for nondensity measures.
-This is the reservoir splitting in Lemma 145.6. (codex) -/
+Appendix D uses this splitting for the separated reservoir in the proof of `tr:rigidity`.
+The localized endpoints are constructed in Step 3. (codex) -/
 theorem negPowerEnergy_add_of_mutuallySingular (hq : 0 < q) (hq' : q < 1)
     {μ ν : FiniteMeasure X} (h : μ.toMeasure ⟂ₘ ν.toMeasure) :
     negPowerEnergy m q ⟨μ + ν⟩ = negPowerEnergy m q ⟨μ⟩ + negPowerEnergy m q ⟨ν⟩ := by
@@ -430,7 +431,7 @@ open scoped Topology ENNReal
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Isotropic linear test map for the radial data of Theorem 3.16. -/
+/-- Isotropic linear test map for the radial data of Theorem `tr:rigidity`. -/
 noncomputable abbrev radialTestMap (β τ : ℝ) : V →L[ℝ] V :=
   (τ * β) • ContinuousLinearMap.id ℝ V
 
@@ -592,7 +593,7 @@ theorem tr_rigidity_integrated_defect (m : Measure V) [m.IsAddHaarMeasure] (Ω :
 open EVIPaper.Sec2 EVIPaper.Sec3
 open scoped NNReal
 
-/-- The necessity implication of Theorem 3.16 on actual SHK measures. A Dirac
+/-- The necessity implication of Theorem `tr:rigidity` on actual SHK measures. A Dirac
 probability in the separated interior ball supplies the stationary reservoir. -/
 theorem tr_rigidity_not_weak_on_measures (m : Measure V) [m.IsAddHaarMeasure] {K : Set V}
     (hK : IsCompact K) (hconv : Convex ℝ K) (hopen : (interior K).Nonempty)
@@ -676,7 +677,7 @@ theorem tr_rigidity_not_weak_on_measures (m : Measure V) [m.IsAddHaarMeasure] {K
     simp
   · exact fun ε ↦ (hgraphs ε).2.2.2.2.2
 
-/-- The three equivalent statements of Theorem 3.16 for finite Borel measures,
+/-- The three equivalent statements of Theorem `tr:rigidity` for finite Borel measures,
 under the compact convex body, diameter and exponent hypotheses of the paper. -/
 theorem tr_rigidity_on_measures (m : Measure V) [m.IsAddHaarMeasure] {K : Set V}
     (hK : IsCompact K) (hconv : Convex ℝ K) (hopen : (interior K).Nonempty)

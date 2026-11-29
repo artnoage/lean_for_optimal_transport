@@ -12,10 +12,8 @@ public import Mathlib
 Paper: `sec-transfer.tex`, Lemma `tr:geo-unique` (far-apart supports), Theorem
 `tr:rigidity` (rigidity for negative powers).
 
-This file contains only real-variable statements, ported unchanged (apart from the
-namespace) from `FarSupport.lean` of an earlier development by codex and `DilutionLimit.lean` of an earlier development by codex.
-They do not involve any definition of Section 2: measures, `HK`, optimal cone plans and the
-uniqueness of geodesics are not formalised, and nothing here asserts them.
+The scalar estimates below enter the far-support geometry. The measure-level geodesics are
+proved in `Found/E/ReactionUniqueness.lean` and `Inst/Sec3/ReactionGeodesic.lean`.
 
 * namespace `tr_geo_unique` — scalar steps in the proof of Lemma `tr:geo-unique`:
   `forced_coordinates` (the two squared-distance bounds force the coordinates of an
@@ -23,17 +21,14 @@ uniqueness of geodesics are not formalised, and nothing here asserts them.
   `cos_sq_add_cos_sq_lt_one` (two distances `< π/2` with sum `> π/2` have
   `cos² a + cos² b < 1`, the strict inequality of `tr:rem-strict`),
   `no_joint_short_distances`.
-* namespace `tr_rigidity` — the dilution limit in the proof of Theorem `tr:rigidity`
-  (`tr:eq-res-second`, `tr:eq-res-conclusion`): after division by `ε^q` the curvature
-  numerator tends to the second-derivative coefficient and the angular speed term to zero,
-  so an eventual curvature bound forces that coefficient to be nonnegative
-  (`second_coefficient_nonneg_of_curvature_bound`).  The coefficients are arbitrary real
-  numbers; their identification with derivatives of the energy along a test geodesic is not
-  formalised.
+* namespace `tr_rigidity` — a scalar second-derivative version of the dilution limit.
+  `second_coefficient_nonneg_of_curvature_bound` concerns prescribed real coefficients.
+  The printed midpoint argument in Appendix D (`nc:eq-dil-ineq`) is proved in
+  `Sec3/MidpointDilution.lean`. The measure-level rigidity conclusion is
+  `tr_rigidity_on_measures` in `Inst/Sec4/NegativePowerEnergy.lean`.
 
-Not ported: `NegativePowerCriterion.lean` of an earlier development by codex (the classification
-`tr:eq-qrange` of the negative powers), because it is built on the LMS matrix criterion
-(`MatrixCriterion`, `VerifiedCriterion`), which the blueprint places in Section 4.
+`Sec4/NegativePowers.lean` proves the exponent classification `tr:eq-qrange` from the LMS matrix.
+Chapter 2 reference corrections by codex.
 -/
 
 @[expose] public section

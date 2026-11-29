@@ -407,7 +407,7 @@ Lean: `SHKMeasure.necessary_on_compact_convex`
 
 Depends on: `prelim:energy`, `tr:geo-unique-shk`
 
-### `tr:consequences` — From the LMS condition to both spaces (Corollary 3.14)
+### `tr:consequences` — From the LMS condition to both spaces (Corollary 3.15)
 
 Setting (Lean): V a finite-dimensional real inner-product space with its Borel sets, d = dim V; m an additive Haar measure on V; Omega a closed subset of V (not assumed convex or bounded, no interior assumed), with the reference measure induced by m; the energy is the relaxed energy of the density (integral over the absolutely continuous part, the negative part subtracted, plus F'_inf times the singular mass) on the finite Borel measures on Omega (HKMeasure Omega, metric HK) and its restriction to the probabilities (SHKMeasure Omega, metric SHK). 'Strongly geodesically k-convex' means k-convex along every GIVEN constant-speed geodesic joining two points of finite energy. Hypotheses for (i), (ii) (theorems tr_consequences_relaxedEnergy and tr_consequences_relaxedEnergy_of_slopeInf_ne_top): 0 < d; F: R -> R an energy density (convex on [0,inf), F(0) = 0, continuous at 0, real-valued); the reference measure on Omega is finite or e0 = slopeZero F > -inf; the scalar LMS condition LMSCondition d lambda F. (i) The energy is strongly geodesically lambda-convex on (HKMeasure Omega, HK). (ii) For every real L >= E'_inf = slopeInf F, its restriction is strongly geodesically (lambda - 2L)-convex on (SHKMeasure Omega, SHK); if E'_inf < inf this holds with L = E'_inf, i.e. with the constant lambda - 2 E'_inf. (iii) (theorem SHKMeasure.not_weaklyConvex_above_sharp_rate, in a different setting) Y a finite-dimensional real normed space with its Borel sets, m an additive Haar measure, K a compact convex subset of Y with nonempty interior and diam K > pi/2, F an energy density with e0 > -inf AND E'_inf < inf, Lambda = 2 e0: for every real lam > Lambda - 2 E'_inf = 2(e0 - E'_inf) the energy is NOT weakly geodesically lam-convex on (SHKMeasure K, SHK). Not part of the statement: existence of geodesics.
 
@@ -415,7 +415,7 @@ Lean: `tr_consequences`, `Sec4.tr_consequences_relaxedEnergy`, `Sec4.tr_conseque
 
 Depends on: `P4`, `R6`, `X3`, `prelim:LMS.suff`, `prelim:normalise`, `tr:global`, `tr:necessary`
 
-### `tr:rigidity` — Rigidity for negative powers (Theorem 3.16)
+### `tr:rigidity` — Rigidity for negative powers (Theorem 3.17)
 
 X in R^d compact convex with nonempty interior, diam X > pi/2, 0 < q < 1, E_q = -∫ rho^q. Equivalent: (1) E_q is weakly geodesically lambda-convex on (P(X),SHK) for some real lambda; (2) E_q is strongly geodesically 0-convex there; (3) d=1 and 1/3 <= q <= 1/2, or d=2 and q=1/2.
 

@@ -31,8 +31,9 @@ assertion), Proposition `ex:Cd` and Theorem `ex:d2` ("only if" directions).
   the equivalences of Proposition `ex:reduced` for the Sec2 `LMSCondition`;
 * `Rq_nonneg_of_convexOn`, `ex_reduced_iff_of_convex` — the last assertion (for a convex
   density with `E(0) = 0` the condition is equivalent to `ex:eq-three`);
-* `tr_F2` — fact (F2) of the proof of `tr:rigidity`: the second derivative of `N` along a
-  line through `(ρ₀, γ₀)` is `4m` times the form of `B_λ(u)` at the substituted direction;
+* `tr_F2` — the Hessian identity `ex:eq-hess` of Proposition `ex:reduced`, used in
+  the negative-direction test of Appendix D, Step 2. Along a line through `(ρ₀, γ₀)` the
+  second derivative of `N` is `4m` times the form of `B_λ(u)`. Reference checked by codex;
 * `ex_reduced_linear` — the remark after the proposition (`E(c) = c`: the third condition
   cannot be omitted); `hessForm_zero_one` — the statement about points with `Q = 0`;
 * `ex_Cd_necessary`, `ex_Cd_iff`, `ex_d2_necessary`, `ex_d2_iff`, and, in the paper's
@@ -288,7 +289,7 @@ theorem hessForm_nonneg_of_convexOn (hE1 : ∀ u : ℝ, 0 < u → HasDerivAt E (
   rw [hu0, hξ, hη] at h
   exact nonneg_of_mul_nonneg_right h (lm_pos 0)
 
-/-- **Fact (F2) of the proof of `tr:rigidity`** (\cite[Prop. 6.1]{LMS23}), for every `λ`:
+/-- Hessian identity `ex:eq-hess` of Proposition `ex:reduced`, for every `λ`:
 the second derivative at `t = 0` of `N_{λ,E}` along the line `t ↦ (ρ₀ + ta, γ₀ + tb)` is
 `4m` times the quadratic form of `B_λ(u)` at `(d(a/ρ₀ - b/γ₀)/2, -b/γ₀)`, where
 `m = (ρ₀/γ₀)^d > 0` and `u = γ₀^{d+2}/ρ₀^d`.  Since the substitution is invertible, the

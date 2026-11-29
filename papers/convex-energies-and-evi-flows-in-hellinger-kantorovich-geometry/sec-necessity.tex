@@ -154,7 +154,7 @@ Summing their squares yields the formula for $r_m^2$. Since $\cos\alpha_1>0$ and
 We now assemble the local $C^1$ transport calibration, pushforward energy formula, exact $\HK^2$ distance, and single-midpoint $\HK$ uniqueness—uniformly covering both the zero-reservoir setting ($\eta=0$, for Theorem~\ref{prelim:LMS}) and the separated-reservoir setting ($\eta\ne0$, for Theorem~\ref{tr:rigidity}).
 
 \begin{proposition}[Test measures, optimal plans and midpoints]\label{nc:engine}
-Let $d\ge1$, let $\Om\subset\R^d$ be closed with nonempty interior, and fix $x_*\in\operatorname{int}\Om$ and $r_*>0$ with $B(x_*,2r_*)\subseteq\operatorname{int}\Om$ and $9r_*<2\pi$. Fix $c_*>0$, an open interval $(c_1,c_2)\subset(0,\infty)$ with $c_1<c_*<c_2$, $\alpha\in\R$, and a symmetric matrix $M\in\R^{d\times d}$ with $\|M\|_{\mathrm{op}}\le\frac14$. For $v\in\R^d$ and $s\in[0,1]$, define
+Let $d\ge1$, let $\Om\subset\R^d$ be closed with nonempty interior, and fix $x_*\in\operatorname{int}\Om$ and $r_*>0$ with $B(x_*,2r_*)\subseteq\operatorname{int}\Om$ and $9r_*<2\pi$. Fix $c_*>0$, an open interval $(c_1,c_2)\subset(0,\infty)$ with $0\le c_1<c_*<c_2\le\infty$, $\alpha\in\R$, and a symmetric matrix $M\in\R^{d\times d}$ with $\|M\|_{\mathrm{op}}\le\frac14$. For $v\in\R^d$ and $s\in[0,1]$, define
 \begin{gather*}
  \phi(v):=\alpha+\frac12\langle Mv,v\rangle,\qquad
  c(v):=\ee^{-2\phi(v)}>0,\qquad
@@ -169,7 +169,7 @@ Assume that at $v=0$, for each $s\in\{0,\frac12,1\}$,
 \]
 Then there exists $r_0\in(0,r_*)$ such that for every $r_1\in(0,r_0]$, putting $K_1:=\bar B(x_*,r_1)$ and $K_s:=\bfT_s(K_1)$ for $s\in\{0,\frac12,1\}$:
 \begin{enumerate}[label=\textup{(\arabic*)}]
- \item \emph{Local $C^1$ diffeomorphism and common interior carrier.} Each $\bfT_s$ is $C^1$ on $\R^d$ with $D\bfT_s(x_*)=I_d-p_s(0)M$ and $\|D(\bfT_s-\mathrm{id})(y)\|_{\mathrm{op}}\le\frac12$ on an open ball $B(x_*,\tilde r_0)$ with $r_0<\tilde r_0\le r_*$. For each $s\in\{0,\frac12,1\}$, $\bfT_s$ is a $C^1$ diffeomorphism from $B(x_*,\tilde r_0)$ onto an open subset of $B(x_*,2r_*)$, with $J_s(y-x_*):=\det(D\bfT_s(y))>0$ on $B(x_*,\tilde r_0)$, and $K_s=\bfT_s(K_1)$ is a compact subset satisfying
+ \item \emph{Local $C^1$ diffeomorphism and common interior carrier.} For each $s\in\{0,\frac12,1\}$, $\bfT_s$ is $C^1$ on $\R^d$ with $D\bfT_s(x_*)=I_d-p_s(0)M$ and $\|D(\bfT_s-\mathrm{id})(y)\|_{\mathrm{op}}\le\frac12$ on an open ball $B(x_*,\tilde r_0)$ with $r_0<\tilde r_0\le r_*$. For each $s\in\{0,\frac12,1\}$, $\bfT_s$ is a $C^1$ diffeomorphism from $B(x_*,\tilde r_0)$ onto an open subset of $B(x_*,2r_*)$, with $J_s(y-x_*):=\det(D\bfT_s(y))>0$ on $B(x_*,\tilde r_0)$, and $K_s=\bfT_s(K_1)$ is a compact subset satisfying
  \[
   K_s\subseteq\bar B\big(x_*,\tfrac32r_1\big)\subset B(x_*,2r_*)\subset\operatorname{int}\Om.
  \]
@@ -347,7 +347,7 @@ Then for every $c_*\in(0,\infty)$ and every open interval $(c_1,c_2)\subset(0,\i
 We prove Theorem~\ref{nc:LMS-pointwise} with three lemmas using Proposition~\ref{nc:engine} with $\eta=0$ and $\eps=1$.
 
 \begin{lemma}[Contradiction from negative center excess]\label{nc:center-contradiction}
-Under the hypotheses of Theorem~\ref{nc:LMS-pointwise} and Proposition~\ref{nc:engine} \textup{(}with $\eta=0$ and $\eps=1$\textup{)}, if $E$ is continuous on $(c_1,c_2)$ and
+Let $\Om$, $E$ and $\sfE$ be as in Theorem~\ref{nc:LMS-pointwise}, without the convexity assumption, let $\lambda\in\R$, and let the data of Proposition~\ref{nc:engine} be given \textup{(}with $\eta=0$ and $\eps=1$\textup{)}, with $E$ finite-valued on $(c_1,c_2)$. If $E$ is continuous on $(c_1,c_2)$ and
 \[
  \Delta_{\mathrm{ctr}}:=\frac12E(\rho_0^{\mathrm{ctr}})J_0(0)+\frac12E(c_*)-E(\rho_{1/2}^{\mathrm{ctr}})J_{1/2}(0)-\frac\lambda8\,c_*(\ee^{-2\alpha}-1)^2<0,
 \]
@@ -372,7 +372,7 @@ a contradiction.
 \end{proof}
 
 \begin{lemma}[Clause (1): isotropic perturbation and exact center second derivative]\label{nc:clause1}
-Let $d\ge1$, $c_*>0$, $(c_1,c_2)\subset(0,\infty)$ with $c_1<c_*<c_2$, and $\lambda\in\R$. Suppose $E:(c_1,c_2)\to\R$ is differentiable on $(c_1,c_2)$ and $E'$ is differentiable at $c_*$. For $x_0,y_0\in\R$, put $\beta:=-x_0/d$, $\alpha_1:=y_0/4$, and $\tau_{\max}:=\big(4(1+|\beta|)\big)^{-1}>0$, and define
+Let $d\ge1$, $c_*>0$, $(c_1,c_2)\subset(0,\infty)$ with $0\le c_1<c_*<c_2\le\infty$, and $\lambda\in\R$. Suppose $E:(c_1,c_2)\to\R$ is differentiable on $(c_1,c_2)$ and $E'$ is differentiable at $c_*$. For $x_0,y_0\in\R$, put $\beta:=-x_0/d$, $\alpha_1:=y_0/4$, and $\tau_{\max}:=\big(4(1+|\beta|)\big)^{-1}>0$, and define
 \begin{equation}\label{nc:eq-F0-general}
  F_{0,\lambda,E}(\tau):=\frac12E\!\left(c_*\frac{\ee^{-4\alpha_1\tau}}{(1-\tau\beta)^d}\right)(1-\tau\beta)^d
  +\frac12E(c_*)-E\!\left(c_*\frac{\mathcal R(\tau)^2}{\mathcal H(\tau)^d}\right)\mathcal H(\tau)^d
@@ -418,7 +418,7 @@ If $(x_0,y_0)B_\lambda(c_*)(x_0,y_0)^\top<0$, then $F'_{0,\lambda,E}(\tau)/\tau\
 \end{proof}
 
 \begin{lemma}[Clause (2): traceless shear perturbation for $d\ge2$]\label{nc:clause2}
-Let $c_*>0$ and $(c_1,c_2)\subset(0,\infty)$ with $c_1<c_*<c_2$. Suppose $E:(c_1,c_2)\to\R$ is continuous on $(c_1,c_2)$ and differentiable at $c_*$ with $R(c_*)=c_*E'(c_*)-E(c_*)<0$. Define
+Let $c_*>0$ and $(c_1,c_2)\subset(0,\infty)$ with $0\le c_1<c_*<c_2\le\infty$. Suppose $E:(c_1,c_2)\to\R$ is continuous on $(c_1,c_2)$ and differentiable at $c_*$ with $R(c_*)=c_*E'(c_*)-E(c_*)<0$. Define
 \[
  F_0^{\mathrm{shear}}(\tau):=\frac12E\!\left(\frac{c_*}{1-\tau^2}\right)(1-\tau^2)
  +\frac12E(c_*)-E\!\left(\frac{c_*}{1-\tau^2/4}\right)\!\left(1-\frac{\tau^2}{4}\right).
@@ -467,7 +467,7 @@ For $d=0$ the set $\Om$ is a point $\{x\}$ with unit measure, and the finite
 measures are $r^2\delta_x$, $r\ge0$. The cone identity gives
 $\HK(r^2\delta_x,s^2\delta_x)=|r-s|$, so the only geodesic from $r_0^2\delta_x$
 to $r_1^2\delta_x$ is $r_t^2\delta_x$ with $r_t=(1-t)r_0+tr_1$. Since
-$r_t^2=(1-t)r_0^2+tr_1^2-t(1-t)(r_1-r_0)^2$, weak geodesic $\lambda$-convexity
+$r_t^2-(r_1-r_0)^2t^2$ is affine in $t$, weak geodesic $\lambda$-convexity
 of $\sfE(r^2\delta_x)=E(r^2)$ is convexity of $r\mapsto E(r^2)-\frac\lambda2r^2$
 on $[0,\infty)$. For $d=0$ this function of $\gamma=r$ is $\Nfun(\rho,\gamma)$,
 which does not depend on $\rho$; so $\Nfun$ is convex on $(0,\infty)^2$, and
@@ -560,14 +560,14 @@ For each $\eps>0$, put $\Gamma_s^\eps:=\eta+\eps\bar\Gamma_s$, $M_\eps(s):=\Gamm
  G_\eps(s):=\sfE_q(\nu_s^\eps)=(1+\eps m_s)^{-q}\big(\eps^qA_s+b_0\big)\qquad(s\in\{0,\tfrac12,1\}).
 \]
 
-\emph{Step 4 (lifting an arbitrary $\SHK$ geodesic and dilution).} By weak geodesic $\lambda$-convexity (1), for each $\eps>0$ there exists an $\SHK$ geodesic $\sigma^\eps:[0,1]\to\calP(X)$ from $\nu_0^\eps$ to $\nu_1^\eps$ along which $\sfE_q$ is $\lambda$-convex. As in the proof of Lemma~\ref{tr:lift}, the cone identity \eqref{prelim:eq-HKSHK} implies that $\iota(r\ee^{\mathrm i\theta}):=r^2\sigma^\eps(\theta/\delta_\eps)$ is an isometry of the planar sector $S_{\delta_\eps}=\{r\ee^{\mathrm i\theta}:r\ge0,\ 0\le\theta\le\delta_\eps\}$ into $(\calM(X),\HK)$. Putting
+\emph{Step 4 (lifting an arbitrary $\SHK$ geodesic and dilution).} By weak geodesic $\lambda$-convexity (1), for each $\eps>0$ there exists an $\SHK$ geodesic $\sigma^\eps:[0,1]\to\calP(X)$ from $\nu_0^\eps$ to $\nu_1^\eps$ along which $\sfE_q$ is $\lambda$-convex. As in the proof of Lemma~\ref{tr:lift}, the cone identity \eqref{prelim:eq-HKSHK} implies that $\iota(r\ee^{\mathrm i\theta}):=r^2\sigma^\eps(\theta/\delta_\eps)$ is an isometry of the planar sector $S_{\delta_\eps}=\{r\ee^{\mathrm i\theta}:r>0,\ 0\le\theta\le\delta_\eps\}$ into $(\calM(X),\HK)$. Putting
 \[
  z_\eps(s):=(1-s)\sqrt{M_\eps(0)}+s\sqrt{M_\eps(1)}\,\ee^{\mathrm i\delta_\eps}=|z_\eps(s)|\,\ee^{\mathrm i\theta_\eps(s)}\qquad(s\in[0,1]),
 \]
 the curve $s\mapsto\tilde\Gamma^\eps_s:=\iota(z_\eps(s))$ is an $\HK$ geodesic from $\Gamma_0^\eps$ to $\Gamma_1^\eps$. By single-midpoint $\HK$ uniqueness (Proposition~\ref{nc:engine}(4)), $\tilde\Gamma^\eps_{1/2}=\Gamma_{1/2}^\eps$. Normalising both sides gives $\sigma^\eps(t_\eps)=\nu_{1/2}^\eps$, where
 \[
  t_\eps:=\frac{\theta_\eps(1/2)}{\delta_\eps}
- =\frac{1}{\delta_\eps}\arctan\!\left(\frac{\sqrt{M_\eps(1)}\sin\delta_\eps}{\sqrt{M_\eps(0)}+\sqrt{M_\eps(1)}\cos\delta_\eps}\right)\in(0,1)
+ =\frac{1}{\delta_\eps}\arctan\!\left(\frac{\sqrt{M_\eps(1)}\sin\delta_\eps}{\sqrt{M_\eps(0)}+\sqrt{M_\eps(1)}\cos\delta_\eps}\right)\in(0,1).
 \]
 Here $t_\eps\in(0,1)$ because $\delta_\eps\in(0,\pi/2]$ ensures $\operatorname{Re}z_\eps(1/2)>0$, $\operatorname{Im}z_\eps(1/2)>0$, and $\sin(\delta_\eps-\theta_\eps(1/2))=\frac12\sqrt{M_\eps(0)}\sin\delta_\eps/|z_\eps(1/2)|>0$. Evaluating \eqref{prelim:eq-convex} along $\sigma^\eps$ at $t=t_\eps$ yields \eqref{nc:eq-dil-ineq}. On the other hand, the cone identity \eqref{prelim:eq-HKSHK} gives
 \[

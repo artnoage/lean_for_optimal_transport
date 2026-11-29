@@ -196,4 +196,34 @@ theorem shkchar_nec_relaxedEnergy (m : Measure V) [m.IsAddHaarMeasure] {Ω : Set
     (relaxedEnergy_agreesOnInteriorDensities m hΩ hF hdom (Ioi 0)).toProbability lam hw
   exact ⟨hrec,hLMS,hbound⟩
 
+/-- The necessity conclusion of Remark `tr:rem-unbounded` for the actual relaxed energy.
+The local necessity theorem yields the bound on every closed positive-dimensional domain
+with nonempty interior. Equality at zero curvature forces a linear density. (codex) -/
+theorem SHKMeasure.necessary_on_closed_domain
+    (m : Measure V) [m.IsAddHaarMeasure] {Ω : Set V} (hΩ : IsClosed Ω)
+    (hi : (interior Ω).Nonempty) (hd : 1 ≤ Module.finrank ℝ V)
+    {E : ℝ → ℝ} (hE : IsEnergyDensity E) (hzero : slopeZero E ≠ ⊥) (lam : ℝ) :
+    letI := hΩ.completeSpace_coe
+    letI := sigmaFinite_subdomainReference hΩ.measurableSet m
+    WeaklyGeodesicallyConvex (fun ν : SHKMeasure Ω ↦
+      relaxedEnergy E hE (m.comap Subtype.val) ν.toHKMeasure
+        (rayEnergy_negative_ne_top _ hE (.inr hzero) ν.toHKMeasure)) lam →
+      slopeInf E < ⊤ ∧ lam ≤ 2 * ((slopeZero E).toReal - (slopeInf E).toReal) ∧
+      2 * ((slopeZero E).toReal - (slopeInf E).toReal) ≤ 0 ∧
+      (lam = 0 → ∀ c : ℝ, 0 ≤ c → E c = (slopeZero E).toReal * c) := by
+  let _ := hΩ.completeSpace_coe
+  let _ := sigmaFinite_subdomainReference hΩ.measurableSet m
+  intro hweak
+  obtain ⟨hrec, _, hbound⟩ := shkchar_nec_relaxedEnergy m hΩ hi hd hE (.inr hzero) lam hweak
+  have h0 := EReal.coe_toReal (slopeZero_lt_top E).ne hzero
+  have hInfReal := EReal.coe_toReal hrec.ne (bot_lt_slopeInf E).ne'
+  have hs := EReal.coe_le_coe_iff.mp (h0.le.trans ((slopeZero_le_slopeInf E).trans hInfReal.ge))
+  have hk := hbound _ h0
+  refine ⟨hrec, hk, by linarith, ?_⟩
+  rintro rfl c hc
+  have hu : (slopeInf E).toReal ≤ (slopeZero E).toReal := by linarith
+  exact le_antisymm
+    (le_mul_of_slopeInf_le hE.map_zero (hInfReal.ge.trans (EReal.coe_le_coe_iff.mpr hu)) hc)
+    (mul_le_of_le_slopeZero hE.map_zero h0.le hc)
+
 end EVIPaper

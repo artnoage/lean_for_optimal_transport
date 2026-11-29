@@ -1734,6 +1734,7 @@ end LETConcentrationAuxiliaries
 #print axioms EVIPaper.SHKMeasure.lambda_le_of_separated_blocks
 #print axioms EVIPaper.SHKMeasure.necessary_of_unbounded_block_heights
 #print axioms EVIPaper.SHKMeasure.necessary_on_compact_convex
+#print axioms EVIPaper.SHKMeasure.necessary_on_closed_domain
 #print axioms EVIPaper.SHKMeasure.not_weaklyConvex_above_sharp_rate
 
 -- codex, checkpoint 4at. The endpoint expansions and measure-level claims of Remark 3.15.
@@ -2789,6 +2790,7 @@ end LETConcentrationAuxiliaries
 #print axioms EVIPaper.Sec8.lmsSufficiency_powerRelaxedEnergy_subdomain
 #print axioms EVIPaper.Sec8.powerSphere_subdomain
 #print axioms EVIPaper.Sec8.tr_powers_subdomain
+#print axioms EVIPaper.Sec8.tr_powers_subdomain_all_dims
 
 #print axioms EVIPaper.SHKMeasure.not_weaklyConvex_kernel_above_neg_two
 #print axioms EVIPaper.SHKMeasure.not_weaklyConvex_bernstein_above_neg_two_mass

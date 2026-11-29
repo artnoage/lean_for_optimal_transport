@@ -9,7 +9,7 @@ public import EVIPaper.Found.G.PhysicalBallCone
 
 /-!
 The midpoint radius and base point of a short physical cone chord over a real
-inner product space. Equal base points are included (Lemma 145.5).
+inner product space, including equal base points (Appendix B, Lemma `nc:cone-mid`).
 
 Proofs by antigravity. Canonical integration and verification by codex.
 -/

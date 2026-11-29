@@ -454,9 +454,9 @@ theorem powerSphere_subdomain [Nonempty Ω] (hd : 1 ≤ Module.finrank ℝ V)
   exact powerSphere_of_lms_ball _ (subdomainReference_closedBall_ne_top m hΩ) hd hα hp hactive hP
     (lmsSufficiency_powerRelaxedEnergy_subdomain m hΩ hα hp)
 
-/-- Both conclusions of Theorem 3.8 on every given SHK geodesic in a closed Euclidean
-subdomain. Taking `P` to be the largest exponent and `c` the largest endpoint energy
-gives the constants in the manuscript. -/
+/-- The positive-dimensional case of Theorem 3.8. Taking `P` to be the largest exponent
+and `c` the largest endpoint energy gives the constants in the manuscript.
+`tr_powers_subdomain_all_dims` also includes dimension zero. (codex) -/
 theorem tr_powers_subdomain (hd : 1 ≤ Module.finrank ℝ V)
     (hα : ∀ i, 0 ≤ α i) (hp : ∀ i, 1 ≤ p i) (hactive : ∃ i, 0 < α i ∧ 1 < p i)
     {P : ℝ} (hP : ∀ i, p i ≤ P) :
@@ -472,6 +472,34 @@ theorem tr_powers_subdomain (hd : 1 ≤ Module.finrank ℝ V)
   intro energy γ hγ c h₀ h₁
   exact tr_powers_on_measures_of_lms_ball _ (subdomainReference_closedBall_ne_top m hΩ)
     hd hα hp hactive hP (lmsSufficiency_powerRelaxedEnergy_subdomain m hΩ hα hp) hγ h₀ h₁
+
+/-- Theorem `tr:powers` in every ambient dimension. The endpoint bound controls the
+energy everywhere on the geodesic and gives the printed convexity rate. (codex) -/
+theorem tr_powers_subdomain_all_dims
+    (hα : ∀ i, 0 ≤ α i) (hp : ∀ i, 1 ≤ p i) (hactive : ∃ i, 0 < α i ∧ 1 < p i)
+    {P : ℝ} (hP : ∀ i, p i ≤ P) :
+    letI := hΩ.completeSpace_coe
+    letI := sigmaFinite_subdomainReference hΩ.measurableSet m
+    let energy := powerRelaxedEnergy (m.comap (Subtype.val : Ω → V)) hα hp
+    ∀ {γ : ℝ → SHKMeasure Ω}, IsGeodesic γ → ∀ {c : ℝ},
+      energy (γ 0).toHKMeasure ≤ (c : EReal) → energy (γ 1).toHKMeasure ≤ (c : EReal) →
+      (∀ t ∈ Icc (0 : ℝ) 1, energy (γ t).toHKMeasure ≤ ((2 ^ P * c : ℝ) : EReal)) ∧
+      IsLamConvexAlong (fun ν : SHKMeasure Ω ↦ energy ν.toHKMeasure) (-(P * 2 ^ (P + 1) * c)) γ := by
+  let _ := hΩ.completeSpace_coe
+  let _ := sigmaFinite_subdomainReference hΩ.measurableSet m
+  intro energy γ hγ c h₀ h₁
+  by_cases hd : 1 ≤ Module.finrank ℝ V
+  · exact tr_powers_subdomain m hΩ hd hα hp hactive hP hγ h₀ h₁
+  let : Subsingleton V := Module.finrank_zero_iff.mp (Nat.eq_zero_of_not_pos hd)
+  let : Subsingleton (SHKMeasure Ω) := subsingleton_shkMeasure
+  have hP₀ : 0 ≤ P := zero_le_one.trans ((hp hactive.choose).trans (hP hactive.choose))
+  have hc : 0 ≤ c := EReal.coe_le_coe_iff.mp
+    ((powerRelaxedEnergy_nonneg _ hα hp (γ 0).toHKMeasure).trans h₀)
+  refine ⟨fun t _ ↦ ?_, stronglyGeodesicallyConvex_of_subsingleton _ _ γ hγ
+    (h₀.trans_lt (EReal.coe_lt_top c)) (h₁.trans_lt (EReal.coe_lt_top c))⟩
+  rw [Subsingleton.elim (γ t) (γ 0)]
+  exact h₀.trans (EReal.coe_le_coe_iff.mpr
+    (le_mul_of_one_le_left hc (Real.one_le_rpow (by norm_num) hP₀)))
 
 end EVIPaper.Sec8
 
