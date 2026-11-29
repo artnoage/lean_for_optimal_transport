@@ -32,8 +32,8 @@ $\lambda$-convex on $(\calM(\Om),\HK)$ for every closed convex
 $\Om\subset\R^d$ with nonempty interior, bounded if $\ezero=-\infty$, and
 that it \emph{has the constant $\lambda'$ on $\SHK$} if it is strongly
 geodesically $\lambda'$-convex on $(\calP(\Om),\SHK)$ for the same domains.
-The constant on $\SHK$ is \emph{sharp} if on a compact $X$ with
-$\diam X>\pi/2$ no larger constant is possible, even for weak geodesic
+The constant on $\SHK$ is \emph{sharp} if on every compact convex $X$
+with nonempty interior and $\diam X>\pi/2$ no larger constant is possible, even for weak geodesic
 convexity. In these words Corollary~\ref{tr:consequences} says: if $E$
 satisfies the condition with constant $\lambda$, then $\sfE$ has the
 constant $\lambda$ on $\HK$; if moreover $\Einf<\infty$, it has the constant
@@ -241,13 +241,28 @@ for $\alpha\ge0$.
 (a) In terms of $G$, convexity of $E$ is the inequality
 $s^2G''+sG'-G\ge0$, since $2A=Q+R$; and $E(0)=0$ means $sG(s)\to0$ as $s\to0$.
 
-(b) If $G(0^+)=0$, then $\ezero=G'(0^+)$ by \eqref{ex:eq-G}, and the constant on
+(b) Let $G$ be convex and Lipschitz continuous, as in the last part of
+Theorem~\ref{ex:d2}. If $G(0^+)=0$, then $\ezero=G'(0^+)$ by \eqref{ex:eq-G}, and the constant on
 $\SHK$ equals $2(\ezero-\Einf)$; it is then sharp by
 Corollary~\ref{tr:consequences}(iii).
+
+(c) The assumption $E\in C^2(0,\infty)$ is not needed for the sufficiency
+part. For $d=2$ we have $\Nfun(\rho,\gamma)=\rho\,H(\gamma^2/\rho)$ with
+$H(s)=G(s)-\frac\lambda2s$. If $G$ is convex and $\lambda$ is at most twice
+the infimum of its difference quotients, then $H$ is convex and
+nondecreasing, so its perspective $(\rho,y)\mapsto\rho H(y/\rho)$ is convex
+and nondecreasing in $y$, and $\Nfun$ is convex. For fixed $\gamma$,
+$\Nfun=\gamma^2\big(E(u)/u-\frac\lambda2\big)$ with $u=\gamma^4/\rho^2$, which is
+nonincreasing in $\rho$ because $E$ is convex with $E(0)=0$. Moreover
+$E(c)/c=G(\sqrt c)/\sqrt c$ tends to the supremum of the difference
+quotients of $G$. Hence the statements of Theorem~\ref{ex:d2} about a convex
+Lipschitz $G$ hold for every convex continuous $E$ with $E(0)=0$, with
+$G'(0^+)$ and $G'(\infty)$ read as the infimum and the supremum of the
+difference quotients.
 \end{remark}
 
 \begin{example}\label{ex:ex-d2}
-(a) $G\equiv-1$ gives $E(c)=-\sqrt c$, and $G(s)=s^{2m-1}$, $m\ge1$, gives
+(a) $G\equiv-1$ gives $E(c)=-\sqrt c$, and $G(s)=s^{2m-1}$, $m>1$, gives
 $E(c)=c^m$; in both cases $\lambda=0$ on $\HK$, in agreement with
 \cite{LMS23,LaM22}.
 
@@ -260,8 +275,8 @@ $\ezero=-1$ is finite, the domain may be unbounded, and the constant on
 $\SHK$ is sharp (Remark~\ref{ex:rem-d2}(b)).
 
 (c) $G(s)=\big(1-(1+s^2)^q\big)/s$, $0<q<1$, corresponds to
-$E(c)=1-(1+c)^q$. By \eqref{ex:eq-G} and Step~1 of the proof of
-Theorem~\ref{ex:shifted} below, $G$ is convex if and only if $q\ge\frac12$;
+$E(c)=1-(1+c)^q$. By \eqref{ex:eq-G}, Step~1 of the proof of
+Theorem~\ref{ex:shifted} and Remark~\ref{ex:rem-shifted}(a) below, $G$ is convex if and only if $q\ge\frac12$;
 then $\lambda=2G'(0^+)=-2q$. So for $d=2$ the range $q\ge\frac12$ of
 Theorem~\ref{ex:shifted}(b) is the full range.
 \end{example}
@@ -332,8 +347,9 @@ For $a>0$ put $E_a(c)=a\,E(c/a)$. Then
 \]
 Hence, if $E$ satisfies the Liero--Mielke--Savar\'e condition with constant
 $\lambda$, so does $E_a$, with the same $\lambda$. Moreover $E_a(0)=0$, $E_a$ is
-convex if $E$ is, and $E_a'(c)=E'(c/a)$; in particular $E_a'$ has the same
-range, the same limit at $0$ and the same limit at infinity as $E'$.
+convex if $E$ is, and $E_a'(c)=E'(c/a)$ wherever $E$ is differentiable at
+$c/a$; for convex $E$ the same holds for the one-sided derivatives, and
+$E_a$ has the same slopes $\ezero$ and $\Einf$ as $E$.
 \end{lemma}
 
 \begin{proof}
@@ -606,7 +622,7 @@ $\ezero=-q$ and $\Einf=0$.
  \]
  Then $E_q$ satisfies the Liero--Mielke--Savar\'e condition with constant
  $-2L_*$.
-\item We have $L_*=q$ if and only if $q\ge q_d:=\dfrac{5d-4}{4d+4}$. For
+\item Put $q_d:=\dfrac{5d-4}{4d+4}$. For $a<q<1$ we have $L_*=q$ if and only if $q\ge q_d$. For
  $q_d\le q<1$, $E_q$ satisfies the condition with constant
  $-2q$; this includes the boundary case
  $d=2$, $q=q_2=\frac12=a$, which is not covered by \textup{(a)}. The values are
@@ -740,7 +756,7 @@ polynomial in the numerator is positive.
 \begin{remark}\label{ex:rem-counter}
 (a) For the exponents of Proposition~\ref{ex:counter}, the functional with
 density $E_q$ fails to be weakly geodesically $(-2q)$-convex on
-$(\calM(\Om),\HK)$. Indeed, $E_q\in C^2((0,\infty))$, so weak convexity
+$(\calM(\Om),\HK)$ for every closed $\Om\subset\R^d$ with nonempty interior. Indeed, $E_q\in C^2((0,\infty))$, so weak convexity
 would imply \eqref{prelim:eq-LMScond} by the converse of
 Theorem~\ref{prelim:LMS}, proved in Appendix~\ref{nc:sec-lms}. This does not decide whether
 it is geodesically $(-2q)$-convex on $(\calP(X),\SHK)$: only the route
@@ -765,7 +781,7 @@ McCann's condition is convexity of $E$. For $d=1$ we have $Q=A$ and
 $F_\lambda=A\,u\,(2E'-\lambda)+R\,(4A-R)$. Besides the one-dimensional
 members of the class of Theorem~\ref{ex:bernstein}
 (Example~\ref{ex:ex-bern}), the following two density functions can be
-treated directly. The second one is not concave and has $\Einf>0$.
+treated directly. The second one is increasing and has $\Einf>0$.
 
 \begin{proposition}[Two examples for $d=1$]\label{ex:d1}
 Let $d=1$.
@@ -816,9 +832,10 @@ condition with constant $-2$.
 Table~\ref{ex:table} lists the density functions for which $\sfE$ is now known
 to be geodesically $\lambda$-convex on $(\calP(X),\SHK)$, $X\subset\R^d$ compact
 and convex with nonempty interior; in the rows with finite $\ezero$ the
-same constants hold on $(\calP(\Om),\SHK)$ for closed convex $\Om$. Every
-row rests on Corollary~\ref{tr:consequences}. Since $\Nfun$ is
-linear in the pair $(E,\lambda)$, positive combinations of rows of the same
+same constants hold on $(\calP(\Om),\SHK)$ for closed convex $\Om$ with
+nonempty interior. Every
+row above the rule rests on Corollary~\ref{tr:consequences}. Since $\Nfun$ is
+linear in the pair $(E,\lambda)$, positive combinations of such rows of the same
 dimension are again admissible, and the constants add; by
 Proposition~\ref{ex:mixture} the same is true for dilations and mixtures of rows
 with bounded $E'$. In all rows with finite $\ezero$ in which the constant equals
@@ -855,7 +872,7 @@ $c^m$,\ \ $m>1$ & any & on sublevels of $\sfE$ only & Thm.~\ref{tr:powers}\\
 \bottomrule
 \end{tabular}
 \caption{Density functions $E$ for which $\sfE$ is geodesically $\lambda$-convex
-on $(\calP(X),\SHK)$. The last row is not globally semiconvex if
+on $(\calP(X),\SHK)$; ``any'' means every $d\ge1$. The last row is not globally semiconvex if
 $\diam X>\pi/2$ (Theorem~\ref{tr:necessary}); see Theorem~\ref{tr:powers} for
 the precise statement.}\label{ex:table}
 \end{table}
