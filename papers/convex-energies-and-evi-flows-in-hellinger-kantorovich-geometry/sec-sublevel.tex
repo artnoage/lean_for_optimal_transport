@@ -318,8 +318,8 @@ lower bound.
 
 \subsection{Minimising movements from finite-energy data}\label{sub:ss-mm}
 
-Theorem~\ref{sub:abstract} gives convergence of the scheme only from points
-of finite slope, and by Remark~\ref{sub:rem-scope} the estimate of
+Theorem~\ref{sub:abstract} gives convergence of the scheme only from
+regular initial data, that is, from points of $\bigcup_jA_j$, and by Remark~\ref{sub:rem-scope} the estimate of
 \cite{MuS20} for general data is not available on a sublevel. We use the
 estimate for data of finite slope and start it a few steps late. The
 scheme from $x$ dissipates at most $B=\phi(x)-\inf_{\calX_c}\phi$, so among
@@ -411,7 +411,7 @@ The interpolation error is at most $\max_n d_n\le\sqrt{2\tau B}$.
 
 In the rest of this section,
 \begin{equation}\label{sub:eq-E}
- E(c)=\sum_{i=1}^k\alpha_i\,c^{p_i},\qquad\alpha_i>0,\quad p_i>1,\qquad
+ E(c)=\sum_{i=1}^k\alpha_i\,c^{p_i},\qquad k\ge1,\quad\alpha_i>0,\quad p_i>1,\qquad
  p:=\max_ip_i ,
 \end{equation}
 and $\sfE$ is the functional of Definition~\ref{prelim:energy}. Since
@@ -502,8 +502,10 @@ Take $A_j=\{\rho\Leb\in\calP(X):1/j\le\rho\le j,
 \slope{\sfE}(\rho\Leb)\le j\}$.
 Proposition~\ref{cp:semiconc} and Lemma~\ref{cp:deriv} prove \ref{sub:A1}.
 The exact maximum principle (Proposition~\ref{cp:density-shk}) preserves
-$[1/j,j]$, and \eqref{cp:eq-incr} with $\ell=-\lambda_{\sfE(\mu_0)}$, which
-holds by the proof of Theorem~\ref{sub:abstract}, bounds all slopes
+$[1/j,j]$. For a scheme started at $\mu_0\in A_j$, \eqref{cp:eq-incr}
+with $\ell=-\lambda_{\sfE(\mu_0)}$, which holds because it uses only
+geodesics between consecutive nodes (see the proof of
+Theorem~\ref{sub:abstract}), bounds all slopes
 up to $T$ by $\ee^{2\ell(T+1)}j$ for small steps. This proves \ref{sub:A2}.
 The energy recovery of Lemma~\ref{cp:recovery} uses only ordinary convexity
 of $E$, density bounds and one step of the scheme; it proves \ref{sub:A3}
@@ -679,18 +681,26 @@ density bounds, and by \eqref{sub:eq-Mbound}
 \]
 These are precisely the inputs to the cutoff iteration in
 Proposition~\ref{shk:tight}, so \eqref{shk:eq-mt} holds for such schemes,
-and part (iv) on $\OmR$ passes it to the trajectory $S^R_\cdot\mu_0$. For
+and part (iv) on $\OmR$ passes it to the trajectory $S^R_\cdot\mu_0$ $($for
+$0<t\le T$ use the steps $\tau=t/m$, $m\to\infty$, for which $t$ is a
+node$)$. For
 $\nu_0$ itself, Lemma~\ref{cp:recovery} on $\OmR$ gives regular measures
 converging to $\nu_0$ with densities at most $M$. Their energies are at
 most $\omega$, so contraction at level $\omega$ passes the cutoff bound to
 $S^R_\cdot\nu_0$. Thus
 \begin{equation}\label{sub:eq-tight}
  \sup_{t\le T}(S^R_t\nu_0)(\Om\setminus B_\rho)
- \le C_1/\rho,\qquad C_1=2\pi K_{T,\omega}^2\sqrt{T\omega},\quad\rho\ge2R_0.
+ \le C_1/\rho,\qquad C_1=\pi K_{T,\omega}^2\sqrt{T\omega},\quad\rho\ge2R_0,
 \end{equation}
+for every $R\ge R_0+1$. For such $R$ the set $\OmR$ has nonempty interior:
+$\nu_0$ is absolutely continuous with support in $\bar B_{R_0}$, so $\Om$
+has interior points in $\bar B_{R_0+1}$.
 
-Let $u=S^R_\cdot\nu_0$, $v=S^{R'}_\cdot\nu_0$ and
-$\eps=C_1/R\le1/2$. Their energies lie in $[0,\omega]$, while
+Put $R_1:=\max\{R_0+1,2R_0,2C_1\}$ and let $R'\ge R\ge R_1$. Then
+$\nu_0\in\calP(\OmR)\subset\calP(\Om_{R'})$, $R\ge1$, and by
+\eqref{sub:eq-tight} with $\rho=R$ the mass of $S^{R'}_s\nu_0$ outside
+$B_R$ is at most $\eps:=C_1/R\le1/2$ for $s\le T$.
+Let $u=S^R_\cdot\nu_0$ and $v=S^{R'}_\cdot\nu_0$. Their energies lie in $[0,\omega]$, while
 \eqref{sub:eq-cut} gives
 \[
  \sfE(\tilde P_Rv)\le\sfE(v)+2^{p+1}\omega\eps,
