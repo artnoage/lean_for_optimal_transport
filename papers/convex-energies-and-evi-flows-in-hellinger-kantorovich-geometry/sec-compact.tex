@@ -628,6 +628,42 @@ the second for $n\ge1$.
 \end{lemma}
 
 
+\emph{Scope of part~\ref{cp:it-dir}.} Part~\ref{cp:it-dir} is a statement
+about one step and uses less than the standing assumptions. Let
+$\phi:\calX\to(-\infty,\infty]$ be any function, $\tau>0$, $\ell\ge0$,
+$a\in\dom\phi$, and let $x$ minimise
+$\frac1{2\tau}\sfd^2(a,\cdot)+\phi$. Then, for every $v\in\dom\phi$, every
+geodesic $\gamma_{xa}$ and every geodesic $\gamma_{xv}$ along which $\phi$
+is $(-\ell)$-convex,
+\begin{equation}\label{cp:eq-dir-one}
+ \frac1\tau\langle\gamma_{xa},\gamma_{xv}\rangle_{\rm up}
+ -\frac\ell2\sfd^2(x,v)+\phi(x)\le\phi(v).
+\end{equation}
+The convexity of $\phi$ along other geodesics, the bounds on $\tau$ and the
+finiteness of the slope at the starting point are not used; this is the
+form in which the inequality is formalised
+(Appendix~\ref{sec:verification}).
+
+The inequality \eqref{cp:eq-dir-one} also holds along a geodesic
+$\gamma_{xv}$ that satisfies only the endpoint inequality
+\eqref{prelim:eq-convex} with the constant $-\ell$, which is the
+requirement in the convexity notions of \cite{AGS05} and \cite{MuS20}
+(Remark~\ref{prelim:rem-convexity}(ii)). For $v=x$ there is nothing to
+prove. For $v\ne x$ put $L:=\sfd(x,v)$,
+\[
+ Q(t):=(1-t)\phi(x)+t\phi(v)+\frac\ell2\,t(1-t)L^2,\qquad
+ \psi:=\max\big\{\phi,\;Q\big(\sfd(x,\cdot)/L\big)\big\}.
+\]
+Then $\psi\ge\phi$ and $\psi(x)=\phi(x)$, so that $x$ minimises
+$\frac1{2\tau}\sfd^2(a,\cdot)+\psi$; moreover $\psi(a)<\infty$ and
+$\psi(v)=\phi(v)$. Since $\sfd(x,\gamma_{xv}(t))=tL$, the endpoint
+inequality gives $\psi(\gamma_{xv}(t))=Q(t)$, and
+$t\mapsto Q(t)+\frac\ell2L^2t^2$ is affine, so $\psi$ is $(-\ell)$-convex
+along $\gamma_{xv}$. Now \eqref{cp:eq-dir-one} for $\psi$ is
+\eqref{cp:eq-dir-one} for $\phi$. The other parts of the lemma, and the
+results that follow, are stated and used under the standing assumptions
+(see Remark~\ref{cp:rem-abstract}).
+
 In the integral of the error function the term $D_n/\tau^2$ is the
 delicate one: the bound $D_n\le(d_n+d_{n+1})^2$ would only give a
 contribution of order one. Instead, the Euler--Lagrange inequality at
@@ -907,7 +943,9 @@ admissible geodesic is used; everywhere else only the inequality
 geodesic enters. The variant (ii) therefore suggests that
 Theorem~\ref{cp:abstract} holds under the weaker notion of convexity of
 \cite{AGS05} (Remark~\ref{prelim:rem-convexity}(ii)). We have not carried
-out this extension, and it is not part of what was verified.
+out this extension, and it is not part of what was verified. For the
+Euler--Lagrange inequality of Lemma~\ref{cp:euler}\ref{cp:it-dir} alone the
+extension is the second paragraph after that lemma.
 \end{remark}
 
 \begin{remark}[Localised form]\label{cp:rem-local}
