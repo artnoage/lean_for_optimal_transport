@@ -50,7 +50,7 @@ In my view the formalisation is the main contribution of the project, more than 
 
 ## What is in the library
 
-`EVIPaper` has 641 modules and about 161,000 lines of Lean. It contains no `sorry` and uses no
+`EVIPaper` has <!--evi:modules-->641<!--/evi:modules--> modules and about <!--evi:lines-->161,000<!--/evi:lines--> lines of Lean. It contains no `sorry` and uses no
 axioms beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
 **Unbalanced optimal transport**
@@ -193,4 +193,4 @@ The work rests on the papers of M. Liero, A. Mielke and G. Savaré on the Hellin
 distance, of M. Muratori and G. Savaré on evolution variational inequalities, and on my papers
 with A. Mielke; full references are in the paper.
 
-Source revision of the private development: `2ec53e8`.
+Source revision of the private development: <!--evi:commit-->2ec53e8<!--/evi:commit-->.
