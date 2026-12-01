@@ -630,12 +630,13 @@ the second for $n\ge1$.
 
 \emph{Scope of part~\ref{cp:it-dir}.} Part~\ref{cp:it-dir} is a statement
 about one step and uses less than the standing assumptions. Let
-$\phi:\calX\to(-\infty,\infty]$ be any function, $\tau>0$, $\ell\ge0$,
+$(\calX,\sfd)$ be a metric space,
+$\phi:\calX\to(-\infty,\infty]$ any function, $\tau>0$, $\ell\ge0$,
 $a\in\dom\phi$, and let $x$ minimise
 $\frac1{2\tau}\sfd^2(a,\cdot)+\phi$. Then, for every $v\in\dom\phi$, every
 geodesic $\gamma_{xa}$ and every geodesic $\gamma_{xv}$ along which $\phi$
 is $(-\ell)$-convex,
-\begin{equation}\label{cp:eq-dir-one}
+\begin{equation}\label{cp:eq-dir-one}\tag{\ref{cp:eq-dir}$'$}
  \frac1\tau\langle\gamma_{xa},\gamma_{xv}\rangle_{\rm up}
  -\frac\ell2\sfd^2(x,v)+\phi(x)\le\phi(v).
 \end{equation}
@@ -945,7 +946,7 @@ Theorem~\ref{cp:abstract} holds under the weaker notion of convexity of
 \cite{AGS05} (Remark~\ref{prelim:rem-convexity}(ii)). We have not carried
 out this extension, and it is not part of what was verified. For the
 Euler--Lagrange inequality of Lemma~\ref{cp:euler}\ref{cp:it-dir} alone the
-extension is the second paragraph after that lemma.
+extension is proved after that lemma, see \eqref{cp:eq-dir-one}.
 \end{remark}
 
 \begin{remark}[Localised form]\label{cp:rem-local}
