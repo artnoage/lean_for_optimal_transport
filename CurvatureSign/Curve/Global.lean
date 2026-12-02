@@ -7,7 +7,7 @@ module
    Written by antigravity (Google) under the direction of Vaios Laschos. -/
 
 public import CurvatureSign.Curve.Patch
-public import CurvatureSign.Flows.LocalUpToGlobal
+public import MetricFlows.LocalUpToGlobal
 
 /-!
 # Curve-adapted node comparison: global solvability (`t:G`(b)) and `t:main` corollary
@@ -34,7 +34,7 @@ namespace CurvatureSign
 open Set Filter Topology MeasureTheory
 open scoped Interval
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 
@@ -495,7 +495,7 @@ private theorem global_local_solution_of_slope_lt_top [CompleteSpace X]
     have h1 := hm_all (U i n)
     rw [← coe_toReal_of_mem_dom (neverBot_restrictTop hbot K) ((he i).mem_dom n hn)] at h1
     exact EReal.coe_le_coe_iff.1 h1
-  -- Uniform Cauchy on `[0, TStar]` via `Flows.TwoGrid.two_grid`.
+  -- Uniform Cauchy on `[0, TStar]` via `MetricFlows.TwoGrid.two_grid`.
   set a : ℝ := (restrictTop φ K x₀).toReal - m₀
   have ha : 0 ≤ a := by
     have := hm_real 0 0 (Nat.zero_le _); rw [hU0 0] at this; linarith
@@ -609,7 +609,7 @@ private theorem global_local_solution_of_slope_lt_top [CompleteSpace X]
     calc dist (u a) (u b) ≤ M * dist a b := hd
       _ < M * (ε / M) := mul_lt_mul_of_pos_left hab hM
       _ = ε := by field_simp
-  -- Pass to the limit via `Flows.Limit.limit_evi`.
+  -- Pass to the limit via `MetricFlows.Limit.limit_evi`.
   have hτ' : Tendsto τ atTop (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.2 ⟨hτ0, Eventually.of_forall hτpos⟩
   have herr : Tendsto (fun i => ∑ n ∈ Finset.Icc 1 (N i), e i n + 2 * Λ * (M * τ i))

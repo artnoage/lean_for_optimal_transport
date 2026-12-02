@@ -5,8 +5,12 @@ module
    error on complete geodesic CBB(0) spaces (Section `s:rates`, Proposition `p:rate-unit`).
    Written by antigravity (Google) under the direction of Vaios Laschos. -/
 
-public import CurvatureSign.Flows.Endpoint
+public import MetricFlows.Endpoint
 public import EVIPaper.Sec2.MS.Regular
+public import MetricGeometry.CBB0
+import EVIPaper.Sec2.MS.Flow
+import MetricGeometry.Ultrapower
+import MetricGeometry.WeightedL2
 
 /-!
 # Fixed problems and unit steps (Proposition `p:rate-unit`)
@@ -15,18 +19,14 @@ Paper: Section `s:rates`, Proposition `p:rate-unit`.
 
 ## Contents
 
-* `compAngle`, `CBB0` — the Alexandrov `(1+3)`-point comparison-angle condition
-  `∠̃₀(m; a, b) + ∠̃₀(m; b, c) + ∠̃₀(m; c, a) ≤ 2π` (Alexander–Kapovitch–Petrunin,
-  Definitions 8.1 and 8.2(a)).
-* `CBB0Quad`, `cbb0_iff_quadForm` — pointwise equivalence between `CBB0` and **copositivity**
-  (nonnegativity on `t_a, t_b, t_c ≥ 0`, not positive semidefiniteness) of the linear-in-`d²`
-  `(1+3)`-point quadratic form (Alexander–Kapovitch–Petrunin, Exercise 10.9).
-* `cbb0_semiconcave_sqDist` — `CBB0` implies `1`-semiconcavity of `½ d²(·, w)` along every
-  geodesic (point-on-side comparison, Alexander–Kapovitch–Petrunin, Theorem 8.14(b)).
+* General `CBB0` geometry, metric ultrapowers, and countable weighted `ℓ²` products are
+  imported from `MetricGeometry` (`MetricGeometry.CBB0`, `MetricGeometry.Ultrapower`,
+  `MetricGeometry.WeightedL2`).
 * `CBB0ProblemWithFlow` — a complete geodesic `CBB0` space with proper l.s.c. `MSConvex φ 0`,
   finite-slope initial point `o`, and an `EVI₀` flow `S` on `dom φ`.
-* `CBB0Problem`, `CBB0FlowExistence` — the unbundled problem and the named literature interface
-  for `EVI₀`-flow existence on `closure (dom φ)` (Muratori–Savaré I, Theorem 3.15).
+* `CBB0Problem`, `CBB0FlowExistence` — the unbundled problem and a documented literature
+  remark recording `EVI₀`-flow existence on `closure (dom φ)` (Muratori–Savaré I, Theorem 3.15),
+  which identifies the supplied-flow predicates below with the paper's bare-problem wording.
 * `Rescaled` — metric and energy rescaling `d' = A d`, `φ' = B (φ - φ(o))`, preserving all
   hypotheses of `CBB0ProblemWithFlow`.
 * `rateUnit_node_sqrt_bound` — `d(U N, S_{Nτ} o) ≤ |∂φ|(o) · τ · √N` for any finite exact
@@ -36,8 +36,10 @@ Paper: Section `s:rates`, Proposition `p:rate-unit`.
   equivalence of (i), (ii), and (iii) for `CBB0ProblemWithFlow`, using a nonprincipal metric
   ultrapower extension (Alexander–Kapovitch–Petrunin, Observations 4.8–4.9, Proposition 8.4)
   with all-step proximal attainment and a countable weighted `ℓ²` product.
-* `RateUnitUnbundledI`, `RateUnitUnbundledII`, `RateUnitUnbundledIII`, `p_rate_unit` — the
-  unbundled paper statement, **conditional** on the named interface `CBB0FlowExistence`.
+* `RateUnitUnbundledI`, `RateUnitUnbundledII`, `RateUnitUnbundledIII`, `p_rate_unit` —
+  unconditional equivalence of the unbundled supplied-flow predicates on `closure (dom φ)`,
+  extending each `dom φ` flow to `closure (dom φ)` via `ms_cor_3_8` and identifying trajectories
+  at `o` by EVI uniqueness.
 * `rateUnit_interp_of_grid` — upgrade of a grid-node `C τ` bound on `[0, 1]` to a uniform
   `(C + 2 L) τ` bound on all of `[0, 1]` for `piecewiseConstant τ U` and every minimizing
   geodesic interpolant `IsGeodesicInterpolant τ U u`.
@@ -51,413 +53,10 @@ universe u
 
 open Set Filter Topology MeasureTheory
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
+open MetricGeometry
 
-/-! ### Section 1: Alexandrov `CBB(0)` and copositivity of the `(1+3)`-point quadratic form -/
-
-section CBB0Def
-
-variable {X : Type*} [PseudoMetricSpace X]
-
-/-- Euclidean model comparison angle `∠̃₀(m; x, y) ∈ [0, π]` at vertex `m`. Meaningful when
-`dist m x ≠ 0` and `dist m y ≠ 0`. -/
-noncomputable def compAngle (m x y : X) : ℝ :=
-  Real.arccos ((dist m x ^ 2 + dist m y ^ 2 - dist x y ^ 2) / (2 * dist m x * dist m y))
-
-/-- Alexandrov lower curvature bound `CBB(0)` (Alexander–Kapovitch–Petrunin, Definitions 8.1
-and 8.2(a)): every quadruple `m, a, b, c` with `dist m a ≠ 0`, `dist m b ≠ 0`, `dist m c ≠ 0`
-satisfies `∠̃₀(m; a, b) + ∠̃₀(m; b, c) + ∠̃₀(m; c, a) ≤ 2π`. -/
-def CBB0 (X : Type*) [PseudoMetricSpace X] : Prop :=
-  ∀ m a b c : X, dist m a ≠ 0 → dist m b ≠ 0 → dist m c ≠ 0 →
-    compAngle m a b + compAngle m b c + compAngle m c a ≤ 2 * Real.pi
-
-/-- Copositivity of the `(1+3)`-point quadratic form (linear in `dist²`): for all `m, a, b, c`
-and all nonnegative weights `ta, tb, tc ≥ 0`, the `(1+3)`-point cosine form is nonnegative.
-Pointwise equivalent to `CBB0` (`cbb0_iff_quadForm`). Note that copositivity (`t ≥ 0`) is
-strictly weaker than positive semidefiniteness when the three comparison angles violate the
-triangle inequality. -/
-def CBB0Quad (X : Type*) [PseudoMetricSpace X] : Prop :=
-  ∀ (m a b c : X) (ta tb tc : ℝ), 0 ≤ ta → 0 ≤ tb → 0 ≤ tc →
-    0 ≤ ta ^ 2 * dist m a ^ 2 + tb ^ 2 * dist m b ^ 2 + tc ^ 2 * dist m c ^ 2 +
-      ta * tb * (dist m a ^ 2 + dist m b ^ 2 - dist a b ^ 2) +
-      tb * tc * (dist m b ^ 2 + dist m c ^ 2 - dist b c ^ 2) +
-      tc * ta * (dist m c ^ 2 + dist m a ^ 2 - dist c a ^ 2)
-
-private lemma compAngle_arg_mem_Icc (m x y : X) (hx : dist m x ≠ 0) (hy : dist m y ≠ 0) :
-    (dist m x ^ 2 + dist m y ^ 2 - dist x y ^ 2) / (2 * dist m x * dist m y) ∈ Icc (-1 : ℝ) 1 := by
-  have hxpos : 0 < dist m x := lt_of_le_of_ne dist_nonneg (Ne.symm hx)
-  have hypos : 0 < dist m y := lt_of_le_of_ne dist_nonneg (Ne.symm hy)
-  have hden : 0 < 2 * dist m x * dist m y := by positivity
-  have htri1 : dist x y ≤ dist m x + dist m y := by
-    rw [dist_comm m x]; exact dist_triangle x m y
-  have htri2 : dist m x ≤ dist m y + dist x y := by
-    rw [dist_comm x y]; exact dist_triangle m y x
-  have htri3 : dist m y ≤ dist m x + dist x y := dist_triangle m x y
-  refine ⟨(le_div_iff₀ hden).2 ?_, (div_le_iff₀ hden).2 ?_⟩
-  · nlinarith [htri1, dist_nonneg (x := x) (y := y)]
-  · nlinarith [htri2, htri3, sq_nonneg (dist m x - dist m y)]
-
-private lemma compAngle_mem_Icc (m x y : X) :
-    compAngle m x y ∈ Icc (0 : ℝ) Real.pi :=
-  ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
-
-private lemma cos_compAngle (m x y : X) (hx : dist m x ≠ 0) (hy : dist m y ≠ 0) :
-    Real.cos (compAngle m x y) =
-      (dist m x ^ 2 + dist m y ^ 2 - dist x y ^ 2) / (2 * dist m x * dist m y) := by
-  have hmem := compAngle_arg_mem_Icc m x y hx hy
-  exact Real.cos_arccos hmem.1 hmem.2
-
-/-- Elementary trigonometric identity for the Gram determinant of three angles:
-`1 + 2 cos α cos β cos γ - cos² α - cos² β - cos² γ`
-`= 4 sin((α+β+γ)/2) sin((β+γ-α)/2) sin((γ+α-β)/2) sin((α+β-γ)/2)`. -/
-private lemma gram_det_trig (α β γ : ℝ) :
-    1 + 2 * Real.cos α * Real.cos β * Real.cos γ -
-      Real.cos α ^ 2 - Real.cos β ^ 2 - Real.cos γ ^ 2 =
-    4 * Real.sin ((α + β + γ) / 2) * Real.sin ((β + γ - α) / 2) *
-      Real.sin ((γ + α - β) / 2) * Real.sin ((α + β - γ) / 2) := by
-  have h1 : 2 * Real.sin ((α + β + γ) / 2) * Real.sin ((β + γ - α) / 2) =
-      Real.cos α - Real.cos (β + γ) := by
-    have ha := Real.cos_sub ((α + β + γ) / 2) ((β + γ - α) / 2)
-    have hb := Real.cos_add ((α + β + γ) / 2) ((β + γ - α) / 2)
-    rw [show (α + β + γ) / 2 - (β + γ - α) / 2 = α by ring] at ha
-    rw [show (α + β + γ) / 2 + (β + γ - α) / 2 = β + γ by ring] at hb
-    linarith
-  have h2 : 2 * Real.sin ((γ + α - β) / 2) * Real.sin ((α + β - γ) / 2) =
-      Real.cos (β - γ) - Real.cos α := by
-    have ha := Real.cos_sub ((α + β - γ) / 2) ((γ + α - β) / 2)
-    have hb := Real.cos_add ((α + β - γ) / 2) ((γ + α - β) / 2)
-    rw [show (α + β - γ) / 2 - (γ + α - β) / 2 = β - γ by ring] at ha
-    rw [show (α + β - γ) / 2 + (γ + α - β) / 2 = α by ring] at hb
-    linarith
-  have hrhs : 4 * Real.sin ((α + β + γ) / 2) * Real.sin ((β + γ - α) / 2) *
-      Real.sin ((γ + α - β) / 2) * Real.sin ((α + β - γ) / 2) =
-      (2 * Real.sin ((α + β + γ) / 2) * Real.sin ((β + γ - α) / 2)) *
-      (2 * Real.sin ((γ + α - β) / 2) * Real.sin ((α + β - γ) / 2)) := by ring
-  rw [hrhs, h1, h2, Real.cos_add, Real.cos_sub]
-  have hsβ := Real.sin_sq_add_cos_sq β
-  have hsγ := Real.sin_sq_add_cos_sq γ
-  nlinarith [sq_nonneg (Real.cos α), sq_nonneg (Real.sin β * Real.sin γ)]
-
-/-- Pure trigonometric copositivity criterion: for `α, β, γ ∈ [0, π]`,
-`α + β + γ ≤ 2π` iff the cosine quadratic form is nonnegative for all `sa, sb, sc ≥ 0`. -/
-private lemma angleSum_le_two_pi_iff_copos {α β γ : ℝ}
-    (hα : α ∈ Icc (0 : ℝ) Real.pi) (hβ : β ∈ Icc (0 : ℝ) Real.pi)
-    (hγ : γ ∈ Icc (0 : ℝ) Real.pi) :
-    α + β + γ ≤ 2 * Real.pi ↔
-      ∀ sa sb sc : ℝ, 0 ≤ sa → 0 ≤ sb → 0 ≤ sc →
-        0 ≤ sa ^ 2 + sb ^ 2 + sc ^ 2 +
-          2 * sa * sb * Real.cos γ + 2 * sb * sc * Real.cos α + 2 * sc * sa * Real.cos β := by
-  constructor
-  · intro hsum sa sb sc hsa hsb hsc
-    -- First handle the case where one angle exceeds the sum of the other two.
-    by_cases htri : α ≤ β + γ ∧ β ≤ γ + α ∧ γ ≤ α + β
-    · -- All three triangle inequalities hold: the Gram matrix is positive semidefinite.
-      have hdet : 0 ≤ 1 + 2 * Real.cos α * Real.cos β * Real.cos γ -
-          Real.cos α ^ 2 - Real.cos β ^ 2 - Real.cos γ ^ 2 := by
-        rw [gram_det_trig]
-        have s1 : 0 ≤ Real.sin ((α + β + γ) / 2) :=
-          Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [hα.1, hβ.1, hγ.1]) (by linarith)
-        have s2 : 0 ≤ Real.sin ((β + γ - α) / 2) :=
-          Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [htri.1])
-            (by linarith [hα.1, hβ.2, hγ.2])
-        have s3 : 0 ≤ Real.sin ((γ + α - β) / 2) :=
-          Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [htri.2.1])
-            (by linarith [hβ.1, hα.2, hγ.2])
-        have s4 : 0 ≤ Real.sin ((α + β - γ) / 2) :=
-          Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [htri.2.2])
-            (by linarith [hγ.1, hα.2, hβ.2])
-        positivity
-      have hsγ : 0 ≤ Real.sin γ := Real.sin_nonneg_of_nonneg_of_le_pi hγ.1 hγ.2
-      rcases hsγ.eq_or_lt with hsin0 | hsinpos
-      · -- `sin γ = 0`, so `γ = 0` or `γ = π`.
-        have hcos2 : Real.cos γ ^ 2 = 1 := by nlinarith [Real.sin_sq_add_cos_sq γ, hsin0]
-        rcases sq_eq_one_iff.1 hcos2 with hcos1 | hcosn1
-        · -- `cos γ = 1` (`γ = 0`), hence `α = β`.
-          have hγ0 : γ = 0 := by
-            have := Real.arccos_cos hγ.1 hγ.2
-            rw [hcos1, Real.arccos_one] at this; exact this.symm
-          have hαβ : α = β := by linarith [htri.1, htri.2.1, hγ0]
-          rw [hcos1, hαβ]
-          have hsq := Real.sin_sq_add_cos_sq β
-          nlinarith [sq_nonneg (sa + sb + sc * Real.cos β), sq_nonneg (sc * Real.sin β)]
-        · -- `cos γ = -1` (`γ = π`), hence `α + β = π` and `cos α = -cos β`.
-          have hγπ : γ = Real.pi := by
-            have := Real.arccos_cos hγ.1 hγ.2
-            rw [hcosn1, Real.arccos_neg_one] at this; exact this.symm
-          have hαβ : α = Real.pi - β := by linarith [hsum, htri.2.2, hγπ]
-          rw [hcosn1, hαβ, Real.cos_pi_sub]
-          have hsq := Real.sin_sq_add_cos_sq β
-          nlinarith [sq_nonneg (sa - sb + sc * Real.cos β), sq_nonneg (sc * Real.sin β)]
-      · -- `sin γ > 0`: explicit sum of three squares.
-        set w1 : ℝ := Real.cos β
-        set w2 : ℝ := (Real.cos α - Real.cos β * Real.cos γ) / Real.sin γ
-        have hrem : 0 ≤ 1 - w1 ^ 2 - w2 ^ 2 := by
-          have hs2 : Real.sin γ ^ 2 = 1 - Real.cos γ ^ 2 := by
-            linarith [Real.sin_sq_add_cos_sq γ]
-          have hne : Real.sin γ ≠ 0 := hsinpos.ne'
-          have heq : (1 - w1 ^ 2 - w2 ^ 2) * Real.sin γ ^ 2 =
-              1 + 2 * Real.cos α * Real.cos β * Real.cos γ -
-                Real.cos α ^ 2 - Real.cos β ^ 2 - Real.cos γ ^ 2 := by
-            dsimp only [w1, w2]
-            field_simp
-            nlinarith [hs2]
-          exact nonneg_of_mul_nonneg_left (heq.symm ▸ hdet) (pow_pos hsinpos 2)
-        have hdecomp : sa ^ 2 + sb ^ 2 + sc ^ 2 +
-            2 * sa * sb * Real.cos γ + 2 * sb * sc * Real.cos α + 2 * sc * sa * Real.cos β =
-            (sa + sb * Real.cos γ + sc * w1) ^ 2 + (sb * Real.sin γ + sc * w2) ^ 2 +
-              sc ^ 2 * (1 - w1 ^ 2 - w2 ^ 2) := by
-          have hs2 : Real.sin γ ^ 2 + Real.cos γ ^ 2 = 1 := Real.sin_sq_add_cos_sq γ
-          have hne : Real.sin γ ≠ 0 := hsinpos.ne'
-          have hw2 : Real.sin γ * w2 = Real.cos α - Real.cos β * Real.cos γ := by
-            dsimp only [w2]; exact mul_div_cancel₀ _ hne
-          dsimp only [w1]
-          linear_combination -sb ^ 2 * hs2 - 2 * sb * sc * hw2
-        rw [hdecomp]
-        nlinarith [sq_nonneg (sa + sb * Real.cos γ + sc * w1),
-          sq_nonneg (sb * Real.sin γ + sc * w2), mul_nonneg (sq_nonneg sc) hrem]
-    · -- Some triangle inequality fails: increase the opposite angle to make the triple planar.
-      have hfail : β + γ < α ∨ γ + α < β ∨ α + β < γ := by
-        by_contra h; push Not at h; exact htri ⟨h.1, h.2.1, h.2.2⟩
-      rcases hfail with hαbig | hβbig | hγbig
-      · -- `β + γ < α`: replace `γ` by `γ' = α - β ∈ (γ, π]`, lowering `cos γ`.
-        have hcos_le : Real.cos (α - β) ≤ Real.cos γ :=
-          Real.strictAntiOn_cos.antitoneOn hγ ⟨by linarith [hγ.1], by linarith [hα.2, hβ.1]⟩
-            (by linarith)
-        have hplane : 0 ≤ sa ^ 2 + sb ^ 2 + sc ^ 2 +
-            2 * sa * sb * Real.cos (α - β) + 2 * sb * sc * Real.cos α +
-              2 * sc * sa * Real.cos β := by
-          rw [Real.cos_sub]
-          have h1 := Real.sin_sq_add_cos_sq α
-          have h2 := Real.sin_sq_add_cos_sq β
-          nlinarith [sq_nonneg (sc + sb * Real.cos α + sa * Real.cos β),
-            sq_nonneg (sb * Real.sin α + sa * Real.sin β)]
-        nlinarith [mul_nonneg hsa hsb]
-      · -- `γ + α < β`: replace `α` by `α' = β - γ ∈ (α, π]`, lowering `cos α`.
-        have hcos_le : Real.cos (β - γ) ≤ Real.cos α :=
-          Real.strictAntiOn_cos.antitoneOn hα ⟨by linarith [hα.1], by linarith [hβ.2, hγ.1]⟩
-            (by linarith)
-        have hplane : 0 ≤ sa ^ 2 + sb ^ 2 + sc ^ 2 +
-            2 * sa * sb * Real.cos γ + 2 * sb * sc * Real.cos (β - γ) +
-              2 * sc * sa * Real.cos β := by
-          rw [Real.cos_sub]
-          have h1 := Real.sin_sq_add_cos_sq β
-          have h2 := Real.sin_sq_add_cos_sq γ
-          nlinarith [sq_nonneg (sa + sc * Real.cos β + sb * Real.cos γ),
-            sq_nonneg (sc * Real.sin β + sb * Real.sin γ)]
-        nlinarith [mul_nonneg hsb hsc]
-      · -- `α + β < γ`: replace `α` by `α' = γ - β ∈ (α, π]`, lowering `cos α`.
-        have hcos_le : Real.cos (γ - β) ≤ Real.cos α :=
-          Real.strictAntiOn_cos.antitoneOn hα ⟨by linarith [hα.1], by linarith [hγ.2, hβ.1]⟩
-            (by linarith)
-        have hplane : 0 ≤ sa ^ 2 + sb ^ 2 + sc ^ 2 +
-            2 * sa * sb * Real.cos γ + 2 * sb * sc * Real.cos (γ - β) +
-              2 * sc * sa * Real.cos β := by
-          rw [Real.cos_sub]
-          have h1 := Real.sin_sq_add_cos_sq γ
-          have h2 := Real.sin_sq_add_cos_sq β
-          nlinarith [sq_nonneg (sa + sb * Real.cos γ + sc * Real.cos β),
-            sq_nonneg (sb * Real.sin γ + sc * Real.sin β)]
-        nlinarith [mul_nonneg hsb hsc]
-  · -- Converse: if `α + β + γ > 2π`, exhibit explicit `sa, sb, sc ≥ 0` making the form negative.
-    intro hcopos
-    by_contra hgt
-    push Not at hgt
-    by_cases hαπ : α = Real.pi
-    · -- `α = π`, so `cos α = -1` and `β + γ > π`, hence `cos γ + cos β < 0`.
-      have hcos_neg : Real.cos γ + Real.cos β < 0 := by
-        have hlt : Real.pi - β < γ := by linarith
-        have h1 : Real.cos γ < Real.cos (Real.pi - β) :=
-          Real.strictAntiOn_cos ⟨by linarith [hβ.2], by linarith [hβ.1]⟩ hγ hlt
-        rw [Real.cos_pi_sub] at h1; linarith
-      set t : ℝ := -(Real.cos γ + Real.cos β)
-      have hval := hcopos t 1 1 (by linarith) zero_le_one zero_le_one
-      rw [hαπ, Real.cos_pi] at hval
-      nlinarith [sq_pos_of_pos (show 0 < t by linarith)]
-    · by_cases hβπ : β = Real.pi
-      · have hcos_neg : Real.cos γ + Real.cos α < 0 := by
-          have hlt : Real.pi - α < γ := by linarith
-          have h1 : Real.cos γ < Real.cos (Real.pi - α) :=
-            Real.strictAntiOn_cos ⟨by linarith [hα.2], by linarith [hα.1]⟩ hγ hlt
-          rw [Real.cos_pi_sub] at h1; linarith
-        set t : ℝ := -(Real.cos γ + Real.cos α)
-        have hval := hcopos 1 t 1 zero_le_one (by linarith) zero_le_one
-        rw [hβπ, Real.cos_pi] at hval
-        nlinarith [sq_pos_of_pos (show 0 < t by linarith)]
-      · -- `α < π` and `β < π`, with `α > 0`, `β > 0`, and `γ₀ := 2π - α - β ∈ [0, γ)`.
-        have hαpos : 0 < α := by linarith [hβ.2, hγ.2]
-        have hβpos : 0 < β := by linarith [hα.2, hγ.2]
-        have hαlt : α < Real.pi := lt_of_le_of_ne hα.2 hαπ
-        have hβlt : β < Real.pi := lt_of_le_of_ne hβ.2 hβπ
-        set γ₀ : ℝ := 2 * Real.pi - α - β
-        have hγ₀_nn : 0 ≤ γ₀ := by dsimp only [γ₀]; linarith [hα.2, hβ.2]
-        have hγ₀_lt : γ₀ < γ := by dsimp only [γ₀]; linarith
-        have hγ₀_le : γ₀ ≤ Real.pi := hγ₀_lt.le.trans hγ.2
-        have hcos_lt : Real.cos γ < Real.cos γ₀ :=
-          Real.strictAntiOn_cos ⟨hγ₀_nn, hγ₀_le⟩ hγ hγ₀_lt
-        have hsa : 0 < Real.sin α := Real.sin_pos_of_pos_of_lt_pi hαpos hαlt
-        have hsb : 0 < Real.sin β := Real.sin_pos_of_pos_of_lt_pi hβpos hβlt
-        have hsc : 0 ≤ Real.sin γ₀ := Real.sin_nonneg_of_nonneg_of_le_pi hγ₀_nn hγ₀_le
-        have hval := hcopos (Real.sin α) (Real.sin β) (Real.sin γ₀) hsa.le hsb.le hsc
-        -- For `(α, β, γ₀)` with `α + β + γ₀ = 2π`, the form vanishes identically.
-        have hsin_sum : Real.sin α + Real.sin β * Real.cos γ₀ + Real.sin γ₀ * Real.cos β = 0 := by
-          have e : Real.sin β * Real.cos γ₀ + Real.sin γ₀ * Real.cos β = Real.sin (β + γ₀) := by
-            rw [Real.sin_add]; ring
-          rw [add_assoc, e, show β + γ₀ = 2 * Real.pi - α by dsimp only [γ₀]; ring,
-            Real.sin_two_pi_sub]; ring
-        have hcos_sum : Real.cos (γ₀ + β) = Real.cos α := by
-          rw [show γ₀ + β = 2 * Real.pi - α by dsimp only [γ₀]; ring, Real.cos_two_pi_sub]
-        have hzero : Real.sin α ^ 2 + Real.sin β ^ 2 + Real.sin γ₀ ^ 2 +
-            2 * Real.sin α * Real.sin β * Real.cos γ₀ +
-            2 * Real.sin β * Real.sin γ₀ * Real.cos α +
-            2 * Real.sin γ₀ * Real.sin α * Real.cos β = 0 := by
-          have h1 := Real.sin_sq_add_cos_sq β
-          have h2 := Real.sin_sq_add_cos_sq γ₀
-          have h3 : Real.cos α = Real.cos γ₀ * Real.cos β - Real.sin γ₀ * Real.sin β := by
-            rw [← hcos_sum, Real.cos_add]
-          have hsq : (Real.sin α + Real.sin β * Real.cos γ₀ + Real.sin γ₀ * Real.cos β) ^ 2 +
-              (Real.sin β * Real.sin γ₀ - Real.sin γ₀ * Real.sin β) ^ 2 = 0 := by
-            rw [hsin_sum]; ring
-          linear_combination hsq - Real.sin β ^ 2 * h2 - Real.sin γ₀ ^ 2 * h1 +
-            2 * Real.sin β * Real.sin γ₀ * h3
-        nlinarith [mul_pos hsa hsb]
-
-/-- **Pointwise equivalence of `CBB0` and `CBB0Quad`**: a metric space satisfies the Alexandrov
-`(1+3)`-point comparison-angle condition `CBB0` (AKP Definitions 8.1 and 8.2(a)) if and only if
-the linear-in-`d²` `(1+3)`-point quadratic form is copositive (`t_a, t_b, t_c ≥ 0`). -/
-theorem cbb0_iff_quadForm : CBB0 X ↔ CBB0Quad X := by
-  constructor
-  · intro hcbb m a b c ta tb tc hta htb htc
-    by_cases ha : dist m a = 0
-    · have hab : dist a b = dist m b := by
-        have h1 := dist_triangle a m b; have h2 := dist_triangle m a b
-        rw [dist_comm a m] at h1; linarith
-      have hca : dist c a = dist m c := by
-        have h1 := dist_triangle c m a; have h2 := dist_triangle m a c
-        rw [dist_comm c m] at h1; rw [dist_comm a c] at h2; linarith
-      have htri : dist b c ≤ dist m b + dist m c := by
-        rw [dist_comm m b]; exact dist_triangle b m c
-      have hsq : dist b c ^ 2 ≤ (dist m b + dist m c) ^ 2 :=
-        pow_le_pow_left₀ dist_nonneg htri 2
-      rw [ha, hab, hca]
-      nlinarith [sq_nonneg (tb * dist m b - tc * dist m c), mul_nonneg htb htc, hsq]
-    · by_cases hb : dist m b = 0
-      · have hab : dist a b = dist m a := by
-          have h1 := dist_triangle a m b; have h2 := dist_triangle m b a
-          rw [dist_comm a m] at h1; rw [dist_comm b a] at h2; linarith
-        have hbc : dist b c = dist m c := by
-          have h1 := dist_triangle b m c; have h2 := dist_triangle m b c
-          rw [dist_comm b m] at h1; linarith
-        have htri : dist c a ≤ dist m c + dist m a := by
-          rw [dist_comm m c]; exact dist_triangle c m a
-        have hsq : dist c a ^ 2 ≤ (dist m c + dist m a) ^ 2 :=
-          pow_le_pow_left₀ dist_nonneg htri 2
-        rw [hb, hab, hbc]
-        nlinarith [sq_nonneg (tc * dist m c - ta * dist m a), mul_nonneg htc hta, hsq]
-      · by_cases hc : dist m c = 0
-        · have hbc : dist b c = dist m b := by
-            have h1 := dist_triangle b m c; have h2 := dist_triangle m c b
-            rw [dist_comm b m] at h1; rw [dist_comm c b] at h2; linarith
-          have hca : dist c a = dist m a := by
-            have h1 := dist_triangle c m a; have h2 := dist_triangle m c a
-            rw [dist_comm c m] at h1; linarith
-          have htri : dist a b ≤ dist m a + dist m b := by
-            rw [dist_comm m a]; exact dist_triangle a m b
-          have hsq : dist a b ^ 2 ≤ (dist m a + dist m b) ^ 2 :=
-            pow_le_pow_left₀ dist_nonneg htri 2
-          rw [hc, hbc, hca]
-          nlinarith [sq_nonneg (ta * dist m a - tb * dist m b), mul_nonneg hta htb, hsq]
-        · have hsum := hcbb m a b c ha hb hc
-          have hcopos := (angleSum_le_two_pi_iff_copos (compAngle_mem_Icc m b c)
-            (compAngle_mem_Icc m c a) (compAngle_mem_Icc m a b)).1 (by linarith)
-          have hval := hcopos (ta * dist m a) (tb * dist m b) (tc * dist m c)
-            (mul_nonneg hta dist_nonneg) (mul_nonneg htb dist_nonneg) (mul_nonneg htc dist_nonneg)
-          have cγ := cos_compAngle m a b ha hb
-          have cα := cos_compAngle m b c hb hc
-          have cβ := cos_compAngle m c a hc ha
-          have e1 : 2 * (ta * dist m a) * (tb * dist m b) * Real.cos (compAngle m a b) =
-              ta * tb * (dist m a ^ 2 + dist m b ^ 2 - dist a b ^ 2) := by
-            rw [cγ]; field_simp
-          have e2 : 2 * (tb * dist m b) * (tc * dist m c) * Real.cos (compAngle m b c) =
-              tb * tc * (dist m b ^ 2 + dist m c ^ 2 - dist b c ^ 2) := by
-            rw [cα]; field_simp
-          have e3 : 2 * (tc * dist m c) * (ta * dist m a) * Real.cos (compAngle m c a) =
-              tc * ta * (dist m c ^ 2 + dist m a ^ 2 - dist c a ^ 2) := by
-            rw [cβ]; field_simp
-          nlinarith [hval, e1, e2, e3]
-  · intro hquad m a b c ha hb hc
-    have hapos : 0 < dist m a := lt_of_le_of_ne dist_nonneg (Ne.symm ha)
-    have hbpos : 0 < dist m b := lt_of_le_of_ne dist_nonneg (Ne.symm hb)
-    have hcpos : 0 < dist m c := lt_of_le_of_ne dist_nonneg (Ne.symm hc)
-    have hsum : compAngle m b c + compAngle m c a + compAngle m a b ≤ 2 * Real.pi := by
-      refine (angleSum_le_two_pi_iff_copos (compAngle_mem_Icc m b c)
-        (compAngle_mem_Icc m c a) (compAngle_mem_Icc m a b)).2 ?_
-      intro sa sb sc hsa hsb hsc
-      have hval := hquad m a b c (sa / dist m a) (sb / dist m b) (sc / dist m c)
-        (div_nonneg hsa hapos.le) (div_nonneg hsb hbpos.le) (div_nonneg hsc hcpos.le)
-      have cγ := cos_compAngle m a b ha hb
-      have cα := cos_compAngle m b c hb hc
-      have cβ := cos_compAngle m c a hc ha
-      have e : (sa / dist m a) ^ 2 * dist m a ^ 2 + (sb / dist m b) ^ 2 * dist m b ^ 2 +
-          (sc / dist m c) ^ 2 * dist m c ^ 2 +
-          (sa / dist m a) * (sb / dist m b) * (dist m a ^ 2 + dist m b ^ 2 - dist a b ^ 2) +
-          (sb / dist m b) * (sc / dist m c) * (dist m b ^ 2 + dist m c ^ 2 - dist b c ^ 2) +
-          (sc / dist m c) * (sa / dist m a) * (dist m c ^ 2 + dist m a ^ 2 - dist c a ^ 2) =
-          sa ^ 2 + sb ^ 2 + sc ^ 2 +
-            2 * sa * sb * Real.cos (compAngle m a b) +
-            2 * sb * sc * Real.cos (compAngle m b c) +
-            2 * sc * sa * Real.cos (compAngle m c a) := by
-        rw [cγ, cα, cβ]; field_simp
-      linarith
-    linarith
-
-/-- **Point-on-side comparison (`1`-semiconcavity of `½ d²(·, w)`)** from `CBB0`
-(Alexander–Kapovitch–Petrunin, Theorem 8.14(b)): along any constant-speed geodesic `γ`,
-`d(γ t, w)² ≥ (1 - t) d(γ 0, w)² + t d(γ 1, w)² - t (1 - t) d(γ 0, γ 1)²`. -/
-theorem cbb0_semiconcave_sqDist (hcbb : CBB0 X) {γ : ℝ → X} (hγ : IsGeodesic γ)
-    (w : X) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    (1 - t) * dist (γ 0) w ^ 2 + t * dist (γ 1) w ^ 2 -
-      t * (1 - t) * dist (γ 0) (γ 1) ^ 2 ≤ dist (γ t) w ^ 2 := by
-  have hquad := cbb0_iff_quadForm.1 hcbb
-  set D : ℝ := dist (γ 0) (γ 1)
-  have hda : dist (γ t) (γ 0) = t * D := by
-    have h := hγ.dist_eq t ht 0 zero_mem_unit
-    rw [zero_sub, abs_neg, abs_of_nonneg ht.1] at h; exact h
-  have hdb : dist (γ t) (γ 1) = (1 - t) * D := by
-    have h := hγ.dist_eq t ht 1 one_mem_unit
-    rw [abs_of_nonneg (sub_nonneg.2 ht.2)] at h; exact h
-  have hlin : ∀ ε : ℝ, 0 < ε →
-      (1 - t) * dist (γ 0) w ^ 2 + t * dist (γ 1) w ^ 2 - t * (1 - t) * D ^ 2 ≤
-        dist (γ t) w ^ 2 + ε * dist (γ t) w ^ 2 := by
-    intro ε hε
-    have hq := hquad (γ t) (γ 0) (γ 1) w (1 - t) t ε (sub_nonneg.2 ht.2) ht.1 hε.le
-    rw [hda, hdb, dist_comm w (γ 0)] at hq
-    have hcancel : (1 - t) ^ 2 * (t * D) ^ 2 + t ^ 2 * ((1 - t) * D) ^ 2 +
-        (1 - t) * t * ((t * D) ^ 2 + ((1 - t) * D) ^ 2 - D ^ 2) = 0 := by ring
-    have hfactor : ε ^ 2 * dist (γ t) w ^ 2 +
-        t * ε * (((1 - t) * D) ^ 2 + dist (γ t) w ^ 2 - dist (γ 1) w ^ 2) +
-        ε * (1 - t) * (dist (γ t) w ^ 2 + (t * D) ^ 2 - dist (γ 0) w ^ 2) =
-        ε * (ε * dist (γ t) w ^ 2 + dist (γ t) w ^ 2 -
-          ((1 - t) * dist (γ 0) w ^ 2 + t * dist (γ 1) w ^ 2 - t * (1 - t) * D ^ 2)) := by
-      ring
-    have hpos : 0 ≤ ε * (ε * dist (γ t) w ^ 2 + dist (γ t) w ^ 2 -
-        ((1 - t) * dist (γ 0) w ^ 2 + t * dist (γ 1) w ^ 2 - t * (1 - t) * D ^ 2)) := by
-      linarith
-    have hdiv := nonneg_of_mul_nonneg_right hpos hε
-    linarith
-  by_contra hlt
-  push Not at hlt
-  set δ : ℝ := (1 - t) * dist (γ 0) w ^ 2 + t * dist (γ 1) w ^ 2 - t * (1 - t) * D ^ 2 -
-    dist (γ t) w ^ 2
-  have hδ : 0 < δ := by dsimp only [δ]; linarith
-  have hε := hlin (δ / (2 * (dist (γ t) w ^ 2 + 1))) (by positivity)
-  have hmul : δ / (2 * (dist (γ t) w ^ 2 + 1)) * dist (γ t) w ^ 2 ≤ δ / 2 := by
-    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) two_pos]
-    nlinarith [sq_nonneg (dist (γ t) w)]
-  linarith
-
-end CBB0Def
-
-/-! ### Section 2: Problem structures, rescaling, and `(i) ⇔ (ii)`, `(i) ⇒ (iii)` -/
+/-! ### Section 1: Problem structures, rescaling, and `(i) ⇔ (ii)`, `(i) ⇒ (iii)` -/
 
 section ProblemAndRescaling
 
@@ -503,12 +102,15 @@ structure CBB0Problem where
 
 attribute [instance] CBB0Problem.metric CBB0Problem.complete CBB0Problem.geodesic
 
-/-- Named literature interface for `EVI₀`-flow existence on complete geodesic `CBB(0)` spaces
-(Muratori–Savaré I, Theorem 3.15): every `CBB0Problem` generates an `EVI₀` flow on
-`closure (dom φ)`. On complete geodesic spaces, `CBB0` is equivalent to Alexandrov triangle
-comparison and `1`-semiconcavity of `½ d²(·, w)` (Alexander–Kapovitch–Petrunin, Theorem 8.14(b);
-Muratori–Savaré I, §3.4.2), while `IsProperLSC φ` and `MSConvex φ 0` match Muratori–Savaré I,
-equation (3.1) and Definition 2.11 at `λ = 0`. -/
+/-- Documented literature remark for `EVI₀`-flow existence on complete geodesic `CBB(0)` spaces
+(Muratori–Savaré I, Theorem 3.15): every bare `CBB0Problem` generates an `EVI₀` flow on
+`closure (dom φ)`. This is not needed as a hypothesis for the equivalence `p_rate_unit`
+(whose unbundled predicates already quantify over a supplied `EVI₀` flow on `closure (dom φ)`),
+and is what identifies those supplied-flow predicates with the paper's bare-problem wording.
+On complete geodesic spaces, `CBB0` is equivalent to Alexandrov triangle comparison and
+`1`-semiconcavity of `½ d²(·, w)` (Alexander–Kapovitch–Petrunin, Theorem 8.14(b),
+Corollary 8.24; Muratori–Savaré I, §3.4.2), while `IsProperLSC φ` and `MSConvex φ 0` match
+Muratori–Savaré I, equation (3.1) and Definition 2.11 at `λ = 0`. -/
 def CBB0FlowExistence : Prop :=
   ∀ P : CBB0Problem.{u}, ∃ S : ℝ → P.X → P.X, IsEVIFlow P.φ 0 (closure (dom P.φ)) S
 
@@ -1236,372 +838,9 @@ theorem rateUnit_I_imp_III : RateUnitCondI.{u} → RateUnitCondIII.{u} := by
 
 end ProblemAndRescaling
 
-/-! ### Section 3: Metric ultrapower extension with all-step proximal attainment -/
+/-! ### Section 2: Ultrapower energy extension, all-step attainment, and `EVI₀` flow -/
 
 section UltrapowerExt
-
-/-- Fixed nonprincipal ultrafilter on `ℕ`, extending `Filter.cofinite`. -/
-private noncomputable def nonprincU : Ultrafilter ℕ :=
-  Ultrafilter.of Filter.cofinite
-
-private lemma nonprincU_le_cofinite : (nonprincU : Filter ℕ) ≤ Filter.cofinite :=
-  Ultrafilter.of_le Filter.cofinite
-
-private lemma nonprincU_eventually_ge (m : ℕ) : ∀ᶠ k in (nonprincU : Filter ℕ), m ≤ k := by
-  refine nonprincU_le_cofinite ?_
-  rw [Filter.mem_cofinite]
-  exact (Set.finite_lt_nat m).subset fun k hk => by simpa using hk
-
-/-- Real ultralimit along an ultrafilter `𝓤` on `ℕ`. -/
-private noncomputable def ulim (𝓤 : Ultrafilter ℕ) (f : ℕ → ℝ) : ℝ :=
-  limUnder (𝓤 : Filter ℕ) f
-
-private lemma ulim_tendsto_Icc (𝓤 : Ultrafilter ℕ) {f : ℕ → ℝ} {a b : ℝ}
-    (h : ∀ k, f k ∈ Icc a b) : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)) := by
-  have hle : (𝓤.map f : Filter ℝ) ≤ 𝓟 (Icc a b) := by
-    rw [Filter.le_principal_iff, Ultrafilter.mem_coe, Ultrafilter.mem_map]
-    exact Filter.Eventually.of_forall h
-  obtain ⟨x, _, hx⟩ := isCompact_Icc.ultrafilter_le_nhds (𝓤.map f) hle
-  have ht : Tendsto f (𝓤 : Filter ℕ) (𝓝 x) := hx
-  have heq : ulim 𝓤 f = x := ht.limUnder_eq
-  rwa [heq]
-
-private lemma ulim_tendsto_abs (𝓤 : Ultrafilter ℕ) {f : ℕ → ℝ} {C : ℝ}
-    (h : ∀ k, |f k| ≤ C) : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)) :=
-  ulim_tendsto_Icc 𝓤 (a := -C) (b := C) fun k => abs_le.1 (h k)
-
-private lemma ulim_tendsto_nonneg (𝓤 : Ultrafilter ℕ) {f : ℕ → ℝ} {C : ℝ}
-    (h0 : ∀ k, 0 ≤ f k) (hC : ∀ k, f k ≤ C) : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)) :=
-  ulim_tendsto_Icc 𝓤 (a := 0) (b := C) fun k => ⟨h0 k, hC k⟩
-
-private lemma ulim_const (𝓤 : Ultrafilter ℕ) (c : ℝ) : ulim 𝓤 (fun _ => c) = c :=
-  tendsto_const_nhds.limUnder_eq
-
-private lemma ulim_le_of_eventually_le (𝓤 : Ultrafilter ℕ) {f g : ℕ → ℝ}
-    (hf : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)))
-    (hg : Tendsto g (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 g)))
-    (hle : ∀ᶠ k in (𝓤 : Filter ℕ), f k ≤ g k) : ulim 𝓤 f ≤ ulim 𝓤 g :=
-  le_of_tendsto_of_tendsto hf hg hle
-
-private lemma ulim_eq_of_eventually_eq (𝓤 : Ultrafilter ℕ) {f g : ℕ → ℝ}
-    (hf : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)))
-    (heq : ∀ᶠ k in (𝓤 : Filter ℕ), f k = g k) : ulim 𝓤 f = ulim 𝓤 g :=
-  ((hf.congr' heq).limUnder_eq).symm
-
-private lemma ulim_add (𝓤 : Ultrafilter ℕ) {f g : ℕ → ℝ}
-    (hf : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)))
-    (hg : Tendsto g (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 g))) :
-    ulim 𝓤 (fun k => f k + g k) = ulim 𝓤 f + ulim 𝓤 g :=
-  (hf.add hg).limUnder_eq
-
-private lemma ulim_sub (𝓤 : Ultrafilter ℕ) {f g : ℕ → ℝ}
-    (hf : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)))
-    (hg : Tendsto g (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 g))) :
-    ulim 𝓤 (fun k => f k - g k) = ulim 𝓤 f - ulim 𝓤 g :=
-  (hf.sub hg).limUnder_eq
-
-private lemma ulim_mul (𝓤 : Ultrafilter ℕ) {f g : ℕ → ℝ}
-    (hf : Tendsto f (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 f)))
-    (hg : Tendsto g (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 g))) :
-    ulim 𝓤 (fun k => f k * g k) = ulim 𝓤 f * ulim 𝓤 g :=
-  (hf.mul hg).limUnder_eq
-
-private lemma ulim_finset_sum {ι : Type*} (𝓤 : Ultrafilter ℕ) (s : Finset ι) (f : ι → ℕ → ℝ)
-    (hf : ∀ i ∈ s, Tendsto (f i) (𝓤 : Filter ℕ) (𝓝 (ulim 𝓤 (f i)))) :
-    ulim 𝓤 (fun k => ∑ i ∈ s, f i k) = ∑ i ∈ s, ulim 𝓤 (f i) :=
-  (tendsto_finsetSum s fun i hi => hf i hi).limUnder_eq
-
-/-- Bounded sequences in `(X, o)` used to build the pointed metric ultrapower. -/
-private structure BddSeq (X : Type u) [MetricSpace X] (o : X) where
-  seq : ℕ → X
-  bdd : ∃ C : ℝ, ∀ k, dist (seq k) o ≤ C
-
-namespace BddSeq
-
-variable {X : Type u} [MetricSpace X] {o : X}
-
-private lemma dist_tendsto (𝓤 : Ultrafilter ℕ) (x y : BddSeq X o) :
-    Tendsto (fun k => dist (x.seq k) (y.seq k)) (𝓤 : Filter ℕ)
-      (𝓝 (ulim 𝓤 (fun k => dist (x.seq k) (y.seq k)))) := by
-  obtain ⟨Cx, hCx⟩ := x.bdd
-  obtain ⟨Cy, hCy⟩ := y.bdd
-  exact ulim_tendsto_nonneg 𝓤 (C := Cx + Cy) (fun _ => dist_nonneg) fun k => by
-    have := dist_triangle (x.seq k) o (y.seq k)
-    rw [dist_comm o (y.seq k)] at this
-    linarith [hCx k, hCy k]
-
-private noncomputable def udist (𝓤 : Ultrafilter ℕ) (x y : BddSeq X o) : ℝ :=
-  ulim 𝓤 (fun k => dist (x.seq k) (y.seq k))
-
-private lemma udist_nonneg (𝓤 : Ultrafilter ℕ) (x y : BddSeq X o) : 0 ≤ udist 𝓤 x y :=
-  ge_of_tendsto (dist_tendsto 𝓤 x y) (Filter.Eventually.of_forall fun _ => dist_nonneg)
-
-private lemma udist_self (𝓤 : Ultrafilter ℕ) (x : BddSeq X o) : udist 𝓤 x x = 0 := by
-  unfold udist; simp only [dist_self]; exact ulim_const 𝓤 0
-
-private lemma udist_comm (𝓤 : Ultrafilter ℕ) (x y : BddSeq X o) :
-    udist 𝓤 x y = udist 𝓤 y x := by
-  unfold udist; simp only [dist_comm]
-
-private lemma udist_triangle (𝓤 : Ultrafilter ℕ) (x y z : BddSeq X o) :
-    udist 𝓤 x z ≤ udist 𝓤 x y + udist 𝓤 y z := by
-  have h1 := dist_tendsto 𝓤 x z
-  have h2 := (dist_tendsto 𝓤 x y).add (dist_tendsto 𝓤 y z)
-  exact le_of_tendsto_of_tendsto h1 h2 (Filter.Eventually.of_forall fun k => dist_triangle _ _ _)
-
-private def setoid (𝓤 : Ultrafilter ℕ) : Setoid (BddSeq X o) where
-  r x y := udist 𝓤 x y = 0
-  iseqv :=
-    ⟨fun x => udist_self 𝓤 x,
-     fun h => by rw [udist_comm, h],
-     fun hxy hyz => le_antisymm
-       ((udist_triangle 𝓤 _ _ _).trans (by rw [hxy, hyz, add_zero]))
-       (udist_nonneg 𝓤 _ _)⟩
-
-end BddSeq
-
-/-- Pointed metric ultrapower of `(X, o)` along `nonprincU`. -/
-private def Ultrapower (X : Type u) [MetricSpace X] (o : X) : Type u :=
-  Quotient (BddSeq.setoid (X := X) (o := o) nonprincU)
-
-namespace Ultrapower
-
-variable {X : Type u} [MetricSpace X] {o : X}
-
-private noncomputable abbrev mk (x : BddSeq X o) : Ultrapower X o :=
-  Quotient.mk (BddSeq.setoid nonprincU) x
-
-private lemma udist_eq_of_rel {x₁ x₂ y₁ y₂ : BddSeq X o}
-    (hx : BddSeq.udist nonprincU x₁ x₂ = 0) (hy : BddSeq.udist nonprincU y₁ y₂ = 0) :
-    BddSeq.udist nonprincU x₁ y₁ = BddSeq.udist nonprincU x₂ y₂ := by
-  have h1 : BddSeq.udist nonprincU x₁ y₁ ≤ BddSeq.udist nonprincU x₂ y₂ := by
-    have a := BddSeq.udist_triangle nonprincU x₁ x₂ y₁
-    have b := BddSeq.udist_triangle nonprincU x₂ y₂ y₁
-    rw [BddSeq.udist_comm nonprincU y₂ y₁] at b
-    linarith
-  have h2 : BddSeq.udist nonprincU x₂ y₂ ≤ BddSeq.udist nonprincU x₁ y₁ := by
-    have a := BddSeq.udist_triangle nonprincU x₂ x₁ y₂
-    have b := BddSeq.udist_triangle nonprincU x₁ y₁ y₂
-    rw [BddSeq.udist_comm nonprincU x₂ x₁] at a
-    linarith
-  exact le_antisymm h1 h2
-
-private noncomputable instance : MetricSpace (Ultrapower X o) where
-  dist := Quotient.lift₂ (BddSeq.udist nonprincU) fun _ _ _ _ hx hy => udist_eq_of_rel hx hy
-  dist_self := Quotient.ind fun x => BddSeq.udist_self nonprincU x
-  dist_comm := Quotient.ind₂ fun x y => BddSeq.udist_comm nonprincU x y
-  dist_triangle x y z := Quotient.inductionOn₃ x y z fun a b c =>
-    BddSeq.udist_triangle nonprincU a b c
-  eq_of_dist_eq_zero {x y} := Quotient.inductionOn₂ x y fun _ _ h => Quotient.sound h
-
-private lemma dist_mk (x y : BddSeq X o) :
-    dist (mk x) (mk y) = BddSeq.udist nonprincU x y := rfl
-
-/-- Diagonal isometric embedding `ι : X → Ultrapower X o`. -/
-private noncomputable def diag (x : X) : Ultrapower X o :=
-  mk ⟨fun _ => x, ⟨dist x o, fun _ => le_rfl⟩⟩
-
-private lemma dist_diag (x y : X) : dist (diag (o := o) x) (diag y) = dist x y := by
-  change ulim nonprincU (fun _ => dist x y) = dist x y
-  exact ulim_const nonprincU _
-
-/-- Completeness of the metric ultrapower along a nonprincipal ultrafilter
-(Alexander–Kapovitch–Petrunin, Observation 4.8). -/
-private instance completeSpace : CompleteSpace (Ultrapower X o) := by
-  refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
-  -- Extract a fast Cauchy subsequence `u (φ n)` with `dist (u (φ n)) (u (φ (n + 1))) < (1/2)^n`.
-  have hex : ∀ n : ℕ, ∃ N : ℕ, ∀ p ≥ N, ∀ q ≥ N, dist (u p) (u q) < (1 / 2 : ℝ) ^ n :=
-    fun n => Metric.cauchySeq_iff.1 hu ((1 / 2 : ℝ) ^ n) (by positivity)
-  let N₀ : ℕ → ℕ := fun n => Classical.choose (hex n)
-  have hN₀ : ∀ n p q, N₀ n ≤ p → N₀ n ≤ q → dist (u p) (u q) < (1 / 2 : ℝ) ^ n :=
-    fun n p q hp hq => Classical.choose_spec (hex n) p hp q hq
-  let φ : ℕ → ℕ := Nat.rec (N₀ 0) (fun n prev => max (prev + 1) (N₀ (n + 1)))
-  have hφ_ge : ∀ n, N₀ n ≤ φ n := by
-    intro n; cases n with
-    | zero => exact le_rfl
-    | succ k => exact le_max_right _ _
-  have hφ_mono : StrictMono φ := strictMono_nat_of_lt_succ fun n =>
-    lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_left _ _)
-  have hstep : ∀ n : ℕ, dist (u (φ n)) (u (φ (n + 1))) < (1 / 2 : ℝ) ^ n := fun n =>
-    hN₀ n (φ n) (φ (n + 1)) (hφ_ge n) ((hφ_ge n).trans (hφ_mono.monotone (Nat.le_succ n)))
-  -- Choose bounded representatives `f n` for `u (φ n)`.
-  let f : ℕ → BddSeq X o := fun n => Quotient.out (u (φ n))
-  have hf_mk : ∀ n, mk (f n) = u (φ n) := fun n => Quotient.out_eq (u (φ n))
-  -- For each `m`, let `S m` be the set of `k` where all steps `i < m` satisfy `< (1/2)^i`.
-  let S : ℕ → Set ℕ := fun m =>
-    {k | ∀ i < m, dist ((f i).seq k) ((f (i + 1)).seq k) < (1 / 2 : ℝ) ^ i}
-  have hS_mem : ∀ m, S m ∈ (nonprincU : Filter ℕ) := by
-    intro m
-    induction m with
-    | zero =>
-      exact Filter.Eventually.of_forall fun k i hi => absurd hi (Nat.not_lt_zero i)
-    | succ m ih =>
-      have hlt : BddSeq.udist nonprincU (f m) (f (m + 1)) < (1 / 2 : ℝ) ^ m := by
-        rw [← dist_mk, hf_mk m, hf_mk (m + 1)]; exact hstep m
-      have hev : ∀ᶠ k in (nonprincU : Filter ℕ),
-          dist ((f m).seq k) ((f (m + 1)).seq k) < (1 / 2 : ℝ) ^ m :=
-        (BddSeq.dist_tendsto nonprincU (f m) (f (m + 1))).eventually (Iio_mem_nhds hlt)
-      filter_upwards [ih, hev] with k hkm hm i hi
-      rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h | rfl
-      · exact hkm i h
-      · exact hm
-  -- Diagonal index `idx k = max {m ≤ k | k ∈ S m}`.
-  classical
-  let idx : ℕ → ℕ := fun k =>
-    ((Finset.range (k + 1)).filter (fun m => k ∈ S m)).max'
-      ⟨0, Finset.mem_filter.2 ⟨Finset.mem_range.2 (Nat.succ_pos k),
-        fun i hi => absurd hi (Nat.not_lt_zero i)⟩⟩
-  have hidx_mem : ∀ k, k ∈ S (idx k) := fun k =>
-    (Finset.mem_filter.1
-      (Finset.max'_mem ((Finset.range (k + 1)).filter (fun m => k ∈ S m)) _)).2
-  have hidx_ge : ∀ n k, k ∈ S n → n ≤ k → n ≤ idx k := fun n k hkn hnk =>
-    Finset.le_max' _ n (Finset.mem_filter.2 ⟨Finset.mem_range.2 (Nat.lt_succ_of_le hnk), hkn⟩)
-  -- Telescoping distance bound for `p ≤ q` when `k ∈ S q`.
-  have htel : ∀ k p q, p ≤ q → k ∈ S q →
-      dist ((f p).seq k) ((f q).seq k) ≤ 2 * (1 / 2 : ℝ) ^ p := by
-    intro k p q hpq hkq
-    have hsum_tri : dist ((f p).seq k) ((f q).seq k) ≤
-        ∑ i ∈ Finset.Ico p q, dist ((f i).seq k) ((f (i + 1)).seq k) := by
-      induction q, hpq using Nat.le_induction with
-      | base => simp
-      | succ m hpm ih =>
-        rw [Finset.sum_Ico_succ_top hpm]
-        have htri := dist_triangle ((f p).seq k) ((f m).seq k) ((f (m + 1)).seq k)
-        have hkm : k ∈ S m := fun i hi => hkq i (Nat.lt_succ_of_lt hi)
-        linarith [ih hkm]
-    have hgeom : ∑ i ∈ Finset.Ico p q, dist ((f i).seq k) ((f (i + 1)).seq k) ≤
-        ∑ i ∈ Finset.Ico p q, (1 / 2 : ℝ) ^ i :=
-      Finset.sum_le_sum fun i hi => (hkq i (Finset.mem_Ico.1 hi).2).le
-    have hgeom_le : ∑ i ∈ Finset.Ico p q, (1 / 2 : ℝ) ^ i ≤ 2 * (1 / 2 : ℝ) ^ p := by
-      have h1 : ∀ a b : ℕ, a ≤ b →
-          ∑ i ∈ Finset.Ico a b, (1 / 2 : ℝ) ^ i = 2 * ((1 / 2 : ℝ) ^ a - (1 / 2 : ℝ) ^ b) := by
-        intro a b hab
-        induction b, hab using Nat.le_induction with
-        | base => simp
-        | succ m ham ih =>
-          rw [Finset.sum_Ico_succ_top ham, ih, pow_succ]; ring
-      rw [h1 p q hpq]
-      nlinarith [pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) q]
-    exact hsum_tri.trans (hgeom.trans hgeom_le)
-  -- Define diagonal limit sequence `z k = (f (idx k)).seq k`.
-  obtain ⟨C0, hC0⟩ := (f 0).bdd
-  let z : BddSeq X o :=
-    ⟨fun k => (f (idx k)).seq k,
-     ⟨2 + C0, fun k => by
-       have h1 := dist_triangle ((f (idx k)).seq k) ((f 0).seq k) o
-       have h2 := htel k 0 (idx k) (Nat.zero_le _) (hidx_mem k)
-       rw [dist_comm] at h2
-       simp only [pow_zero, mul_one] at h2
-       linarith [hC0 k]⟩⟩
-  refine ⟨mk z, ?_⟩
-  -- First show `u (φ n) → mk z`, then upgrade to full Cauchy sequence `u`.
-  have hsub : Tendsto (fun n => u (φ n)) atTop (𝓝 (mk z)) := by
-    rw [Metric.tendsto_atTop]
-    intro ε hε
-    obtain ⟨M, hM⟩ : ∃ M : ℕ, 2 * (1 / 2 : ℝ) ^ M < ε := by
-      have ht : Tendsto (fun m : ℕ => 2 * (1 / 2 : ℝ) ^ m) atTop (𝓝 0) := by
-        simpa using
-          (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ))
-            (by norm_num) (by norm_num)).const_mul 2
-      exact (ht.eventually (Iio_mem_nhds hε)).exists
-    refine ⟨M, fun n hn => ?_⟩
-    rw [← hf_mk n, dist_mk]
-    have hbd : BddSeq.udist nonprincU (f n) z ≤ 2 * (1 / 2 : ℝ) ^ n := by
-      rw [← ulim_const nonprincU (2 * (1 / 2 : ℝ) ^ n)]
-      refine ulim_le_of_eventually_le nonprincU (BddSeq.dist_tendsto nonprincU (f n) z)
-        (by rw [ulim_const]; exact tendsto_const_nhds (x := 2 * (1 / 2 : ℝ) ^ n)) ?_
-      filter_upwards [hS_mem n, nonprincU_eventually_ge n] with k hkn hnk
-      exact htel k n (idx k) (hidx_ge n k hkn hnk) (hidx_mem k)
-    have hpow : (1 / 2 : ℝ) ^ n ≤ (1 / 2 : ℝ) ^ M :=
-      pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
-    linarith
-  exact tendsto_nhds_of_cauchySeq_of_subseq hu hφ_mono.tendsto_atTop hsub
-
-/-- Geodesic space structure on `Ultrapower X o` (AKP, Observation 4.9). -/
-private instance geodesicSpace [GeodesicSpace X] : GeodesicSpace (Ultrapower X o) := by
-  refine ⟨Quotient.ind₂ fun x y => ?_⟩
-  let γk : ℕ → ℝ → X := fun k =>
-    Classical.choose (GeodesicSpace.exists_geodesic (x.seq k) (y.seq k))
-  have hγk : ∀ k, IsGeodesicBetween (γk k) (x.seq k) (y.seq k) :=
-    fun k => Classical.choose_spec (GeodesicSpace.exists_geodesic (x.seq k) (y.seq k))
-  obtain ⟨Cx, hCx⟩ := x.bdd
-  obtain ⟨Cy, hCy⟩ := y.bdd
-  let γ : ℝ → Ultrapower X o := fun t =>
-    if ht : t ∈ Icc (0 : ℝ) 1 then
-      mk ⟨fun k => γk k t, ⟨2 * Cx + Cy, fun k => by
-        have h1 := dist_triangle (γk k t) (x.seq k) o
-        have h2 := (hγk k).1.dist_eq t ht 0 zero_mem_unit
-        rw [(hγk k).2.1, (hγk k).2.2, zero_sub, abs_neg, abs_of_nonneg ht.1] at h2
-        have h3 := dist_triangle (x.seq k) o (y.seq k)
-        rw [dist_comm o (y.seq k)] at h3
-        have h4 : t * dist (x.seq k) (y.seq k) ≤ dist (x.seq k) (y.seq k) :=
-          mul_le_of_le_one_left dist_nonneg ht.2
-        linarith [hCx k, hCy k]⟩⟩
-    else mk x
-  have hγ0 : γ 0 = mk x := by
-    simp only [γ, dite_eq_left zero_mem_unit]
-    exact Quotient.sound (by
-      change ulim nonprincU (fun k => dist (γk k 0) (x.seq k)) = 0
-      simp only [(hγk _).2.1, dist_self]; exact ulim_const nonprincU 0)
-  have hγ1 : γ 1 = mk y := by
-    simp only [γ, dite_eq_left one_mem_unit]
-    exact Quotient.sound (by
-      change ulim nonprincU (fun k => dist (γk k 1) (y.seq k)) = 0
-      simp only [(hγk _).2.2, dist_self]; exact ulim_const nonprincU 0)
-  refine ⟨γ, ⟨fun s hs t ht => ?_⟩, hγ0, hγ1⟩
-  rw [hγ0, hγ1]
-  simp only [γ, dite_eq_left hs, dite_eq_left ht, dist_mk]
-  change ulim nonprincU (fun k => dist (γk k s) (γk k t)) =
-    |t - s| * ulim nonprincU (fun k => dist (x.seq k) (y.seq k))
-  have hfun : (fun k => dist (γk k s) (γk k t)) =
-      fun k => |t - s| * dist (x.seq k) (y.seq k) := by
-    ext k; have h := (hγk k).1.dist_eq s hs t ht
-    rw [(hγk k).2.1, (hγk k).2.2] at h; exact h
-  rw [hfun]
-  exact ((BddSeq.dist_tendsto nonprincU x y).const_mul |t - s|).limUnder_eq
-
-/-- `CBB(0)` passes to the metric ultrapower (AKP, Proposition 8.4), via `cbb0_iff_quadForm`. -/
-private theorem cbb0 (hcbb : CBB0 X) : CBB0 (Ultrapower X o) := by
-  rw [cbb0_iff_quadForm]
-  have hq := cbb0_iff_quadForm.1 hcbb
-  refine Quotient.ind fun m => Quotient.ind fun a => Quotient.ind fun b => Quotient.ind fun c => ?_
-  intro ta tb tc hta htb htc
-  have hma := BddSeq.dist_tendsto nonprincU m a
-  have hmb := BddSeq.dist_tendsto nonprincU m b
-  have hmc := BddSeq.dist_tendsto nonprincU m c
-  have hab := BddSeq.dist_tendsto nonprincU a b
-  have hbc := BddSeq.dist_tendsto nonprincU b c
-  have hca := BddSeq.dist_tendsto nonprincU c a
-  have hlim : Tendsto (fun k =>
-      ta ^ 2 * dist (m.seq k) (a.seq k) ^ 2 + tb ^ 2 * dist (m.seq k) (b.seq k) ^ 2 +
-      tc ^ 2 * dist (m.seq k) (c.seq k) ^ 2 +
-      ta * tb * (dist (m.seq k) (a.seq k) ^ 2 + dist (m.seq k) (b.seq k) ^ 2 -
-        dist (a.seq k) (b.seq k) ^ 2) +
-      tb * tc * (dist (m.seq k) (b.seq k) ^ 2 + dist (m.seq k) (c.seq k) ^ 2 -
-        dist (b.seq k) (c.seq k) ^ 2) +
-      tc * ta * (dist (m.seq k) (c.seq k) ^ 2 + dist (m.seq k) (a.seq k) ^ 2 -
-        dist (c.seq k) (a.seq k) ^ 2))
-      (nonprincU : Filter ℕ)
-      (𝓝 (ta ^ 2 * BddSeq.udist nonprincU m a ^ 2 + tb ^ 2 * BddSeq.udist nonprincU m b ^ 2 +
-        tc ^ 2 * BddSeq.udist nonprincU m c ^ 2 +
-        ta * tb * (BddSeq.udist nonprincU m a ^ 2 + BddSeq.udist nonprincU m b ^ 2 -
-          BddSeq.udist nonprincU a b ^ 2) +
-        tb * tc * (BddSeq.udist nonprincU m b ^ 2 + BddSeq.udist nonprincU m c ^ 2 -
-          BddSeq.udist nonprincU b c ^ 2) +
-        tc * ta * (BddSeq.udist nonprincU m c ^ 2 + BddSeq.udist nonprincU m a ^ 2 -
-          BddSeq.udist nonprincU c a ^ 2))) := by
-    have p1 := (hma.pow 2).const_mul (ta ^ 2)
-    have p2 := (hmb.pow 2).const_mul (tb ^ 2)
-    have p3 := (hmc.pow 2).const_mul (tc ^ 2)
-    have p4 := (((hma.pow 2).add (hmb.pow 2)).sub (hab.pow 2)).const_mul (ta * tb)
-    have p5 := (((hmb.pow 2).add (hmc.pow 2)).sub (hbc.pow 2)).const_mul (tb * tc)
-    have p6 := (((hmc.pow 2).add (hma.pow 2)).sub (hca.pow 2)).const_mul (tc * ta)
-    exact ((((p1.add p2).add p3).add p4).add p5).add p6
-  exact ge_of_tendsto hlim
-    (Filter.Eventually.of_forall fun k => hq (m.seq k) (a.seq k) (b.seq k) (c.seq k)
-      ta tb tc hta htb htc)
-
-end Ultrapower
 
 /-! #### Closed-epigraph energy extension `Φ`, all-step attainment, and `EVI₀` flow -/
 
@@ -1695,8 +934,8 @@ private lemma epiDist_seq_tendsto (y : BddSeq P.X P.o) (t : ℝ) :
       have hL1 : 0 ≤ P.L + 1 := by linarith [P.L_nonneg]
       nlinarith [hC k])
 
-/-- Ultralimit epigraph distance `Δ(y, t)` on `Ultrapower P.X P.o × ℝ`. -/
-private noncomputable def uEpiDist (y : Ultrapower P.X P.o) (t : ℝ) : ℝ :=
+/-- Ultralimit epigraph distance `Δ(y, t)` on `Ultrapower nonprincU P.X P.o × ℝ`. -/
+private noncomputable def uEpiDist (y : Ultrapower nonprincU P.X P.o) (t : ℝ) : ℝ :=
   Quotient.liftOn y (fun f => ulim nonprincU (fun k => epiDist P (f.seq k) t)) fun f g hfg => by
     have hdiff : |ulim nonprincU (fun k => epiDist P (f.seq k) t) -
         ulim nonprincU (fun k => epiDist P (g.seq k) t)| ≤
@@ -1712,12 +951,12 @@ private noncomputable def uEpiDist (y : Ultrapower P.X P.o) (t : ℝ) : ℝ :=
 private lemma uEpiDist_mk (f : BddSeq P.X P.o) (t : ℝ) :
     uEpiDist P (Ultrapower.mk f) t = ulim nonprincU (fun k => epiDist P (f.seq k) t) := rfl
 
-private lemma uEpiDist_nonneg (y : Ultrapower P.X P.o) (t : ℝ) : 0 ≤ uEpiDist P y t :=
+private lemma uEpiDist_nonneg (y : Ultrapower nonprincU P.X P.o) (t : ℝ) : 0 ≤ uEpiDist P y t :=
   Quotient.inductionOn y fun f =>
     ge_of_tendsto (epiDist_seq_tendsto P f t)
       (Filter.Eventually.of_forall fun k => epiDist_nonneg P (f.seq k) t)
 
-private lemma uEpiDist_lip (x y : Ultrapower P.X P.o) (s t : ℝ) :
+private lemma uEpiDist_lip (x y : Ultrapower nonprincU P.X P.o) (s t : ℝ) :
     |uEpiDist P x s - uEpiDist P y t| ≤ (P.L + 1) * dist x y + |s - t| :=
   Quotient.inductionOn₂ x y fun f g => by
     have h1 := ((epiDist_seq_tendsto P f s).sub (epiDist_seq_tendsto P g t)).abs
@@ -1726,13 +965,13 @@ private lemma uEpiDist_lip (x y : Ultrapower P.X P.o) (s t : ℝ) :
     exact le_of_tendsto_of_tendsto h1 h2
       (Filter.Eventually.of_forall fun k => epiDist_lip P (f.seq k) (g.seq k) s t)
 
-private lemma uEpiDist_antitone (y : Ultrapower P.X P.o) {s t : ℝ} (hst : s ≤ t) :
+private lemma uEpiDist_antitone (y : Ultrapower nonprincU P.X P.o) {s t : ℝ} (hst : s ≤ t) :
     uEpiDist P y t ≤ uEpiDist P y s :=
   Quotient.inductionOn y fun f =>
     le_of_tendsto_of_tendsto (epiDist_seq_tendsto P f t) (epiDist_seq_tendsto P f s)
       (Filter.Eventually.of_forall fun k => epiDist_antitone P (f.seq k) hst)
 
-private lemma uEpiDist_lower (y : Ultrapower P.X P.o) (t : ℝ) :
+private lemma uEpiDist_lower (y : Ultrapower nonprincU P.X P.o) (t : ℝ) :
     -P.L * dist y (Ultrapower.diag P.o) - t ≤ uEpiDist P y t :=
   Quotient.inductionOn y fun f => by
     have h1 := (((BddSeq.dist_tendsto nonprincU f ⟨fun _ => P.o, ⟨0, fun _ => by simp⟩⟩).const_mul
@@ -1740,8 +979,9 @@ private lemma uEpiDist_lower (y : Ultrapower P.X P.o) (t : ℝ) :
     exact le_of_tendsto_of_tendsto h1 (epiDist_seq_tendsto P f t)
       (Filter.Eventually.of_forall fun k => epiDist_lower P (f.seq k) t)
 
-/-- Closed-epigraph extended energy `Φ : Ultrapower P.X P.o → EReal` (with `Φ(ι o) = 0`). -/
-private noncomputable def uEnergy (y : Ultrapower P.X P.o) : EReal := by
+/-- Closed-epigraph extended energy `Φ : Ultrapower nonprincU P.X P.o → EReal`
+(with `Φ(ι o) = 0`). -/
+private noncomputable def uEnergy (y : Ultrapower nonprincU P.X P.o) : EReal := by
   classical
   exact if ∃ t : ℝ, uEpiDist P y t = 0 then ((sInf {t : ℝ | uEpiDist P y t = 0} : ℝ) : EReal) else ⊤
 
@@ -1750,7 +990,7 @@ private lemma uEnergy_neverBot : NeverBot (uEnergy P) := by
   · exact EReal.coe_ne_bot _
   · exact top_ne_bot
 
-private lemma uEnergy_mem_dom_iff (y : Ultrapower P.X P.o) :
+private lemma uEnergy_mem_dom_iff (y : Ultrapower nonprincU P.X P.o) :
     y ∈ dom (uEnergy P) ↔ ∃ t : ℝ, uEpiDist P y t = 0 := by
   change uEnergy P y < ⊤ ↔ _
   unfold uEnergy
@@ -1758,12 +998,12 @@ private lemma uEnergy_mem_dom_iff (y : Ultrapower P.X P.o) :
   · exact ⟨fun _ => h, fun _ => EReal.coe_lt_top _⟩
   · simp [h]
 
-private lemma uEnergy_fiber_bddBelow (y : Ultrapower P.X P.o) :
+private lemma uEnergy_fiber_bddBelow (y : Ultrapower nonprincU P.X P.o) :
     BddBelow {t : ℝ | uEpiDist P y t = 0} :=
   ⟨-P.L * dist y (Ultrapower.diag P.o), fun t ht => by
     have h := uEpiDist_lower P y t; rw [ht] at h; linarith⟩
 
-private lemma uEnergy_le_coe_iff (y : Ultrapower P.X P.o) (c : ℝ) :
+private lemma uEnergy_le_coe_iff (y : Ultrapower nonprincU P.X P.o) (c : ℝ) :
     uEnergy P y ≤ (c : EReal) ↔ uEpiDist P y c = 0 := by
   constructor
   · intro hle
@@ -1791,11 +1031,12 @@ private lemma uEnergy_le_coe_iff (y : Ultrapower P.X P.o) (c : ℝ) :
     unfold uEnergy; rw [ite_eq_left hex, EReal.coe_le_coe_iff]
     exact csInf_le (uEnergy_fiber_bddBelow P y) hc
 
-private lemma uEpiDist_toReal_eq_zero {y : Ultrapower P.X P.o} (hy : y ∈ dom (uEnergy P)) :
+private lemma uEpiDist_toReal_eq_zero {y : Ultrapower nonprincU P.X P.o}
+    (hy : y ∈ dom (uEnergy P)) :
     uEpiDist P y (uEnergy P y).toReal = 0 := by
   rw [← uEnergy_le_coe_iff, coe_toReal_of_mem_dom (uEnergy_neverBot P) hy]
 
-private lemma uEnergy_lower (y : Ultrapower P.X P.o) :
+private lemma uEnergy_lower (y : Ultrapower nonprincU P.X P.o) :
     ((-P.L * dist y (Ultrapower.diag P.o) : ℝ) : EReal) ≤ uEnergy P y := by
   by_cases hy : y ∈ dom (uEnergy P)
   · rw [← coe_toReal_of_mem_dom (uEnergy_neverBot P) hy, EReal.coe_le_coe_iff]
@@ -1820,7 +1061,7 @@ private lemma uEnergy_lsc : LowerSemicontinuous (uEnergy P) := by
     have heq : uEnergy P ⁻¹' Iic (r : EReal) = {y | uEpiDist P y r = 0} := by
       ext y; exact uEnergy_le_coe_iff P y r
     rw [heq]
-    have hcont : Continuous (fun y : Ultrapower P.X P.o => uEpiDist P y r) := by
+    have hcont : Continuous (fun y : Ultrapower nonprincU P.X P.o => uEpiDist P y r) := by
       rw [Metric.continuous_iff]
       intro x ε hε
       refine ⟨ε / (P.L + 1), div_pos hε (by linarith [P.L_nonneg]), fun y hy => ?_⟩
@@ -1929,7 +1170,7 @@ private lemma uEnergy_slope_origin_le :
 
 /-- **Recovery representatives** for any `y ∈ dom (uEnergy P)`: a globally bounded sequence
 `w` in `dom P.φ` with `⟦w⟧ = y` and `(φ(w_k) - φ(o)) →_𝓤 (uEnergy P y).toReal`. -/
-private theorem exists_recovery {y : Ultrapower P.X P.o} (hy : y ∈ dom (uEnergy P)) :
+private theorem exists_recovery {y : Ultrapower nonprincU P.X P.o} (hy : y ∈ dom (uEnergy P)) :
     ∃ w : BddSeq P.X P.o, Ultrapower.mk w = y ∧
       (∀ k, w.seq k ∈ dom P.φ) ∧
       (∃ M : ℝ, ∀ k, |(P.φ (w.seq k)).toReal - (P.φ P.o).toReal| ≤ M) ∧
@@ -2049,7 +1290,7 @@ private theorem exists_recovery {y : Ultrapower P.X P.o} (hy : y ∈ dom (uEnerg
   refine ⟨w, hw_eq, fun k => (wk k).2, ⟨M, hM⟩, ?_⟩
   simpa only [g, hst] using hg_tend
 
-/-- `MSConvex (uEnergy P) 0` on `Ultrapower P.X P.o` via pointwise convexity geodesics. -/
+/-- `MSConvex (uEnergy P) 0` on `Ultrapower nonprincU P.X P.o` via pointwise convexity geodesics. -/
 private theorem uEnergy_msConvex : MSConvex (uEnergy P) 0 := by
   intro x hx y hy
   obtain ⟨wx, hwx_eq, hwx_dom, ⟨Mx, hMx⟩, hwx_tend⟩ := exists_recovery P hx
@@ -2061,7 +1302,7 @@ private theorem uEnergy_msConvex : MSConvex (uEnergy P) 0 := by
     fun k => Classical.choose_spec (P.convex (wx.seq k) (hwx_dom k) (wy.seq k) (hwy_dom k))
   obtain ⟨Cx, hCx⟩ := wx.bdd
   obtain ⟨Cy, hCy⟩ := wy.bdd
-  let γ : ℝ → Ultrapower P.X P.o := fun s =>
+  let γ : ℝ → Ultrapower nonprincU P.X P.o := fun s =>
     if hs : s ∈ Icc (0 : ℝ) 1 then
       Ultrapower.mk ⟨fun k => γk k s, ⟨2 * Cx + Cy, fun k => by
         have h1 := dist_triangle (γk k s) (wx.seq k) P.o
@@ -2121,10 +1362,10 @@ private theorem uEnergy_msConvex : MSConvex (uEnergy P) 0 := by
       simpa [rhs] using ht.max (tendsto_const_nhds (x := (0 : ℝ)))
     exact (squeeze_zero (fun k => epiDist_nonneg P (γk k s) rhs) hle hzero).limUnder_eq
 
-/-- **All-step proximal attainment** on `Ultrapower P.X P.o`: for every `s > 0` and every `z`,
+/-- **All-step proximal attainment** on `Ultrapower nonprincU P.X P.o`: for every `s > 0` and `z`,
 there is an exact minimizing movement step `w` from `z` at step size `s`. -/
-private theorem uEnergy_exists_mmStep {s : ℝ} (hs : 0 < s) (z : Ultrapower P.X P.o) :
-    ∃ w : Ultrapower P.X P.o, IsMMStep (uEnergy P) s z w := by
+private theorem uEnergy_exists_mmStep {s : ℝ} (hs : 0 < s) (z : Ultrapower nonprincU P.X P.o) :
+    ∃ w : Ultrapower nonprincU P.X P.o, IsMMStep (uEnergy P) s z w := by
   refine Quotient.inductionOn z fun f => ?_
   obtain ⟨Cf, hCf⟩ := f.bdd
   have hCf0 : 0 ≤ Cf := dist_nonneg.trans (hCf 0)
@@ -2244,7 +1485,8 @@ private theorem uEnergy_exists_mmStep {s : ℝ} (hs : 0 < s) (z : Ultrapower P.X
     obtain ⟨N, hN⟩ := Filter.mem_atTop_sets.1 hA
     rw [Filter.mem_cofinite]
     exact (Set.finite_lt_nat N).subset fun k hk => not_le.1 fun h => hk (hN k h)
-  have hval_le : ulim nonprincU g + dist (Ultrapower.mk f) (Ultrapower.mk w) ^ 2 / (2 * s) ≤
+  have hval_le : ulim nonprincU g +
+      dist (Ultrapower.mk (𝓤 := nonprincU) f) (Ultrapower.mk w) ^ 2 / (2 * s) ≤
       ulim nonprincU m := by
     have hlhs : Tendsto (fun k => g k + dist (f.seq k) (w.seq k) ^ 2 / (2 * s))
         (nonprincU : Filter ℕ)
@@ -2438,17 +1680,17 @@ private lemma antitone_integral_le_ulim (𝓤 : Ultrafilter ℕ) {s t : ℝ} (hs
     linarith
   linarith [hpart m hm1]
 
-/-- **Global `EVI₀` flow on `dom (uEnergy P)`** in `Ultrapower P.X P.o`: for each `y ∈ dom Φ`,
+/-- **Global `EVI₀` flow on `dom (uEnergy P)`** in `Ultrapower nonprincU P.X P.o`: for `y ∈ dom Φ`,
 push forward any recovery representative `rec y k` under `P.S t` and take the ultralimit. -/
 private theorem uEnergy_exists_eviFlow :
-    ∃ S' : ℝ → Ultrapower P.X P.o → Ultrapower P.X P.o,
+    ∃ S' : ℝ → Ultrapower nonprincU P.X P.o → Ultrapower nonprincU P.X P.o,
       IsEVIFlow (uEnergy P) 0 (dom (uEnergy P)) S' ∧
       ∀ t : ℝ, 0 ≤ t → S' t (Ultrapower.diag P.o) = Ultrapower.diag (P.S t P.o) := by
   classical
   -- Choose one recovery representative sequence for every `y ∈ dom (uEnergy P)`.
-  let recSeq : ∀ y : Ultrapower P.X P.o, y ∈ dom (uEnergy P) → BddSeq P.X P.o :=
+  let recSeq : ∀ y : Ultrapower nonprincU P.X P.o, y ∈ dom (uEnergy P) → BddSeq P.X P.o :=
     fun y hy => Classical.choose (exists_recovery P hy)
-  have hrec : ∀ (y : Ultrapower P.X P.o) (hy : y ∈ dom (uEnergy P)),
+  have hrec : ∀ (y : Ultrapower nonprincU P.X P.o) (hy : y ∈ dom (uEnergy P)),
       Ultrapower.mk (recSeq y hy) = y ∧
       (∀ k, (recSeq y hy).seq k ∈ dom P.φ) ∧
       (∃ M : ℝ, ∀ k, |(P.φ ((recSeq y hy).seq k)).toReal - (P.φ P.o).toReal| ≤ M) ∧
@@ -2476,13 +1718,14 @@ private theorem uEnergy_exists_eviFlow :
     have hcontr := evi_flow_contraction P.flow (hf k) P.o_mem ht
     simp only [neg_zero, zero_mul, Real.exp_zero, one_mul] at hcontr
     linarith [hCf k, hS0_dist t ht]
-  let S' : ℝ → Ultrapower P.X P.o → Ultrapower P.X P.o := fun t y =>
+  let S' : ℝ → Ultrapower nonprincU P.X P.o → Ultrapower nonprincU P.X P.o := fun t y =>
     if h : 0 ≤ t ∧ y ∈ dom (uEnergy P) then
       Ultrapower.mk ⟨fun k => P.S t ((recSeq y h.2).seq k),
         hpush_bdd (recSeq y h.2) (hrec y h.2).2.1 t h.1⟩
     else y
   -- Pushing ANY bounded sequence in `dom P.φ` representing `y` gives the same `S' t y`.
-  have hS'_eq_of_rep : ∀ {t : ℝ} (ht : 0 ≤ t) {y : Ultrapower P.X P.o} (hy : y ∈ dom (uEnergy P))
+  have hS'_eq_of_rep : ∀ {t : ℝ} (ht : 0 ≤ t) {y : Ultrapower nonprincU P.X P.o}
+      (hy : y ∈ dom (uEnergy P))
       (f : BddSeq P.X P.o) (hf : ∀ k, f.seq k ∈ dom P.φ) (hfy : Ultrapower.mk f = y),
       S' t y = Ultrapower.mk ⟨fun k => P.S t (f.seq k), hpush_bdd f hf t ht⟩ := by
     intro t ht y hy f hf hfy
@@ -2501,7 +1744,8 @@ private theorem uEnergy_exists_eviFlow :
       simpa using hcontr
     exact le_antisymm (hle.trans h0.le) (BddSeq.udist_nonneg nonprincU _ _)
   -- Energy non-increase: `uEnergy P (S' t y) ≤ uEnergy P y` for `t ≥ 0`, `y ∈ dom (uEnergy P)`.
-  have hS'_energy_le : ∀ {t : ℝ} (ht : 0 ≤ t) {y : Ultrapower P.X P.o} (hy : y ∈ dom (uEnergy P)),
+  have hS'_energy_le : ∀ {t : ℝ} (ht : 0 ≤ t) {y : Ultrapower nonprincU P.X P.o}
+      (hy : y ∈ dom (uEnergy P)),
       uEnergy P (S' t y) ≤ uEnergy P y := by
     intro t ht y hy
     rw [← coe_toReal_of_mem_dom (uEnergy_neverBot P) hy, uEnergy_le_coe_iff]
@@ -2546,7 +1790,7 @@ private theorem uEnergy_exists_eviFlow :
       simpa using evi_flow_contraction P.flow ((hrec x hx).2.1 k) ((hrec y hy).2.1 k) ht
     exact hle.trans_eq (by rw [← Ultrapower.dist_mk, (hrec x hx).1, (hrec y hy).1])
   -- Uniform `O(√t)` displacement bound from any `y ∈ dom (uEnergy P)`.
-  have hdisp : ∀ {y : Ultrapower P.X P.o} (hy : y ∈ dom (uEnergy P)),
+  have hdisp : ∀ {y : Ultrapower nonprincU P.X P.o} (hy : y ∈ dom (uEnergy P)),
       ∃ M : ℝ, 0 ≤ M ∧ ∀ t : ℝ, 0 ≤ t →
         dist (S' t y) y ^ 2 ≤ 2 * t * (M + P.L ^ 2 * t) := by
     intro y hy
@@ -2863,7 +2107,7 @@ end UltrapowerEnergy
 with all-step proximal attainment and preserved diagonal steps and trajectory. -/
 private noncomputable def CBB0ProblemWithFlow.ultrapower (P : CBB0ProblemWithFlow.{u}) :
     CBB0ProblemWithFlow.{u} where
-  X := Ultrapower P.X P.o
+  X := Ultrapower nonprincU P.X P.o
   metric := inferInstance
   complete := inferInstance
   geodesic := inferInstance
@@ -2886,7 +2130,7 @@ private noncomputable def CBB0ProblemWithFlow.ultrapower (P : CBB0ProblemWithFlo
 
 end UltrapowerExt
 
-/-! ## Section 4: Countable weighted `ℓ²` products of `CBB(0)` problems -/
+/-! ### Section 3: Countable weighted `ℓ²` products of `CBB(0)` problems -/
 
 section WeightedL2Prod
 
@@ -2899,332 +2143,20 @@ private structure WeightedFamily where
   hw_sum : Summable w
   hwL : Summable (fun i => w i * (P i).L ^ 2)
 
-/-- The weighted `ℓ²` product of the pointed metric spaces `(P_i.X, P_i.o)` with weights `w_i`. -/
-private structure WeightedL2 (F : WeightedFamily.{u}) where
-  val : ∀ i : ℕ, (F.P i).X
-  bdd : Summable (fun i : ℕ => F.w i * dist (val i) (F.P i).o ^ 2)
+private instance weightedFamily_weightPos (F : WeightedFamily.{u}) :
+    Fact (∀ i, 0 < F.w i) := ⟨F.hw⟩
 
-namespace WeightedL2
+private abbrev WeightedL2Fam (F : WeightedFamily.{u}) : Type u :=
+  WeightedL2 (fun i => (F.P i).X) (fun i => (F.P i).o) F.w
 
-@[ext]
-private theorem ext {F : WeightedFamily.{u}} {x y : WeightedL2 F}
-    (h : ∀ i, x.val i = y.val i) : x = y := by
-  cases x; cases y; congr; funext i; exact h i
+namespace WeightedL2Prod
 
-/-- Basepoint `(P_i.o)_{i ∈ ℕ}` of `WeightedL2 F`. -/
-private noncomputable def origin (F : WeightedFamily.{u}) : WeightedL2 F where
-  val := fun i => (F.P i).o
-  bdd := by simp [dist_self]
+private noncomputable abbrev originFam (F : WeightedFamily.{u}) : WeightedL2Fam F :=
+  WeightedL2.origin
 
-private theorem dist_sq_summable {F : WeightedFamily.{u}} (x y : WeightedL2 F) :
-    Summable (fun i : ℕ => F.w i * dist (x.val i) (y.val i) ^ 2) := by
-  refine Summable.of_nonneg_of_le
-    (fun i => mul_nonneg (F.hw i).le (sq_nonneg _)) (fun i => ?_)
-    ((x.bdd.mul_left 2).add (y.bdd.mul_left 2))
-  have htri : dist (x.val i) (y.val i) ≤
-      dist (x.val i) (F.P i).o + dist (y.val i) (F.P i).o := by
-    rw [dist_comm (y.val i) (F.P i).o]
-    exact dist_triangle (x.val i) (F.P i).o (y.val i)
-  have hsq : dist (x.val i) (y.val i) ^ 2 ≤
-      2 * dist (x.val i) (F.P i).o ^ 2 + 2 * dist (y.val i) (F.P i).o ^ 2 := by
-    nlinarith [sq_nonneg (dist (x.val i) (F.P i).o - dist (y.val i) (F.P i).o),
-      dist_nonneg (x := x.val i) (y := y.val i)]
-  have hw := (F.hw i).le
-  nlinarith
+/-! ### Product energy, convexity, steps, and `EVI₀` flow on `WeightedL2Fam F` -/
 
-private noncomputable def distFn {F : WeightedFamily.{u}} (x y : WeightedL2 F) : ℝ :=
-  Real.sqrt (∑' i : ℕ, F.w i * dist (x.val i) (y.val i) ^ 2)
-
-private theorem distFn_sq {F : WeightedFamily.{u}} (x y : WeightedL2 F) :
-    distFn x y ^ 2 = ∑' i : ℕ, F.w i * dist (x.val i) (y.val i) ^ 2 :=
-  Real.sq_sqrt (tsum_nonneg fun i => mul_nonneg (F.hw i).le (sq_nonneg _))
-
-private theorem distFn_nonneg {F : WeightedFamily.{u}} (x y : WeightedL2 F) : 0 ≤ distFn x y :=
-  Real.sqrt_nonneg _
-
-private theorem distFn_triangle {F : WeightedFamily.{u}} (x y z : WeightedL2 F) :
-    distFn x z ≤ distFn x y + distFn y z := by
-  have hts : (∑' i : ℕ, F.w i * dist (x.val i) (z.val i) ^ 2) ≤
-      (distFn x y + distFn y z) ^ 2 := by
-    refine (dist_sq_summable x z).tsum_le_of_sum_range_le fun M => ?_
-    let a : ℕ → ℝ := fun i => Real.sqrt (F.w i) * dist (x.val i) (y.val i)
-    let b : ℕ → ℝ := fun i => Real.sqrt (F.w i) * dist (y.val i) (z.val i)
-    have hcs : (∑ i ∈ Finset.range M, a i * b i) ^ 2 ≤
-        (∑ i ∈ Finset.range M, a i ^ 2) * (∑ i ∈ Finset.range M, b i ^ 2) :=
-      Finset.sum_mul_sq_le_sq_mul_sq (Finset.range M) a b
-    have ha_sq : ∑ i ∈ Finset.range M, a i ^ 2 =
-        ∑ i ∈ Finset.range M, F.w i * dist (x.val i) (y.val i) ^ 2 := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      dsimp only [a]; rw [mul_pow, Real.sq_sqrt (F.hw i).le]
-    have hb_sq : ∑ i ∈ Finset.range M, b i ^ 2 =
-        ∑ i ∈ Finset.range M, F.w i * dist (y.val i) (z.val i) ^ 2 := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      dsimp only [b]; rw [mul_pow, Real.sq_sqrt (F.hw i).le]
-    have hA : ∑ i ∈ Finset.range M, a i ^ 2 ≤ distFn x y ^ 2 := by
-      rw [ha_sq, distFn_sq]
-      exact (dist_sq_summable x y).sum_le_tsum (Finset.range M)
-        (fun i _ => mul_nonneg (F.hw i).le (sq_nonneg _))
-    have hB : ∑ i ∈ Finset.range M, b i ^ 2 ≤ distFn y z ^ 2 := by
-      rw [hb_sq, distFn_sq]
-      exact (dist_sq_summable y z).sum_le_tsum (Finset.range M)
-        (fun i _ => mul_nonneg (F.hw i).le (sq_nonneg _))
-    have hAB : ∑ i ∈ Finset.range M, a i * b i ≤ distFn x y * distFn y z := by
-      have hnonneg : 0 ≤ ∑ i ∈ Finset.range M, a i * b i :=
-        Finset.sum_nonneg fun i _ => mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) dist_nonneg)
-          (mul_nonneg (Real.sqrt_nonneg _) dist_nonneg)
-      have hsq : (∑ i ∈ Finset.range M, a i * b i) ^ 2 ≤ (distFn x y * distFn y z) ^ 2 := by
-        rw [mul_pow]
-        exact hcs.trans (mul_le_mul hA hB (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-          (sq_nonneg _))
-      exact (pow_le_pow_iff_left₀ hnonneg
-        (mul_nonneg (distFn_nonneg x y) (distFn_nonneg y z)) two_ne_zero).1 hsq
-    have hstep : ∑ i ∈ Finset.range M, F.w i * dist (x.val i) (z.val i) ^ 2 ≤
-        (∑ i ∈ Finset.range M, a i ^ 2) + 2 * (∑ i ∈ Finset.range M, a i * b i) +
-        (∑ i ∈ Finset.range M, b i ^ 2) := by
-      rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-      refine Finset.sum_le_sum fun i _ => ?_
-      have htri := dist_triangle (x.val i) (y.val i) (z.val i)
-      have hsq : dist (x.val i) (z.val i) ^ 2 ≤
-          (dist (x.val i) (y.val i) + dist (y.val i) (z.val i)) ^ 2 :=
-        pow_le_pow_left₀ dist_nonneg htri 2
-      have hrhs : a i ^ 2 + 2 * (a i * b i) + b i ^ 2 =
-          F.w i * (dist (x.val i) (y.val i) + dist (y.val i) (z.val i)) ^ 2 := by
-        dsimp only [a, b]
-        have hw1 : Real.sqrt (F.w i) ^ 2 = F.w i := Real.sq_sqrt (F.hw i).le
-        have hw2 : Real.sqrt (F.w i) * Real.sqrt (F.w i) = F.w i :=
-          Real.mul_self_sqrt (F.hw i).le
-        calc (Real.sqrt (F.w i) * dist (x.val i) (y.val i)) ^ 2 +
-              2 * (Real.sqrt (F.w i) * dist (x.val i) (y.val i) *
-                (Real.sqrt (F.w i) * dist (y.val i) (z.val i))) +
-              (Real.sqrt (F.w i) * dist (y.val i) (z.val i)) ^ 2
-            = Real.sqrt (F.w i) ^ 2 * dist (x.val i) (y.val i) ^ 2 +
-              2 * ((Real.sqrt (F.w i) * Real.sqrt (F.w i)) *
-                (dist (x.val i) (y.val i) * dist (y.val i) (z.val i))) +
-              Real.sqrt (F.w i) ^ 2 * dist (y.val i) (z.val i) ^ 2 := by ring
-          _ = F.w i * (dist (x.val i) (y.val i) + dist (y.val i) (z.val i)) ^ 2 := by
-              rw [hw1, hw2]; ring
-      rw [hrhs]
-      exact mul_le_mul_of_nonneg_left hsq (F.hw i).le
-    nlinarith
-  exact Real.sqrt_le_iff.2 ⟨add_nonneg (distFn_nonneg x y) (distFn_nonneg y z), hts⟩
-
-/-- Metric space structure on `WeightedL2 F`. -/
-private noncomputable instance metricSpace {F : WeightedFamily.{u}} :
-    MetricSpace (WeightedL2 F) where
-  dist := distFn
-  dist_self x := by simp [distFn, dist_self]
-  dist_comm x y := by simp [distFn, dist_comm]
-  dist_triangle := distFn_triangle
-  eq_of_dist_eq_zero {x y} h := by
-    have hsq : (∑' i : ℕ, F.w i * dist (x.val i) (y.val i) ^ 2) = 0 := by
-      rw [← distFn_sq x y, show distFn x y = 0 from h]; norm_num
-    ext i
-    have hle : F.w i * dist (x.val i) (y.val i) ^ 2 ≤ 0 := by
-      rw [← hsq]
-      exact (dist_sq_summable x y).le_tsum i (fun j _ => mul_nonneg (F.hw j).le (sq_nonneg _))
-    have h0 : dist (x.val i) (y.val i) ^ 2 = 0 := by
-      nlinarith [F.hw i, sq_nonneg (dist (x.val i) (y.val i))]
-    exact dist_eq_zero.1 (sq_eq_zero_iff.1 h0)
-
-private theorem dist_sq {F : WeightedFamily.{u}} (x y : WeightedL2 F) :
-    dist x y ^ 2 = ∑' i : ℕ, F.w i * dist (x.val i) (y.val i) ^ 2 :=
-  distFn_sq x y
-
-private theorem coord_dist_sq_le {F : WeightedFamily.{u}} (x y : WeightedL2 F) (i : ℕ) :
-    F.w i * dist (x.val i) (y.val i) ^ 2 ≤ dist x y ^ 2 := by
-  rw [dist_sq]
-  exact (dist_sq_summable x y).le_tsum i (fun j _ => mul_nonneg (F.hw j).le (sq_nonneg _))
-
-private theorem coord_dist_le {F : WeightedFamily.{u}} (x y : WeightedL2 F) (i : ℕ) :
-    Real.sqrt (F.w i) * dist (x.val i) (y.val i) ≤ dist x y := by
-  have hsq : (Real.sqrt (F.w i) * dist (x.val i) (y.val i)) ^ 2 ≤ dist x y ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt (F.hw i).le]
-    exact coord_dist_sq_le x y i
-  exact (pow_le_pow_iff_left₀ (mul_nonneg (Real.sqrt_nonneg _) dist_nonneg)
-    dist_nonneg two_ne_zero).1 hsq
-
-private theorem continuous_eval {F : WeightedFamily.{u}} (i : ℕ) :
-    Continuous (fun x : WeightedL2 F => x.val i) := by
-  rw [Metric.continuous_iff]
-  intro x ε hε
-  refine ⟨Real.sqrt (F.w i) * ε, mul_pos (Real.sqrt_pos.2 (F.hw i)) hε, fun y hy => ?_⟩
-  have h1 := coord_dist_le y x i
-  have h2 : Real.sqrt (F.w i) * dist (y.val i) (x.val i) < Real.sqrt (F.w i) * ε :=
-    lt_of_le_of_lt h1 hy
-  exact (mul_lt_mul_iff_right₀ (Real.sqrt_pos.2 (F.hw i))).1 h2
-
-/-- Completeness of `WeightedL2 F`. -/
-private instance completeSpace {F : WeightedFamily.{u}} : CompleteSpace (WeightedL2 F) := by
-  refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
-  have hcoord : ∀ i, ∃ z : (F.P i).X, Tendsto (fun n => (u n).val i) atTop (𝓝 z) := by
-    intro i
-    have hci : CauchySeq (fun n => (u n).val i) := by
-      rw [Metric.cauchySeq_iff] at hu ⊢
-      intro ε hε
-      obtain ⟨N, hN⟩ := hu (Real.sqrt (F.w i) * ε) (mul_pos (Real.sqrt_pos.2 (F.hw i)) hε)
-      refine ⟨N, fun m hm n hn => ?_⟩
-      have h1 := coord_dist_le (u m) (u n) i
-      exact (mul_lt_mul_iff_right₀ (Real.sqrt_pos.2 (F.hw i))).1
-        (lt_of_le_of_lt h1 (hN m hm n hn))
-    exact cauchySeq_tendsto_of_complete hci
-  let zval : ∀ i, (F.P i).X := fun i => Classical.choose (hcoord i)
-  have hzval : ∀ i, Tendsto (fun n => (u n).val i) atTop (𝓝 (zval i)) :=
-    fun i => Classical.choose_spec (hcoord i)
-  have htail : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ M : ℕ,
-      ∑ i ∈ Finset.range M, F.w i * dist ((u n).val i) (zval i) ^ 2 ≤ ε ^ 2 := by
-    intro ε hε
-    rw [Metric.cauchySeq_iff] at hu
-    obtain ⟨N, hN⟩ := hu ε hε
-    refine ⟨N, fun n hn M => ?_⟩
-    have htend : Tendsto
-        (fun m => ∑ i ∈ Finset.range M, F.w i * dist ((u n).val i) ((u m).val i) ^ 2)
-        atTop (𝓝 (∑ i ∈ Finset.range M, F.w i * dist ((u n).val i) (zval i) ^ 2)) :=
-      tendsto_finsetSum (Finset.range M) fun i _ =>
-        (((tendsto_const_nhds.dist (hzval i)).pow 2).const_mul (F.w i))
-    refine le_of_tendsto htend ?_
-    filter_upwards [Filter.eventually_ge_atTop N] with m hm
-    have h1 : ∑ i ∈ Finset.range M, F.w i * dist ((u n).val i) ((u m).val i) ^ 2 ≤
-        dist (u n) (u m) ^ 2 := by
-      rw [dist_sq]
-      exact (dist_sq_summable (u n) (u m)).sum_le_tsum (Finset.range M)
-        (fun i _ => mul_nonneg (F.hw i).le (sq_nonneg _))
-    exact h1.trans (pow_le_pow_left₀ dist_nonneg (hN n hn m hm).le 2)
-  obtain ⟨N0, hN0⟩ := htail 1 one_pos
-  have hsum_N0 : Summable (fun i => F.w i * dist ((u N0).val i) (zval i) ^ 2) :=
-    summable_of_sum_range_le (c := 1) (fun i => mul_nonneg (F.hw i).le (sq_nonneg _))
-      (fun M => (hN0 N0 le_rfl M).trans_eq (one_pow 2))
-  have hz_bdd : Summable (fun i => F.w i * dist (zval i) (F.P i).o ^ 2) := by
-    refine Summable.of_nonneg_of_le
-      (fun i => mul_nonneg (F.hw i).le (sq_nonneg _)) (fun i => ?_)
-      ((hsum_N0.mul_left 2).add ((u N0).bdd.mul_left 2))
-    have htri := dist_triangle (zval i) ((u N0).val i) (F.P i).o
-    rw [dist_comm (zval i) ((u N0).val i)] at htri
-    have hsq : dist (zval i) (F.P i).o ^ 2 ≤
-        2 * dist ((u N0).val i) (zval i) ^ 2 + 2 * dist ((u N0).val i) (F.P i).o ^ 2 := by
-      nlinarith [sq_nonneg (dist ((u N0).val i) (zval i) - dist ((u N0).val i) (F.P i).o),
-        dist_nonneg (x := zval i) (y := (F.P i).o)]
-    have hw := (F.hw i).le
-    nlinarith
-  let z : WeightedL2 F := ⟨zval, hz_bdd⟩
-  refine ⟨z, ?_⟩
-  rw [Metric.tendsto_atTop]
-  intro ε hε
-  obtain ⟨N, hN⟩ := htail (ε / 2) (half_pos hε)
-  refine ⟨N, fun n hn => ?_⟩
-  have hsq : dist (u n) z ^ 2 ≤ (ε / 2) ^ 2 := by
-    rw [dist_sq]
-    exact (dist_sq_summable (u n) z).tsum_le_of_sum_range_le (fun M => hN n hn M)
-  have hle : dist (u n) z ≤ ε / 2 :=
-    (pow_le_pow_iff_left₀ dist_nonneg (half_pos hε).le two_ne_zero).1 hsq
-  linarith
-
-/-- Geodesic space structure on `WeightedL2 F` via coordinatewise geodesics. -/
-private instance geodesicSpace {F : WeightedFamily.{u}} : GeodesicSpace (WeightedL2 F) := by
-  refine ⟨fun x y => ?_⟩
-  let γi : ∀ i, ℝ → (F.P i).X := fun i =>
-    Classical.choose ((F.P i).geodesic.exists_geodesic (x.val i) (y.val i))
-  have hγi : ∀ i, IsGeodesicBetween (γi i) (x.val i) (y.val i) :=
-    fun i => Classical.choose_spec ((F.P i).geodesic.exists_geodesic (x.val i) (y.val i))
-  let γ : ℝ → WeightedL2 F := fun t =>
-    if ht : t ∈ Icc (0 : ℝ) 1 then
-      ⟨fun i => γi i t, by
-        refine Summable.of_nonneg_of_le
-          (fun i => mul_nonneg (F.hw i).le (sq_nonneg _)) (fun i => ?_)
-          (((dist_sq_summable x y).mul_left 2).add (x.bdd.mul_left 2))
-        have h1 := dist_triangle (γi i t) (x.val i) (F.P i).o
-        have h2 := (hγi i).1.dist_eq t ht 0 zero_mem_unit
-        rw [(hγi i).2.1, (hγi i).2.2, zero_sub, abs_neg, abs_of_nonneg ht.1] at h2
-        have h3 : t * dist (x.val i) (y.val i) ≤ dist (x.val i) (y.val i) :=
-          mul_le_of_le_one_left dist_nonneg ht.2
-        have htri : dist (γi i t) (F.P i).o ≤
-            dist (x.val i) (y.val i) + dist (x.val i) (F.P i).o := by linarith
-        have hsq : dist (γi i t) (F.P i).o ^ 2 ≤
-            2 * dist (x.val i) (y.val i) ^ 2 + 2 * dist (x.val i) (F.P i).o ^ 2 := by
-          nlinarith [sq_nonneg (dist (x.val i) (y.val i) - dist (x.val i) (F.P i).o),
-            dist_nonneg (x := γi i t) (y := (F.P i).o)]
-        have hw := (F.hw i).le
-        nlinarith⟩
-    else x
-  have hγ0 : γ 0 = x := by
-    ext i; simp only [γ, dite_eq_left zero_mem_unit]; exact (hγi i).2.1
-  have hγ1 : γ 1 = y := by
-    ext i; simp only [γ, dite_eq_left one_mem_unit]; exact (hγi i).2.2
-  refine ⟨γ, ⟨fun s hs t ht => ?_⟩, hγ0, hγ1⟩
-  rw [hγ0, hγ1]
-  have hsq : dist (γ s) (γ t) ^ 2 = (|t - s| * dist x y) ^ 2 := by
-    rw [dist_sq, mul_pow, dist_sq, ← tsum_mul_left]
-    refine tsum_congr fun i => ?_
-    simp only [γ, dite_eq_left hs, dite_eq_left ht]
-    have h := (hγi i).1.dist_eq s hs t ht
-    rw [(hγi i).2.1, (hγi i).2.2] at h
-    rw [h, mul_pow]; ring
-  exact (sq_eq_sq₀ dist_nonneg (mul_nonneg (abs_nonneg _) dist_nonneg)).1 hsq
-
-/-- `WeightedL2 F` satisfies `CBB0`, proved linearly in `d²` via `cbb0_iff_quadForm`. -/
-private theorem cbb0 {F : WeightedFamily.{u}} : CBB0 (WeightedL2 F) := by
-  rw [cbb0_iff_quadForm]
-  intro m a b c ta tb tc hta htb htc
-  have hq : ∀ i, 0 ≤ F.w i *
-      ((ta + tb + tc) *
-          (ta * dist (m.val i) (a.val i) ^ 2 + tb * dist (m.val i) (b.val i) ^ 2 +
-            tc * dist (m.val i) (c.val i) ^ 2) -
-        (ta * tb * dist (a.val i) (b.val i) ^ 2 + tb * tc * dist (b.val i) (c.val i) ^ 2 +
-          tc * ta * dist (c.val i) (a.val i) ^ 2)) := fun i => by
-    have hi := (cbb0_iff_quadForm.1 (F.P i).cbb0) (m.val i) (a.val i) (b.val i) (c.val i)
-      ta tb tc hta htb htc
-    have hring :
-        (ta + tb + tc) *
-            (ta * dist (m.val i) (a.val i) ^ 2 + tb * dist (m.val i) (b.val i) ^ 2 +
-              tc * dist (m.val i) (c.val i) ^ 2) -
-          (ta * tb * dist (a.val i) (b.val i) ^ 2 + tb * tc * dist (b.val i) (c.val i) ^ 2 +
-            tc * ta * dist (c.val i) (a.val i) ^ 2) =
-        ta ^ 2 * dist (m.val i) (a.val i) ^ 2 + tb ^ 2 * dist (m.val i) (b.val i) ^ 2 +
-          tc ^ 2 * dist (m.val i) (c.val i) ^ 2 +
-          ta * tb * (dist (m.val i) (a.val i) ^ 2 + dist (m.val i) (b.val i) ^ 2 -
-            dist (a.val i) (b.val i) ^ 2) +
-          tb * tc * (dist (m.val i) (b.val i) ^ 2 + dist (m.val i) (c.val i) ^ 2 -
-            dist (b.val i) (c.val i) ^ 2) +
-          tc * ta * (dist (m.val i) (c.val i) ^ 2 + dist (m.val i) (a.val i) ^ 2 -
-            dist (c.val i) (a.val i) ^ 2) := by ring
-    rw [hring]
-    exact mul_nonneg (F.hw i).le hi
-  have hsma := (dist_sq_summable m a).mul_left ((ta + tb + tc) * ta)
-  have hsmb := (dist_sq_summable m b).mul_left ((ta + tb + tc) * tb)
-  have hsmc := (dist_sq_summable m c).mul_left ((ta + tb + tc) * tc)
-  have hsab := (dist_sq_summable a b).mul_left (ta * tb)
-  have hsbc := (dist_sq_summable b c).mul_left (tb * tc)
-  have hsca := (dist_sq_summable c a).mul_left (tc * ta)
-  have heq :
-      (ta + tb + tc) * (ta * dist m a ^ 2 + tb * dist m b ^ 2 + tc * dist m c ^ 2) -
-        (ta * tb * dist a b ^ 2 + tb * tc * dist b c ^ 2 + tc * ta * dist c a ^ 2) =
-      ∑' i : ℕ, F.w i *
-        ((ta + tb + tc) *
-            (ta * dist (m.val i) (a.val i) ^ 2 + tb * dist (m.val i) (b.val i) ^ 2 +
-              tc * dist (m.val i) (c.val i) ^ 2) -
-          (ta * tb * dist (a.val i) (b.val i) ^ 2 + tb * tc * dist (b.val i) (c.val i) ^ 2 +
-            tc * ta * dist (c.val i) (a.val i) ^ 2)) := by
-    have h1 := ((hsma.add hsmb).add hsmc).tsum_sub ((hsab.add hsbc).add hsca)
-    rw [((hsma.add hsmb).tsum_add hsmc), (hsma.tsum_add hsmb),
-      ((hsab.add hsbc).tsum_add hsca), (hsab.tsum_add hsbc),
-      tsum_mul_left, tsum_mul_left, tsum_mul_left,
-      tsum_mul_left, tsum_mul_left, tsum_mul_left] at h1
-    rw [dist_sq m a, dist_sq m b, dist_sq m c, dist_sq a b, dist_sq b c, dist_sq c a]
-    convert h1.symm using 1
-    · ring
-    · refine tsum_congr fun i => by ring
-  have hgoal :
-      ta ^ 2 * dist m a ^ 2 + tb ^ 2 * dist m b ^ 2 + tc ^ 2 * dist m c ^ 2 +
-        ta * tb * (dist m a ^ 2 + dist m b ^ 2 - dist a b ^ 2) +
-        tb * tc * (dist m b ^ 2 + dist m c ^ 2 - dist b c ^ 2) +
-        tc * ta * (dist m c ^ 2 + dist m a ^ 2 - dist c a ^ 2) =
-      (ta + tb + tc) * (ta * dist m a ^ 2 + tb * dist m b ^ 2 + tc * dist m c ^ 2) -
-        (ta * tb * dist a b ^ 2 + tb * tc * dist b c ^ 2 + tc * ta * dist c a ^ 2) := by ring
-  rw [hgoal, heq]
-  exact tsum_nonneg hq
-
-/-! ### Product energy, convexity, steps, and `EVI₀` flow on `WeightedL2 F` -/
-
-/-- Effective slope bound `L_prod = (∑ w_i L_i²)^{1/2}` on `WeightedL2 F`. -/
+/-- Effective slope bound `L_prod = (∑ w_i L_i²)^{1/2}` on `WeightedL2Fam F`. -/
 private noncomputable def Lprod (F : WeightedFamily.{u}) : ℝ :=
   Real.sqrt (∑' i : ℕ, F.w i * (F.P i).L ^ 2)
 
@@ -3253,7 +2185,7 @@ private theorem coordShift_origin (F : WeightedFamily.{u}) (i : ℕ) :
   simp [coordShift, dist_self]
 
 /-- Summable linear correction term `∑' i, w_i L_i d_i(x_i, o_i)`. -/
-private theorem linTerm_summable (F : WeightedFamily.{u}) (x : WeightedL2 F) :
+private theorem linTerm_summable (F : WeightedFamily.{u}) (x : WeightedL2Fam F) :
     Summable (fun i : ℕ => F.w i * ((F.P i).L * dist (x.val i) (F.P i).o)) := by
   refine Summable.of_nonneg_of_le
     (fun i => mul_nonneg (F.hw i).le (mul_nonneg (F.P i).L_nonneg dist_nonneg))
@@ -3264,18 +2196,19 @@ private theorem linTerm_summable (F : WeightedFamily.{u}) (x : WeightedL2 F) :
   have hw := (F.hw i).le
   nlinarith
 
-private theorem linTerm_pair_summable (F : WeightedFamily.{u}) (x y : WeightedL2 F) :
+private theorem linTerm_pair_summable (F : WeightedFamily.{u}) (x y : WeightedL2Fam F) :
     Summable (fun i : ℕ => F.w i * ((F.P i).L * dist (x.val i) (y.val i))) := by
   refine Summable.of_nonneg_of_le
     (fun i => mul_nonneg (F.hw i).le (mul_nonneg (F.P i).L_nonneg dist_nonneg))
-    (fun i => ?_) ((F.hwL.mul_left (1 / 2)).add ((dist_sq_summable x y).mul_left (1 / 2)))
+    (fun i => ?_)
+    ((F.hwL.mul_left (1 / 2)).add ((WeightedL2.dist_sq_summable x y).mul_left (1 / 2)))
   have h1 : (F.P i).L * dist (x.val i) (y.val i) ≤
       1 / 2 * (F.P i).L ^ 2 + 1 / 2 * dist (x.val i) (y.val i) ^ 2 := by
     nlinarith [sq_nonneg ((F.P i).L - dist (x.val i) (y.val i))]
   have hw := (F.hw i).le
   nlinarith
 
-private theorem linTerm_pair_tsum_le (F : WeightedFamily.{u}) (x y : WeightedL2 F) :
+private theorem linTerm_pair_tsum_le (F : WeightedFamily.{u}) (x y : WeightedL2Fam F) :
     (∑' i : ℕ, F.w i * ((F.P i).L * dist (x.val i) (y.val i))) ≤ Lprod F * dist x y := by
   refine (linTerm_pair_summable F x y).tsum_le_of_sum_range_le fun M => ?_
   let a : ℕ → ℝ := fun i => Real.sqrt (F.w i) * (F.P i).L
@@ -3289,12 +2222,12 @@ private theorem linTerm_pair_tsum_le (F : WeightedFamily.{u}) (x y : WeightedL2 
     rw [heq]
     exact F.hwL.sum_le_tsum (Finset.range M) (fun i _ => mul_nonneg (F.hw i).le (sq_nonneg _))
   have hb_sq : ∑ i ∈ Finset.range M, b i ^ 2 ≤ dist x y ^ 2 := by
-    rw [dist_sq]
+    rw [WeightedL2.dist_sq]
     have heq : ∑ i ∈ Finset.range M, b i ^ 2 =
         ∑ i ∈ Finset.range M, F.w i * dist (x.val i) (y.val i) ^ 2 :=
       Finset.sum_congr rfl fun i _ => by dsimp only [b]; rw [mul_pow, Real.sq_sqrt (F.hw i).le]
     rw [heq]
-    exact (dist_sq_summable x y).sum_le_tsum (Finset.range M)
+    exact (WeightedL2.dist_sq_summable x y).sum_le_tsum (Finset.range M)
       (fun i _ => mul_nonneg (F.hw i).le (sq_nonneg _))
   have hsum_eq : ∑ i ∈ Finset.range M, F.w i * ((F.P i).L * dist (x.val i) (y.val i)) =
       ∑ i ∈ Finset.range M, a i * b i := by
@@ -3316,14 +2249,14 @@ private theorem linTerm_pair_tsum_le (F : WeightedFamily.{u}) (x y : WeightedL2 
       (sq_nonneg _))
   exact (pow_le_pow_iff_left₀ hnonneg (mul_nonneg (Lprod_nonneg F) dist_nonneg) two_ne_zero).1 hsq
 
-private noncomputable def linSum (F : WeightedFamily.{u}) (x : WeightedL2 F) : ℝ :=
+private noncomputable def linSum (F : WeightedFamily.{u}) (x : WeightedL2Fam F) : ℝ :=
   ∑' i : ℕ, F.w i * ((F.P i).L * dist (x.val i) (F.P i).o)
 
-private theorem linSum_le (F : WeightedFamily.{u}) (x : WeightedL2 F) :
-    linSum F x ≤ Lprod F * dist x (origin F) :=
-  linTerm_pair_tsum_le F x (origin F)
+private theorem linSum_le (F : WeightedFamily.{u}) (x : WeightedL2Fam F) :
+    linSum F x ≤ Lprod F * dist x (originFam F) :=
+  linTerm_pair_tsum_le F x (originFam F)
 
-private theorem linSum_lipschitz (F : WeightedFamily.{u}) (x y : WeightedL2 F) :
+private theorem linSum_lipschitz (F : WeightedFamily.{u}) (x y : WeightedL2Fam F) :
     |linSum F x - linSum F y| ≤ Lprod F * dist x y := by
   have hsub : linSum F x - linSum F y =
       ∑' i : ℕ, F.w i * ((F.P i).L * (dist (x.val i) (F.P i).o - dist (y.val i) (F.P i).o)) := by
@@ -3371,7 +2304,7 @@ private theorem continuous_linSum (F : WeightedFamily.{u}) : Continuous (linSum 
 open Classical in
 /-- The weighted product energy `Φ(x) = ∑ w_i (φ_i(x_i) - φ_i(o_i))`, normalized via
 `coordShift` so that convergence is unconditional on `dom Φ`. -/
-private noncomputable def prodEnergy (F : WeightedFamily.{u}) (x : WeightedL2 F) : EReal :=
+private noncomputable def prodEnergy (F : WeightedFamily.{u}) (x : WeightedL2Fam F) : EReal :=
   if (∀ i, x.val i ∈ dom (F.P i).φ) ∧
       Summable (fun i => F.w i * coordShift F i (x.val i)) then
     (((∑' i : ℕ, F.w i * coordShift F i (x.val i)) - linSum F x : ℝ) : EReal)
@@ -3382,7 +2315,7 @@ private theorem prodEnergy_neverBot (F : WeightedFamily.{u}) : NeverBot (prodEne
   · exact EReal.coe_ne_bot _
   · exact top_ne_bot
 
-private theorem prodEnergy_mem_dom_iff (F : WeightedFamily.{u}) (x : WeightedL2 F) :
+private theorem prodEnergy_mem_dom_iff (F : WeightedFamily.{u}) (x : WeightedL2Fam F) :
     x ∈ dom (prodEnergy F) ↔
       (∀ i, x.val i ∈ dom (F.P i).φ) ∧
         Summable (fun i => F.w i * coordShift F i (x.val i)) := by
@@ -3396,15 +2329,15 @@ private theorem prodEnergy_mem_dom_iff (F : WeightedFamily.{u}) (x : WeightedL2 
     unfold prodEnergy; rw [ite_eq_left h]; exact EReal.coe_lt_top _
 
 private theorem prodEnergy_origin (F : WeightedFamily.{u}) :
-    prodEnergy F (origin F) = 0 := by
-  have hdom : (∀ i, (origin F).val i ∈ dom (F.P i).φ) ∧
-      Summable (fun i => F.w i * coordShift F i ((origin F).val i)) :=
-    ⟨fun i => (F.P i).o_mem, by simp [origin, coordShift_origin]⟩
+    prodEnergy F (originFam F) = 0 := by
+  have hdom : (∀ i, (originFam F).val i ∈ dom (F.P i).φ) ∧
+      Summable (fun i => F.w i * coordShift F i ((originFam F).val i)) :=
+    ⟨fun i => (F.P i).o_mem, by simp [originFam, WeightedL2.origin, coordShift_origin]⟩
   unfold prodEnergy
   rw [ite_eq_left hdom]
-  simp [origin, coordShift_origin, linSum, dist_self]
+  simp [originFam, WeightedL2.origin, coordShift_origin, linSum, dist_self]
 
-private theorem prodEnergy_summable_diff (F : WeightedFamily.{u}) {x : WeightedL2 F}
+private theorem prodEnergy_summable_diff (F : WeightedFamily.{u}) {x : WeightedL2Fam F}
     (hx : x ∈ dom (prodEnergy F)) :
     Summable (fun i : ℕ =>
       F.w i * (((F.P i).φ (x.val i)).toReal - ((F.P i).φ (F.P i).o).toReal)) := by
@@ -3413,7 +2346,7 @@ private theorem prodEnergy_summable_diff (F : WeightedFamily.{u}) {x : WeightedL
   convert hsub using 1
   ext i; unfold coordShift; ring
 
-private theorem prodEnergy_toReal_eq_tsum (F : WeightedFamily.{u}) {x : WeightedL2 F}
+private theorem prodEnergy_toReal_eq_tsum (F : WeightedFamily.{u}) {x : WeightedL2Fam F}
     (hx : x ∈ dom (prodEnergy F)) :
     (prodEnergy F x).toReal =
       ∑' i : ℕ, F.w i * (((F.P i).φ (x.val i)).toReal - ((F.P i).φ (F.P i).o).toReal) := by
@@ -3424,8 +2357,8 @@ private theorem prodEnergy_toReal_eq_tsum (F : WeightedFamily.{u}) {x : Weighted
   rw [← hdom.2.tsum_sub (linTerm_summable F x)]
   refine tsum_congr fun i => by unfold coordShift; ring
 
-private theorem prodEnergy_ge_neg_Lprod (F : WeightedFamily.{u}) (x : WeightedL2 F) :
-    ((-Lprod F * dist x (origin F) : ℝ) : EReal) ≤ prodEnergy F x := by
+private theorem prodEnergy_ge_neg_Lprod (F : WeightedFamily.{u}) (x : WeightedL2Fam F) :
+    ((-Lprod F * dist x (originFam F) : ℝ) : EReal) ≤ prodEnergy F x := by
   by_cases hx : x ∈ dom (prodEnergy F)
   · have hdom := (prodEnergy_mem_dom_iff F x).1 hx
     unfold prodEnergy
@@ -3439,15 +2372,15 @@ private theorem prodEnergy_ge_neg_Lprod (F : WeightedFamily.{u}) (x : WeightedL2
     rw [htop]; exact le_top
 
 private theorem prodEnergy_slope_origin_le (F : WeightedFamily.{u}) :
-    metricSlope (prodEnergy F) (origin F) ≤ (Lprod F : EReal) := by
-  have hdom : origin F ∈ dom (prodEnergy F) := by
-    show prodEnergy F (origin F) < ⊤
+    metricSlope (prodEnergy F) (originFam F) ≤ (Lprod F : EReal) := by
+  have hdom : originFam F ∈ dom (prodEnergy F) := by
+    show prodEnergy F (originFam F) < ⊤
     rw [prodEnergy_origin]; exact EReal.coe_lt_top 0
   rw [metricSlope, ite_eq_left hdom]
   refine max_le (EReal.coe_le_coe_iff.2 (Lprod_nonneg F)) ?_
   refine Filter.limsup_le_of_le (by isBoundedDefault) ?_
   filter_upwards [self_mem_nhdsWithin] with y hy
-  have hdpos : 0 < dist (origin F) y :=
+  have hdpos : 0 < dist (originFam F) y :=
     dist_pos.2 (Ne.symm (Set.mem_compl_singleton_iff.1 hy))
   rw [slopeQuotient, ite_eq_right hdpos.ne', prodEnergy_origin]
   by_cases hyd : y ∈ dom (prodEnergy F)
@@ -3544,13 +2477,13 @@ private theorem coordShiftE_lsc (F : WeightedFamily.{u}) (i : ℕ) :
 the continuous correction `linSum F`. -/
 private theorem prodEnergy_lsc (F : WeightedFamily.{u}) :
     LowerSemicontinuous (prodEnergy F) := by
-  let S : ℕ → WeightedL2 F → EReal := fun M x =>
+  let S : ℕ → WeightedL2Fam F → EReal := fun M x =>
     ∑ i ∈ Finset.range M, ((F.w i : ℝ) : EReal) * coordShiftE F i (x.val i)
-  have hterm_lsc : ∀ i, LowerSemicontinuous (fun x : WeightedL2 F =>
+  have hterm_lsc : ∀ i, LowerSemicontinuous (fun x : WeightedL2Fam F =>
       ((F.w i : ℝ) : EReal) * coordShiftE F i (x.val i)) := by
     intro i x c hc
-    have hcomp : LowerSemicontinuous (fun y : WeightedL2 F => coordShiftE F i (y.val i)) :=
-      (coordShiftE_lsc F i).comp (continuous_eval i)
+    have hcomp : LowerSemicontinuous (fun y : WeightedL2Fam F => coordShiftE F i (y.val i)) :=
+      (coordShiftE_lsc F i).comp (WeightedL2.continuous_eval i)
     induction c with
     | bot =>
       exact Filter.Eventually.of_forall fun y =>
@@ -3594,10 +2527,10 @@ private theorem prodEnergy_lsc (F : WeightedFamily.{u}) :
         ext x; simp [S, Finset.sum_range_succ]
       rw [hsucc]
       intro x c hc
-      have hnonneg1 : ∀ y : WeightedL2 F, (0 : EReal) ≤ S M y := fun y =>
+      have hnonneg1 : ∀ y : WeightedL2Fam F, (0 : EReal) ≤ S M y := fun y =>
         Finset.sum_nonneg fun i _ =>
           mul_nonneg (EReal.coe_nonneg.2 (F.hw i).le) (coordShiftE_nonneg F i (y.val i))
-      have hnonneg2 : ∀ y : WeightedL2 F,
+      have hnonneg2 : ∀ y : WeightedL2Fam F,
           (0 : EReal) ≤ ((F.w M : ℝ) : EReal) * coordShiftE F M (y.val M) :=
         fun y => mul_nonneg (EReal.coe_nonneg.2 (F.hw M).le) (coordShiftE_nonneg F M (y.val M))
       induction c with
@@ -3646,7 +2579,7 @@ private theorem prodEnergy_lsc (F : WeightedFamily.{u}) :
             rw [EReal.coe_le_coe_iff]; dsimp only [ε]; linarith
   have hsup_lsc : LowerSemicontinuous (fun x => ⨆ M : ℕ, S M x) :=
     lowerSemicontinuous_iSup hS_lsc
-  have hrepr : ∀ x : WeightedL2 F,
+  have hrepr : ∀ x : WeightedL2Fam F,
       prodEnergy F x = (⨆ M : ℕ, S M x) + ((-linSum F x : ℝ) : EReal) := by
     intro x
     by_cases hdom : ∀ i, x.val i ∈ dom (F.P i).φ
@@ -3774,7 +2707,7 @@ private theorem prodEnergy_lsc (F : WeightedFamily.{u}) :
         rw [← hy_coe, ← EReal.coe_add, EReal.coe_lt_coe_iff]
         dsimp only [ε] at hy1' hy2; linarith
 
-/-- `MSConvex (prodEnergy F) 0` on `WeightedL2 F` via coordinatewise convexity geodesics. -/
+/-- `MSConvex (prodEnergy F) 0` on `WeightedL2Fam F` via coordinatewise convexity geodesics. -/
 private theorem prodEnergy_msConvex (F : WeightedFamily.{u}) :
     MSConvex (prodEnergy F) 0 := by
   intro x hx y hy
@@ -3786,12 +2719,12 @@ private theorem prodEnergy_msConvex (F : WeightedFamily.{u}) :
       EndpointInequality (F.P i).φ 0 (γi i) :=
     fun i => Classical.choose_spec
       ((F.P i).convex (x.val i) (hx_dom.1 i) (y.val i) (hy_dom.1 i))
-  let γ : ℝ → WeightedL2 F := fun s =>
+  let γ : ℝ → WeightedL2Fam F := fun s =>
     if hs : s ∈ Icc (0 : ℝ) 1 then
       ⟨fun i => γi i s, by
         refine Summable.of_nonneg_of_le
           (fun i => mul_nonneg (F.hw i).le (sq_nonneg _)) (fun i => ?_)
-          (((dist_sq_summable x y).mul_left 2).add (x.bdd.mul_left 2))
+          (((WeightedL2.dist_sq_summable x y).mul_left 2).add (x.bdd.mul_left 2))
         have h1 := dist_triangle (γi i s) (x.val i) (F.P i).o
         have h2 := (hγi i).1.1.dist_eq s hs 0 zero_mem_unit
         rw [(hγi i).1.2.1, (hγi i).1.2.2, zero_sub, abs_neg, abs_of_nonneg hs.1] at h2
@@ -3813,7 +2746,7 @@ private theorem prodEnergy_msConvex (F : WeightedFamily.{u}) :
   refine ⟨γ, ⟨⟨fun s hs t ht => ?_⟩, hγ0, hγ1⟩, fun _ _ s hs => ?_⟩
   · rw [hγ0, hγ1]
     have hsq : dist (γ s) (γ t) ^ 2 = (|t - s| * dist x y) ^ 2 := by
-      rw [dist_sq, mul_pow, dist_sq, ← tsum_mul_left]
+      rw [WeightedL2.dist_sq, mul_pow, WeightedL2.dist_sq, ← tsum_mul_left]
       refine tsum_congr fun i => ?_
       simp only [γ, dite_eq_left hs, dite_eq_left ht]
       have h := (hγi i).1.1.dist_eq s hs t ht
@@ -3864,11 +2797,11 @@ private theorem prodEnergy_msConvex (F : WeightedFamily.{u}) :
     nlinarith
 
 /-- Coordinatewise exact minimizing-movement steps assemble into an exact step of
-`prodEnergy F` on `WeightedL2 F`. -/
+`prodEnergy F` on `WeightedL2Fam F`. -/
 private theorem prodEnergy_exists_step_of_coords (F : WeightedFamily.{u}) {τ : ℝ} (hτ : 0 < τ)
-    {x : WeightedL2 F} (hx : x ∈ dom (prodEnergy F))
+    {x : WeightedL2Fam F} (hx : x ∈ dom (prodEnergy F))
     (yi : ∀ i, (F.P i).X) (hyi : ∀ i, IsMMStep (F.P i).φ τ (x.val i) (yi i)) :
-    ∃ y : WeightedL2 F, (∀ i, y.val i = yi i) ∧ IsMMStep (prodEnergy F) τ x y := by
+    ∃ y : WeightedL2Fam F, (∀ i, y.val i = yi i) ∧ IsMMStep (prodEnergy F) τ x y := by
   have hx_dom := (prodEnergy_mem_dom_iff F x).1 hx
   have hyi_dom : ∀ i, yi i ∈ dom (F.P i).φ := fun i => (hyi i).mem_dom hτ (hx_dom.1 i)
   have hdisp_sq : ∀ i, dist (x.val i) (yi i) ^ 2 ≤
@@ -3923,7 +2856,7 @@ private theorem prodEnergy_exists_step_of_coords (F : WeightedFamily.{u}) {τ : 
         dist_nonneg (x := yi i) (y := (F.P i).o)]
     have hw := (F.hw i).le
     nlinarith
-  let y : WeightedL2 F := ⟨yi, hy_bdd⟩
+  let y : WeightedL2Fam F := ⟨yi, hy_bdd⟩
   have hy_cs : Summable (fun i => F.w i * coordShift F i (y.val i)) := by
     refine Summable.of_nonneg_of_le
       (fun i => mul_nonneg (F.hw i).le (coordShift_nonneg F i (hyi_dom i))) (fun i => ?_)
@@ -3948,16 +2881,16 @@ private theorem prodEnergy_exists_step_of_coords (F : WeightedFamily.{u}) {τ : 
       ← coe_toReal_of_mem_dom (prodEnergy_neverBot F) hz,
       ← EReal.coe_add, ← EReal.coe_add, EReal.coe_le_coe_iff,
       prodEnergy_toReal_eq_tsum F hy_dom, prodEnergy_toReal_eq_tsum F hz,
-      dist_sq x y, dist_sq x z,
+      WeightedL2.dist_sq x y, WeightedL2.dist_sq x z,
       div_eq_mul_inv, div_eq_mul_inv, ← tsum_mul_right, ← tsum_mul_right]
     have hsum_l := (prodEnergy_summable_diff F hy_dom).add
-      ((dist_sq_summable x y).mul_right (2 * τ)⁻¹)
+      ((WeightedL2.dist_sq_summable x y).mul_right (2 * τ)⁻¹)
     have hsum_r := (prodEnergy_summable_diff F hz).add
-      ((dist_sq_summable x z).mul_right (2 * τ)⁻¹)
+      ((WeightedL2.dist_sq_summable x z).mul_right (2 * τ)⁻¹)
     rw [← (prodEnergy_summable_diff F hy_dom).tsum_add
-        ((dist_sq_summable x y).mul_right (2 * τ)⁻¹),
+        ((WeightedL2.dist_sq_summable x y).mul_right (2 * τ)⁻¹),
       ← (prodEnergy_summable_diff F hz).tsum_add
-        ((dist_sq_summable x z).mul_right (2 * τ)⁻¹)]
+        ((WeightedL2.dist_sq_summable x z).mul_right (2 * τ)⁻¹)]
     refine hsum_l.tsum_le_tsum (fun i => ?_) hsum_r
     have hstep := hyi i (z.val i)
     unfold mmFunctional at hstep
@@ -3977,9 +2910,9 @@ private theorem prodEnergy_exists_step_of_coords (F : WeightedFamily.{u}) {τ : 
       unfold prodEnergy; rw [ite_eq_right (mt (prodEnergy_mem_dom_iff F z).2 hz)]
     unfold mmFunctional; rw [htop, EReal.top_add_coe]; exact le_top
 
-/-- Coordinatewise `EVI₀` flow on `WeightedL2 F`. -/
+/-- Coordinatewise `EVI₀` flow on `WeightedL2Fam F`. -/
 private theorem prodEnergy_exists_eviFlow (F : WeightedFamily.{u}) :
-    ∃ S : ℝ → WeightedL2 F → WeightedL2 F,
+    ∃ S : ℝ → WeightedL2Fam F → WeightedL2Fam F,
       IsEVIFlow (prodEnergy F) 0 (dom (prodEnergy F)) S ∧
       ∀ t : ℝ, 0 ≤ t → ∀ x ∈ dom (prodEnergy F), ∀ i : ℕ,
         (S t x).val i = (F.P i).S t (x.val i) := by
@@ -4017,15 +2950,15 @@ private theorem prodEnergy_exists_eviFlow (F : WeightedFamily.{u}) :
         dist_nonneg (x := (F.P i).S t (x.val i)) (y := (F.P i).o)]
     have hw := (F.hw i).le
     nlinarith
-  let S : ℝ → WeightedL2 F → WeightedL2 F := fun t x =>
+  let S : ℝ → WeightedL2Fam F → WeightedL2Fam F := fun t x =>
     if h : 0 ≤ t ∧ x ∈ dom (prodEnergy F) then
       ⟨fun i => (F.P i).S t (x.val i), hpush_bdd t h.1 x h.2⟩
     else x
-  have hS_val : ∀ {t : ℝ}, 0 ≤ t → ∀ {x : WeightedL2 F}, x ∈ dom (prodEnergy F) →
+  have hS_val : ∀ {t : ℝ}, 0 ≤ t → ∀ {x : WeightedL2Fam F}, x ∈ dom (prodEnergy F) →
       ∀ i, (S t x).val i = (F.P i).S t (x.val i) := by
     intro t ht x hx i
     simp only [S, dite_eq_left (⟨ht, hx⟩ : 0 ≤ t ∧ x ∈ dom (prodEnergy F))]
-  have hcoordShift_flow : ∀ {t : ℝ}, 0 ≤ t → ∀ {x : WeightedL2 F}, x ∈ dom (prodEnergy F) →
+  have hcoordShift_flow : ∀ {t : ℝ}, 0 ≤ t → ∀ {x : WeightedL2Fam F}, x ∈ dom (prodEnergy F) →
       ∀ i, coordShift F i ((F.P i).S t (x.val i)) ≤
         coordShift F i (x.val i) + t * (F.P i).L ^ 2 := by
     intro t ht x hx i
@@ -4070,9 +3003,9 @@ private theorem prodEnergy_exists_eviFlow (F : WeightedFamily.{u}) :
     have hx_dom := (prodEnergy_mem_dom_iff F x).1 hx
     have hy_dom := (prodEnergy_mem_dom_iff F y).1 hy
     have hsq : dist (S t x) (S t y) ^ 2 ≤ dist x y ^ 2 := by
-      rw [dist_sq, dist_sq]
-      refine (dist_sq_summable (S t x) (S t y)).tsum_le_tsum (fun i => ?_)
-        (dist_sq_summable x y)
+      rw [WeightedL2.dist_sq, WeightedL2.dist_sq]
+      refine (WeightedL2.dist_sq_summable (S t x) (S t y)).tsum_le_tsum (fun i => ?_)
+        (WeightedL2.dist_sq_summable x y)
       rw [hS_val ht hx i, hS_val ht hy i]
       have hc := evi_flow_contraction (F.P i).flow (hx_dom.1 i) (hy_dom.1 i) ht
       simp only [neg_zero, zero_mul, Real.exp_zero, one_mul] at hc
@@ -4125,14 +3058,14 @@ private theorem prodEnergy_exists_eviFlow (F : WeightedFamily.{u}) :
     filter_upwards [Ioo_mem_nhdsGT one_pos,
       hfin_tend.eventually (Iio_mem_nhds (half_pos (pow_pos hε 2)))] with t ht hfin
     have hsq : dist (S t x) x ^ 2 < ε ^ 2 := by
-      rw [dist_sq, ← (dist_sq_summable (S t x) x).sum_add_tsum_nat_add N]
+      rw [WeightedL2.dist_sq, ← (WeightedL2.dist_sq_summable (S t x) x).sum_add_tsum_nat_add N]
       have hpref : ∑ i ∈ Finset.range N, F.w i * dist ((S t x).val i) (x.val i) ^ 2 <
           ε ^ 2 / 2 := by
         convert hfin using 1
         refine Finset.sum_congr rfl fun i _ => by rw [hS_val ht.1.le hx i]
       have ht_le : (∑' k : ℕ, F.w (k + N) * dist ((S t x).val (k + N)) (x.val (k + N)) ^ 2) ≤
           ∑' k : ℕ, Mmaj (k + N) :=
-        ((dist_sq_summable (S t x) x).comp_injective (add_left_injective N)).tsum_le_tsum
+        ((WeightedL2.dist_sq_summable (S t x) x).comp_injective (add_left_injective N)).tsum_le_tsum
           (fun k => hMmaj_bound t ht (k + N))
           (hMmaj_sum.comp_injective (add_left_injective N))
       linarith
@@ -4324,11 +3257,11 @@ private theorem prodEnergy_exists_eviFlow (F : WeightedFamily.{u}) :
     have hSt_tend : Tendsto
         (fun M => ∑ i ∈ Finset.range M, F.w i * dist ((S t x).val i) (w.val i) ^ 2)
         atTop (𝓝 (dist (S t x) w ^ 2)) := by
-      rw [dist_sq]; exact (dist_sq_summable (S t x) w).hasSum.tendsto_sum_nat
+      rw [WeightedL2.dist_sq]; exact (WeightedL2.dist_sq_summable (S t x) w).hasSum.tendsto_sum_nat
     have hSs_tend : Tendsto
         (fun M => ∑ i ∈ Finset.range M, F.w i * dist ((S s x).val i) (w.val i) ^ 2)
         atTop (𝓝 (dist (S s x) w ^ 2)) := by
-      rw [dist_sq]; exact (dist_sq_summable (S s x) w).hasSum.tendsto_sum_nat
+      rw [WeightedL2.dist_sq]; exact (WeightedL2.dist_sq_summable (S s x) w).hasSum.tendsto_sum_nat
     have hw_tend : Tendsto
         (fun M => ∑ i ∈ Finset.range M,
           F.w i * (((F.P i).φ (w.val i)).toReal - ((F.P i).φ (F.P i).o).toReal))
@@ -4340,36 +3273,36 @@ private theorem prodEnergy_exists_eviFlow (F : WeightedFamily.{u}) :
     have hrhs_tend := hw_tend.const_mul (t - s)
     exact le_of_tendsto_of_tendsto hlhs_tend hrhs_tend (Filter.Eventually.of_forall hfin_evi)
 
-end WeightedL2
+end WeightedL2Prod
 
-/-- Assemble a `WeightedFamily` into a `CBB0ProblemWithFlow` on `WeightedL2 F`. -/
+/-- Assemble a `WeightedFamily` into a `CBB0ProblemWithFlow` on `WeightedL2Fam F`. -/
 private noncomputable def WeightedFamily.toProblem (F : WeightedFamily.{u}) :
     CBB0ProblemWithFlow.{u} where
-  X := WeightedL2 F
+  X := WeightedL2Fam F
   metric := inferInstance
   complete := inferInstance
   geodesic := inferInstance
-  cbb0 := WeightedL2.cbb0
-  φ := WeightedL2.prodEnergy F
+  cbb0 := WeightedL2.cbb0 (fun i => (F.P i).cbb0)
+  φ := WeightedL2Prod.prodEnergy F
   properLSC :=
-    ⟨WeightedL2.prodEnergy_neverBot F,
-     ⟨WeightedL2.origin F, by
-       show WeightedL2.prodEnergy F (WeightedL2.origin F) < ⊤
-       rw [WeightedL2.prodEnergy_origin]; exact EReal.coe_lt_top 0⟩,
-     WeightedL2.prodEnergy_lsc F⟩
-  convex := WeightedL2.prodEnergy_msConvex F
-  o := WeightedL2.origin F
+    ⟨WeightedL2Prod.prodEnergy_neverBot F,
+     ⟨WeightedL2Prod.originFam F, by
+       show WeightedL2Prod.prodEnergy F (WeightedL2Prod.originFam F) < ⊤
+       rw [WeightedL2Prod.prodEnergy_origin]; exact EReal.coe_lt_top 0⟩,
+     WeightedL2Prod.prodEnergy_lsc F⟩
+  convex := WeightedL2Prod.prodEnergy_msConvex F
+  o := WeightedL2Prod.originFam F
   o_mem := by
-    show WeightedL2.prodEnergy F (WeightedL2.origin F) < ⊤
-    rw [WeightedL2.prodEnergy_origin]; exact EReal.coe_lt_top 0
-  slope_fin := lt_of_le_of_lt (WeightedL2.prodEnergy_slope_origin_le F)
-    (EReal.coe_lt_top (WeightedL2.Lprod F))
-  S := Classical.choose (WeightedL2.prodEnergy_exists_eviFlow F)
-  flow := (Classical.choose_spec (WeightedL2.prodEnergy_exists_eviFlow F)).1
+    show WeightedL2Prod.prodEnergy F (WeightedL2Prod.originFam F) < ⊤
+    rw [WeightedL2Prod.prodEnergy_origin]; exact EReal.coe_lt_top 0
+  slope_fin := lt_of_le_of_lt (WeightedL2Prod.prodEnergy_slope_origin_le F)
+    (EReal.coe_lt_top (WeightedL2Prod.Lprod F))
+  S := Classical.choose (WeightedL2Prod.prodEnergy_exists_eviFlow F)
+  flow := (Classical.choose_spec (WeightedL2Prod.prodEnergy_exists_eviFlow F)).1
 
 end WeightedL2Prod
 
-/-! ## Section 5: `(iii) ⇒ (ii)`, full Proposition `p:rate-unit`, and `[0, 1]` interpolation -/
+/-! ### Section 4: `(iii) ⇒ (ii)`, full Proposition `p:rate-unit`, and `[0, 1]` interpolation -/
 
 section MainEquivalence
 
@@ -4415,29 +3348,29 @@ private theorem extendScheme_isMMScheme {Y : Type*} [MetricSpace Y] {ψ : Y → 
     exact hnext _ (hmem k)
 
 /-- Assemble coordinatewise infinite exact schemes `W i` (starting at `(F.P i).o`) into an
-infinite exact scheme on `WeightedL2 F` starting at `WeightedL2.origin F`. -/
+infinite exact scheme on `WeightedL2Fam F` starting at `WeightedL2Prod.originFam F`. -/
 private theorem weightedL2_exists_scheme_of_coords (F : WeightedFamily.{u}) {τ : ℝ} (hτ : 0 < τ)
     (W : ∀ i : ℕ, ℕ → (F.P i).X) (hW : ∀ i, IsMMScheme (F.P i).φ τ (W i))
     (hW0 : ∀ i, W i 0 = (F.P i).o) :
-    ∃ U : ℕ → WeightedL2 F,
-      U 0 = WeightedL2.origin F ∧
-      IsMMScheme (WeightedL2.prodEnergy F) τ U ∧
+    ∃ U : ℕ → WeightedL2Fam F,
+      U 0 = WeightedL2Prod.originFam F ∧
+      IsMMScheme (WeightedL2Prod.prodEnergy F) τ U ∧
       ∀ n i, (U n).val i = W i n := by
-  let State (n : ℕ) := { x : WeightedL2 F //
-    x ∈ dom (WeightedL2.prodEnergy F) ∧ ∀ i, x.val i = W i n }
+  let State (n : ℕ) := { x : WeightedL2Fam F //
+    x ∈ dom (WeightedL2Prod.prodEnergy F) ∧ ∀ i, x.val i = W i n }
   have hstep_state : ∀ n (s : State n),
-      ∃ s' : State (n + 1), IsMMStep (WeightedL2.prodEnergy F) τ s.1 s'.1 := by
+      ∃ s' : State (n + 1), IsMMStep (WeightedL2Prod.prodEnergy F) τ s.1 s'.1 := by
     intro n s
     have hcoords : ∀ i, IsMMStep (F.P i).φ τ (s.1.val i) (W i (n + 1)) := fun i => by
       rw [s.2.2 i]; exact (hW i).step n
     obtain ⟨y, hy_val, hy_step⟩ :=
-      WeightedL2.prodEnergy_exists_step_of_coords F hτ s.2.1 (fun i => W i (n + 1)) hcoords
+      WeightedL2Prod.prodEnergy_exists_step_of_coords F hτ s.2.1 (fun i => W i (n + 1)) hcoords
     exact ⟨⟨y, hy_step.mem_dom hτ s.2.1, hy_val⟩, hy_step⟩
-  have h0_dom : WeightedL2.origin F ∈ dom (WeightedL2.prodEnergy F) := by
-    show WeightedL2.prodEnergy F (WeightedL2.origin F) < ⊤
-    rw [WeightedL2.prodEnergy_origin]; exact EReal.coe_lt_top 0
+  have h0_dom : WeightedL2Prod.originFam F ∈ dom (WeightedL2Prod.prodEnergy F) := by
+    show WeightedL2Prod.prodEnergy F (WeightedL2Prod.originFam F) < ⊤
+    rw [WeightedL2Prod.prodEnergy_origin]; exact EReal.coe_lt_top 0
   let seq : (n : ℕ) → State n :=
-    Nat.rec ⟨WeightedL2.origin F, h0_dom, fun i => (hW0 i).symm⟩
+    Nat.rec ⟨WeightedL2Prod.originFam F, h0_dom, fun i => (hW0 i).symm⟩
       (fun n s => Classical.choose (hstep_state n s))
   refine ⟨fun n => (seq n).1, rfl, ⟨h0_dom, fun n => ?_⟩, fun n i => (seq n).2.2 i⟩
   exact Classical.choose_spec (hstep_state n (seq n))
@@ -4652,7 +3585,7 @@ theorem rateUnit_III_imp_II : RateUnitCondIII.{u} → RateUnitCondII.{u} := by
   have hU_j : (Uprod (N j)).val j = Vj (N j) := by
     rw [hUprodval (N j) j]; simp [Wcoord]
   have hS_j : (Qprod.S 1 Qprod.o).val j = (Q j).S 1 (Q j).o :=
-    (Classical.choose_spec (WeightedL2.prodEnergy_exists_eviFlow F)).2 1 zero_le_one
+    (Classical.choose_spec (WeightedL2Prod.prodEnergy_exists_eviFlow F)).2 1 zero_le_one
       Qprod.o Qprod.o_mem j
   rw [hU_j, hS_j] at hcoord_le
   have hsqrt_w : Real.sqrt (F.w j) = (1 / 2 : ℝ) ^ (j + 1) := by
@@ -4683,7 +3616,7 @@ theorem p_rate_unit_withFlow :
   ⟨rateUnit_I_iff_II,
     ⟨fun hII => rateUnit_I_imp_III (rateUnit_I_iff_II.2 hII), rateUnit_III_imp_II⟩⟩
 
-/-! ### Unbundled statement relative to `CBB0FlowExistence` (Muratori–Savaré I, Theorem 3.15) -/
+/-! ### Unbundled rate conditions for supplied flows -/
 
 /-- Unbundled condition (i) of Proposition `p:rate-unit` (quantifying over `CBB0Problem` and its
 `EVI₀` flow on `closure (dom φ)`). -/
@@ -4722,18 +3655,6 @@ def RateUnitUnbundledIII : Prop :=
         ∀ (U : ℕ → P.X), IsMMScheme P.φ τ U → U 0 = P.o →
           ∀ n : ℕ, (n : ℝ) * τ ≤ 1 → dist (U n) (S ((n : ℝ) * τ) P.o) ≤ C * τ
 
-private lemma eviFlow_eq_at_origin {X : Type*} [MetricSpace X] {φ : X → EReal}
-    {D₁ D₂ : Set X} {S₁ S₂ : ℝ → X → X}
-    (hS₁ : IsEVIFlow φ 0 D₁ S₁) (hS₂ : IsEVIFlow φ 0 D₂ S₂)
-    {o : X} (ho₁ : o ∈ D₁) (ho₂ : o ∈ D₂) {t : ℝ} (ht : 0 ≤ t) :
-    S₁ t o = S₂ t o := by
-  rcases ht.eq_or_lt with rfl | htpos
-  · rw [hS₁.map_zero o ho₁, hS₂.map_zero o ho₂]
-  · have hc := evi_contraction_of_startsAt (hS₁.solution o ho₁) (hS₂.solution o ho₂)
-      (hS₁.startsAt o ho₁) (hS₂.startsAt o ho₂) htpos
-    simp only [neg_zero, zero_mul, Real.exp_zero, one_mul, dist_self] at hc
-    exact dist_eq_zero.1 (le_antisymm hc dist_nonneg)
-
 private def CBB0ProblemWithFlow.toUnbundled (P : CBB0ProblemWithFlow.{u}) : CBB0Problem.{u} :=
   ⟨P.X, P.metric, P.complete, P.geodesic, P.cbb0, P.φ, P.properLSC, P.convex,
     P.o, P.o_mem, P.slope_fin⟩
@@ -4743,20 +3664,46 @@ private def CBB0Problem.withFlow (P : CBB0Problem.{u}) {S : ℝ → P.X → P.X}
   ⟨P.X, P.metric, P.complete, P.geodesic, P.cbb0, P.φ, P.properLSC, P.convex,
     P.o, P.o_mem, P.slope_fin, S, isEVIFlow_restrict_dom hS subset_closure⟩
 
-/-- **Proposition `p:rate-unit` (unbundled paper form, conditional on `CBB0FlowExistence`)**:
-given `EVI₀`-flow existence on complete geodesic `CBB(0)` spaces (Muratori–Savaré I,
-Theorem 3.15), the unbundled conditions (i), (ii), and (iii) are equivalent. -/
-theorem p_rate_unit (hflow : CBB0FlowExistence.{u}) :
+/-- Extend the `dom φ` flow of a `CBB0ProblemWithFlow` to `closure (dom φ)` via `ms_cor_3_8`,
+preserving the trajectory from `P.o` at every nonnegative time by EVI uniqueness. -/
+private theorem extendFlow (P : CBB0ProblemWithFlow.{u}) :
+    ∃ S : ℝ → P.X → P.X, IsEVIFlow P.φ 0 (closure (dom P.φ)) S ∧
+      ∀ t : ℝ, 0 ≤ t → P.S t P.o = S t P.o := by
+  have completeSublevel (c : ℝ) : IsComplete (sublevel P.φ c) :=
+    (P.properLSC.lsc.isClosed_preimage (c : EReal)).isComplete
+  have trajectories (x : P.X) (hx : x ∈ dom P.φ) :
+      ∃ v : ℝ → P.X, IsEVISolution P.φ 0 v ∧ StartsAt v x :=
+    ⟨_, P.flow.solution x hx, P.flow.startsAt x hx⟩
+  obtain ⟨S, hS⟩ := ms_cor_3_8 P.properLSC.neverBot completeSublevel trajectories
+  change IsEVIFlow P.φ 0 (closure (trajSet P.φ 0 (dom P.φ))) S at hS
+  have hset : trajSet P.φ 0 (dom P.φ) = dom P.φ := by
+    apply Subset.antisymm
+    · rintro y (hy | ⟨_, _, v, hv, _, t, ht, rfl⟩)
+      · exact hy
+      · exact hv.mem_dom t ht
+    · exact subset_union_left
+  rw [hset] at hS
+  refine ⟨S, hS, fun t ht => ?_⟩
+  have ho : P.o ∈ closure (dom P.φ) := subset_closure P.o_mem
+  rcases ht.eq_or_lt with rfl | htpos
+  · rw [P.flow.map_zero P.o P.o_mem, hS.map_zero P.o ho]
+  · exact evi_unique (P.flow.solution P.o P.o_mem) (hS.solution P.o ho)
+      (P.flow.startsAt P.o P.o_mem) (hS.startsAt P.o ho) htpos
+
+/-- **Proposition `p:rate-unit` (unbundled supplied-flow form, unconditional)**: the three
+unbundled predicates on `CBB0Problem` with a supplied `EVI₀` flow on `closure (dom φ)` are
+equivalent. Every bare `CBB0Problem` admits such a flow by Muratori–Savaré I, Theorem 3.15
+(recorded in `CBB0FlowExistence`), which identifies these predicates with the paper's
+bare-problem statement. -/
+theorem p_rate_unit :
     (RateUnitUnbundledI.{u} ↔ RateUnitUnbundledII.{u}) ∧
     (RateUnitUnbundledII.{u} ↔ RateUnitUnbundledIII.{u}) := by
   have hI : RateUnitUnbundledI.{u} ↔ RateUnitCondI.{u} := by
     constructor
     · rintro ⟨C, hC, hU⟩
       refine ⟨C, hC, fun P τ hτ N U hsch h0 => ?_⟩
-      obtain ⟨S', hS'⟩ := hflow P.toUnbundled
-      have heq := eviFlow_eq_at_origin P.flow hS' P.o_mem (subset_closure P.o_mem)
-        (mul_nonneg (Nat.cast_nonneg N) hτ.le)
-      rw [heq]
+      obtain ⟨S', hS', hagree⟩ := extendFlow P
+      rw [hagree _ (mul_nonneg (Nat.cast_nonneg N) hτ.le)]
       exact hU P.toUnbundled S' hS' τ hτ N U hsch h0
     · rintro ⟨C, hC, hW⟩
       exact ⟨C, hC, fun P S hS τ hτ N U hsch h0 => hW (P.withFlow hS) τ hτ N U hsch h0⟩
@@ -4764,22 +3711,18 @@ theorem p_rate_unit (hflow : CBB0FlowExistence.{u}) :
     constructor
     · rintro ⟨C, hC, hU⟩
       refine ⟨C, hC, fun P hL N U hsch h0 => ?_⟩
-      obtain ⟨S', hS'⟩ := hflow P.toUnbundled
-      have heq := eviFlow_eq_at_origin P.flow hS' P.o_mem (subset_closure P.o_mem)
-        (Nat.cast_nonneg N)
-      rw [heq]
+      obtain ⟨S', hS', hagree⟩ := extendFlow P
+      rw [hagree _ (Nat.cast_nonneg N)]
       exact hU P.toUnbundled S' hS' hL N U hsch h0
     · rintro ⟨C, hC, hW⟩
       exact ⟨C, hC, fun P S hS hL N U hsch h0 => hW (P.withFlow hS) hL N U hsch h0⟩
   have hIII : RateUnitUnbundledIII.{u} ↔ RateUnitCondIII.{u} := by
     constructor
     · intro hU P hex
-      obtain ⟨S', hS'⟩ := hflow P.toUnbundled
+      obtain ⟨S', hS', hagree⟩ := extendFlow P
       obtain ⟨C, hC, τ₁, hτ₁, hbd⟩ := hU P.toUnbundled S' hS' hex
       refine ⟨C, hC, τ₁, hτ₁, fun τ hτ hτ1 U hsch h0 n hn => ?_⟩
-      have heq := eviFlow_eq_at_origin P.flow hS' P.o_mem (subset_closure P.o_mem)
-        (mul_nonneg (Nat.cast_nonneg n) hτ.le)
-      rw [heq]
+      rw [hagree _ (mul_nonneg (Nat.cast_nonneg n) hτ.le)]
       exact hbd τ hτ hτ1 U hsch h0 n hn
     · intro hW P S hS hex
       exact hW (P.withFlow hS) hex

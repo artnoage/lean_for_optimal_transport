@@ -5,8 +5,8 @@ module
    Section `s:rates`).
    Written by antigravity (Google) under the direction of Vaios Laschos. -/
 
-public import CurvatureSign.Flows.LocalUpTo
-public import CurvatureSign.Flows.Endpoint
+public import MetricFlows.LocalUpTo
+public import MetricFlows.Endpoint
 
 /-!
 # Split-weighted Lyapunov bound (Proposition `p:rate-M`)
@@ -14,9 +14,9 @@ public import CurvatureSign.Flows.Endpoint
 Paper: Section `s:rates`, Proposition `p:rate-M`.
 
 For an exact minimizing movement `U 0, …, U (N₀ + 1)` (`N₀ = ⌈T / τ⌉`) with chosen backward and
-forward geodesics `back`, `fwd` and an `EVI_λ` flow `u` starting at `U 0`, if a weight function
-`χ : X → [0, 1]` with nondecreasing modulus `ω_χ` satisfies the split-weighted comparison with
-cubic excess constant `K₀ ≥ 0`, then
+forward curves `back`, `fwd` (not necessarily geodesics) and an `EVI_λ` flow `u` starting at `U 0`,
+if a weight function `χ : X → [0, 1]` with nondecreasing modulus `ω_χ` satisfies the split-weighted
+comparison with cubic excess constant `K₀ ≥ 0`, then
 `sup_{t ∈ [0, T]} dist (pcInterp τ U t) (u t) ≤ C₁ τ + C₂ ω_χ(M τ) + C₃ ∑_{n=1}^{N₀} χ(U n) Δ_n`,
 with `Δ_n = √(DeltaSq (back n) (fwd n))` and explicit constants `C₁, C₂, C₃` depending only on
 `T, λ, |∂φ|(U 0), K₀`, where `M = exp(2 ℓ (T + 2)) |∂φ|(U 0)`, `ℓ = max(-λ, 0)`.
@@ -40,7 +40,7 @@ namespace CurvatureSign
 
 open Set Filter Topology MeasureTheory
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 

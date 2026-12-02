@@ -4,7 +4,7 @@ module
    node.
    Written by claude (Anthropic) under the direction of Vaios Laschos. -/
 
-public import CurvatureSign.Flows.DiscreteEVI
+public import MetricFlows.DiscreteEVI
 public import EVIPaper.Found.G.Geometry
 
 /-!
@@ -12,7 +12,7 @@ public import EVIPaper.Found.G.Geometry
 
 Paper: Definition `d:split`, Lemma `l:identity`, Propositions `p:cat` and `p:sc`.
 
-Throughout, `X` is a pseudometric space and `F_v(y) = Fsq v y = ½ d²(y, v)` (`Flows.Fsq`) is
+Throughout, `X` is a pseudometric space and `F_v(y) = Fsq v y = ½ d²(y, v)` (`MetricFlows.Fsq`) is
 the squared distance to the observer `v`. A *split* is given by its forward part
 `A x y v = A_x(y, v)`. The backward part is determined by `A_x + B_x = F_v`, that is,
 `B_x(y, v) = Fsq v y - A x y v` (`backPart`). Geodesics, the up-product `⟨ξ,η⟩_up` (`upProd`),
@@ -39,7 +39,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [PseudoMetricSpace X]
 

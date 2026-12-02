@@ -29,6 +29,8 @@ Throughout, `X` is a pseudometric space and geodesics are constant-speed minimiz
 * `t_odc_spaces_inner` — Theorem `t:odc-spaces` (ii): every real inner product space satisfies `ODC`.
 * `t_odc_spaces_prod` — Theorem `t:odc-spaces` (iii): the squared metric product of two `ODC`
   spaces satisfies `ODC`.
+
+Note: Theorem `t:odc-spaces` (i) (metric trees) is not formalised in this module.
 -/
 
 @[expose] public section

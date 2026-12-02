@@ -5,7 +5,7 @@ module
    sharpness family on ℝ × ℝ (Section `s:rates`, Lemma `l:rate-length` (ii)).
    Written by antigravity (Google) under the direction of Vaios Laschos. -/
 
-public import CurvatureSign.Flows.Endpoint
+public import MetricFlows.Endpoint
 
 /-!
 # Transverse length budget in a square-sum product
@@ -38,7 +38,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 /-! ### Section 1: Internal Euler standing bundle and algebraic helpers -/
 

@@ -5,7 +5,7 @@ module
    Written by claude (Anthropic) under the direction of Vaios Laschos. -/
 
 public import CurvatureSign.Metric.Split
-public import CurvatureSign.Flows.Endpoint
+public import MetricFlows.Endpoint
 
 /-!
 # From the split comparison to the discrete EVI
@@ -36,7 +36,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 

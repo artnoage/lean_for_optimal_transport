@@ -150,15 +150,9 @@ General material that more than one project uses is kept in libraries of its own
 `CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
 sign: the squared distance is controlled by a comparison that is split between consecutive
 nodes of the minimizing movement scheme. No paper is
-available yet; the library is added as it is refereed. At present it has 27 modules and about
-18,900 lines, with no `sorry` and no axioms beyond the three standard ones.
+available yet; the library is added as it is refereed. At present it has 18 modules and about
+13,800 lines, with no `sorry` and no axioms beyond the three standard ones.
 
-- `CurvatureSign/Flows/`: general statements, independent of the project (being replaced by
-  the shared library `MetricFlows`, which contains the same theorems). A discrete EVI with
-  errors gives a two-grid Cauchy estimate and an EVI flow in the limit; EVI flows that exist
-  locally, or for short times, can be glued. The scheme estimates are proved under the endpoint convexity of
-  Muratori and Savaré, which is weaker than the convexity along whole geodesics used in
-  `EVIPaper`.
 - `CurvatureSign/Metric/`: the split conditions, generation of an EVI flow on one patch and the
   main theorem: local splits and solvability of the scheme for small steps give a unique
   EVI flow, with the rate of the scheme.
@@ -166,7 +160,8 @@ available yet; the library is added as it is refereed. At present it has 27 modu
   curve-adapted comparison with its generation theorem, rates for the scheme, and a quadratic growth estimate for the Hellinger–Kantorovich
   distance.
 
-It imports `EVIPaper`. Build it with `lake build CurvatureSign`.
+Its general parts have moved to the shared libraries `MetricFlows` and `MetricGeometry` above.
+It imports them and `EVIPaper`. Build it with `lake build CurvatureSign`.
 
 ## Using it
 

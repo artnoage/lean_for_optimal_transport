@@ -36,7 +36,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows (Fsq)
+open MetricFlows (Fsq)
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -75,11 +75,11 @@ private theorem coe_le_ereal_of_forall_pos {z : EReal} {A : ℝ}
 noncomputable def metricInitialDescent (a : X) (σ : ℝ → X) : EReal :=
   Filter.liminf (fun s : ℝ => (((Fsq a (σ 0) - Fsq a (σ s)) / s : ℝ) : EReal)) (𝓝[>] (0 : ℝ))
 
-/-- **Lemma `l:descent`**: if `x = σ 0` minimizes `φ + τ⁻¹ F_a` over a set `S` containing the
-curve `σ : [0, 1] → X` from `x` to `v ∈ dom φ`, and `φ` satisfies the `λ`-convexity inequality
-along `σ` with weight `c`, then `p_a(σ) ≤ τ (φ(v) - φ(x) - (λ/2) c²)`. -/
+/-- **Lemma `l:descent`**: if `x = σ 0 ∈ dom φ` minimizes `φ + τ⁻¹ F_a` over a set `S` containing
+the curve `σ : [0, 1] → X`, and `φ` satisfies the `λ`-convexity inequality along `σ` against
+`(φ v).toReal` with weight `c`, then `p_a(σ) ≤ τ ((φ v).toReal - (φ x).toReal - (λ/2) c²)`. -/
 theorem l_descent {φ : X → EReal} (hbot : NeverBot φ) {τ lam c : ℝ} (hτ : 0 < τ)
-    {S : Set X} {a x v : X} (hx : x ∈ dom φ) (_hv : v ∈ dom φ)
+    {S : Set X} {a x v : X} (hx : x ∈ dom φ)
     {σ : ℝ → X} (hσ0 : σ 0 = x) (hσS : ∀ s ∈ Icc (0 : ℝ) 1, σ s ∈ S)
     (hmin : ∀ y ∈ S, mmFunctional φ τ a x ≤ mmFunctional φ τ a y)
     (hconv : ∀ s ∈ Icc (0 : ℝ) 1,

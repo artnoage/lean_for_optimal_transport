@@ -5,7 +5,7 @@ module
    (Section `s:rates`, Lemma `l:rate-length` (i)).
    Written by antigravity (Google) under the direction of Vaios Laschos. -/
 
-public import CurvatureSign.Flows.Endpoint
+public import MetricFlows.Endpoint
 
 /-!
 # Local length budget in a ball
@@ -14,8 +14,9 @@ Paper: Section `s:rates`, Lemma `l:rate-length` (i).
 
 On any metric space with a proper, `(-ℓ)`-convex functional `φ` (in the endpoint sense `MSConvex`)
 and an exact minimizing movement `U 0, …, U N` with `0 < τ`, `ℓ τ ≤ 1 / 2`, `N τ ≤ T`, and finite
-initial slope `L = |∂φ|(U 0)` (with no `τ ≤ 1` restriction), the total step length spent inside any
-ball of radius `R > 0` around any center `m` is bounded by
+initial slope `L = |∂φ|(U 0)` (with no `τ ≤ 1` restriction), the sum of step lengths
+`dist (U (n - 1)) (U n)` over all steps `1 ≤ n ≤ N` whose arrival endpoint `U n` lies in any ball
+of radius `R > 0` around any center `m` is bounded by
 `4 e^{2ℓT} L τ + (e^{2ℓT} + 8ℓT) R + 8 e^{2ℓT} R ⌈max(0, log₂(L T / R))⌉`.
 No curvature, dimension, or compactness assumption is needed.
 
@@ -34,7 +35,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 

@@ -5,7 +5,7 @@ module
    Written by claude (Anthropic) under the direction of Vaios Laschos. -/
 
 public import CurvatureSign.Metric.Patch
-public import CurvatureSign.Flows.Local
+public import MetricFlows.Local
 
 /-!
 # Locality and the two-sided node comparison theorem
@@ -15,14 +15,15 @@ Paper: Proposition `p:local` and Theorem `t:main`.
 Let `X` be complete and geodesic, and `φ` lower semicontinuous and `λ`-convex in the sense of
 `MSConvex` (the endpoint inequality along one geodesic between any two points of `dom φ`).
 Suppose every point of `dom φ` lies in the interior of a closed, bounded, strongly convex set `K`
-on which (S)+(M) hold and on which `φ|_K` has small-step solvability. Then `φ` generates a
-unique `EVI_λ` flow on `closure (dom φ)`.
+on which (S)+(M) hold and on which `φ|_K` has small-step solvability. Then `φ` generates an
+`EVI_λ` flow on `closure (dom φ)`, and every `EVI_λ` solution from a point of `closure (dom φ)`
+agrees with its trajectory at all times `t > 0`.
 
 `φ|_K` is `restrictTop φ K`. A set is *strongly convex* if it contains every geodesic between
 its points (`StronglyConvexSet`). The proof applies Theorem `t:patch` (`t_patch`) on each `K`
 and then Proposition `p:local` (`p_local`).
 
-* `p_local`: Proposition `p:local`, the locality theorem `Flows.evi_flow_of_local`.
+* `p_local`: Proposition `p:local`, the locality theorem `MetricFlows.evi_flow_of_local`.
 * `StronglyConvexSet K`: every geodesic with endpoints in `K` stays in `K`.
 * `msConvex_restrictTop`: `MSConvex` passes to `φ|_K` when `K` is strongly convex.
 * `t_main`: Theorem `t:main`.
@@ -34,7 +35,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 

@@ -5,8 +5,8 @@ module
    Written by claude (Anthropic) under the direction of Vaios Laschos. -/
 
 public import CurvatureSign.Metric.PatchErrors
-public import CurvatureSign.Flows.TwoGrid
-public import CurvatureSign.Flows.Limit
+public import MetricFlows.TwoGrid
+public import MetricFlows.Limit
 
 /-!
 # Generation on one patch: the estimates
@@ -33,7 +33,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 

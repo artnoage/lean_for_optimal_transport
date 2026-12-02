@@ -28,7 +28,7 @@ namespace CurvatureSign
 
 open Filter Topology Finset
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows
+open MetricFlows
 
 variable {X : Type*} [MetricSpace X]
 

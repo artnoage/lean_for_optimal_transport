@@ -4,7 +4,7 @@ module
    of exact minimizing movements after flow generation.
    Written by codex (OpenAI) under the direction of Vaios Laschos. -/
 
-public import CurvatureSign.Flows.Limit
+public import MetricFlows.Limit
 
 /-!
 # Convergence of exact schemes after generation of the EVI flow
@@ -23,7 +23,7 @@ applies on the closure of the domain.
 namespace CurvatureSign
 
 open Set Filter Topology EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows (pcInterp ceil_div_mul_lt)
+open MetricFlows (pcInterp ceil_div_mul_lt)
 
 variable {X : Type*} [MetricSpace X]
 

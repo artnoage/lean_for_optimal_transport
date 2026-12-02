@@ -27,7 +27,7 @@ At every node `1 ≤ n < N` and every observer `v ∈ dom ψ ∩ K`:
 * `curve_node_ineq` — the unsigned (`ℓ / 2`) node inequality.
 * `curve_sum_ineq` — the summed inequality over `1 ≤ j ≤ k < N` telescoping `L`.
 * `discreteEVI_of_curve` — `DiscreteEVI ψ ℓ τ (N - 1) U (curveNodeError …) (2 Λ M τ)`,
-  ready to enter `Flows.TwoGrid` and `Flows.Limit`.
+  ready to enter `MetricFlows.TwoGrid` and `MetricFlows.Limit`.
 -/
 
 @[expose] public section
@@ -36,7 +36,7 @@ namespace CurvatureSign
 
 open Set Filter Topology
 open EVIPaper.Sec2 EVIPaper.Sec5
-open CurvatureSign.Flows (Fsq DiscreteEVI EStanding IsEAdmInterp)
+open MetricFlows (Fsq DiscreteEVI EStanding IsEAdmInterp)
 
 variable {X : Type*} [MetricSpace X]
 
@@ -135,7 +135,7 @@ theorem curve_node_ineq_signed (hS : EStanding ψ ℓ τ N U) (hI : IsEAdmInterp
   -- Apply Lemma `l:descent` at node `U (m + 1)`.
   have hdesc : metricInitialDescent (U m) σ ≤
       ((τ * ((ψ v).toReal - (ψ (U (m + 1))).toReal - lam / 2 * c ^ 2) : ℝ) : EReal) :=
-    l_descent hS.neverBot hτ hUx hv hσ0 (fun _ _ => mem_univ _)
+    l_descent hS.neverBot hτ hUx hσ0 (fun _ _ => mem_univ _)
       (fun y _ => hS.scheme.step m hm y) hσ_conv'
   -- Apply `(GS)` to `fwd m` and `fwd (m + 1)`.
   have hGS := hc.GS (fwd m) (fwd (m + 1)) v σ c hprev_in hcurr_in hjoin hvK hmem
