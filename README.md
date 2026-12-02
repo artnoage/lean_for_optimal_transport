@@ -15,7 +15,9 @@ against them** — until this material is in the official library, Mathlib. Anyt
 Mathlib wants should move there; the repository is a staging area and a working library, not a
 competitor.
 
-At present it contains one project, described below. More will be attached.
+At present it contains two libraries: `EVIPaper`, the project it started from, and
+`GradientFlows`, the beginning of a formalisation of a standard reference. Both are described
+below. More will be attached.
 
 ## How it started
 
@@ -101,6 +103,29 @@ but not yet written up.
 | `audits/` | Standalone Lean files outside the library target: counterexamples and checks for statements of the cited papers and of the paper itself. `audits/README.md` is the index. |
 | `tools/` | `AxiomAudit.lean` (prints the axioms of the named theorems), `check_layers.py` (the layer rules), and boundary checks. |
 | `BLUEPRINT.md` | The layer rules. |
+
+## The second library: `GradientFlows`
+
+`GradientFlows` formalises L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and
+in the Space of Probability Measures* (2nd ed., Birkhäuser 2008). At present it covers
+Chapters 1 to 3: 55 modules and about 21,000 lines of Lean, with no `sorry` and no axioms beyond
+the three standard ones.
+
+- **Chapter 1:** absolutely continuous curves and the metric derivative, upper gradients and
+  slopes, curves of maximal slope.
+- **Chapter 2:** the minimizing movement scheme, compactness, existence of generalized
+  minimizing movements and their identification as curves of maximal slope with the energy
+  identity, the convex case.
+- **Chapter 3:** the proofs of the convergence theorems.
+
+Statements hold for every real exponent `p > 1` where the book allows it; in Section 2.4 for
+`p = 2` with every `λ`, and for general `p` with `λ = 0`. Theorem 2.3.9 is not yet formalised.
+Where a Lean statement differs from the printed one, the header of its file says how. The
+repository contains Lean code only, and no text of the book.
+
+The files are in `GradientFlows/Ch1/` and `GradientFlows/Ch2/` (the latter holds Chapters 2
+and 3). The library imports a few definitions from `EVIPaper` (for example
+`EVIPaper.Sec2.metricSlope`). Build it with `lake build GradientFlows`.
 
 ## Using it
 
