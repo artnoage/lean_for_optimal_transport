@@ -132,7 +132,7 @@ and 3). The library imports a few definitions from `EVIPaper` (for example
 
 General material that more than one project uses is kept in libraries of its own.
 
-- `MetricFlows` (9 modules, about 3,900 lines): EVI flows in metric spaces, independent of any
+- `MetricFlows` (9 modules, about 4,100 lines): EVI flows in metric spaces, independent of any
   paper. A discrete EVI with errors gives a two-grid Cauchy estimate and an EVI flow in the
   limit; EVI flows that exist locally, or for short times, can be glued; the estimates for the
   minimizing movement scheme under the endpoint convexity of Muratori and Savaré. It was first
