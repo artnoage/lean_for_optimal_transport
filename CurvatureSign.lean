@@ -28,6 +28,7 @@ public import CurvatureSign.Curve.NodeSum
 public import CurvatureSign.Curve.Patch
 public import CurvatureSign.Curve.Global
 public import CurvatureSign.Rates.LengthBudget
+public import CurvatureSign.Rates.ProductBudget
 public import CurvatureSign.Trees.ODC
 public import CurvatureSign.HK.QuadraticGrowth
 public import CurvatureSign.HK.CompactQuadraticGrowth
