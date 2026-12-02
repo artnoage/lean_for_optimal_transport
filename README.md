@@ -133,8 +133,8 @@ and 3). The library imports a few definitions from `EVIPaper` (for example
 `CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
 sign: the squared distance is controlled by a comparison that is split between consecutive
 nodes of the minimizing movement scheme. No paper is
-available yet; the library is added as it is refereed. At present it has 19 modules and about
-6,400 lines, with no `sorry` and no axioms beyond the three standard ones.
+available yet; the library is added as it is refereed. At present it has 23 modules and about
+10,200 lines, with no `sorry` and no axioms beyond the three standard ones.
 
 - `CurvatureSign/Flows/`: general statements, independent of the project. A discrete EVI with
   errors gives a two-grid Cauchy estimate and an EVI flow in the limit; EVI flows that exist
@@ -145,7 +145,7 @@ available yet; the library is added as it is refereed. At present it has 19 modu
   main theorem: local splits and solvability of the scheme for small steps give a unique
   EVI flow, with the rate of the scheme.
 - `CurvatureSign/Trees/`, `Curve/`, `HK/`: a condition studied on trees with first examples, a
-  curve-adapted comparison, and a quadratic growth estimate for the Hellinger–Kantorovich
+  curve-adapted comparison with its generation theorem, rates for the scheme, and a quadratic growth estimate for the Hellinger–Kantorovich
   distance.
 
 It imports `EVIPaper`. Build it with `lake build CurvatureSign`.
