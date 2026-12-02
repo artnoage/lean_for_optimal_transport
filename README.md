@@ -128,6 +128,17 @@ The files are in `GradientFlows/Ch1/` and `GradientFlows/Ch2/` (the latter holds
 and 3). The library imports a few definitions from `EVIPaper` (for example
 `EVIPaper.Sec2.metricSlope`). Build it with `lake build GradientFlows`.
 
+## Shared libraries
+
+General material that more than one project uses is kept in libraries of its own.
+
+- `MetricFlows` (9 modules, about 3,900 lines): EVI flows in metric spaces, independent of any
+  paper. A discrete EVI with errors gives a two-grid Cauchy estimate and an EVI flow in the
+  limit; EVI flows that exist locally, or for short times, can be glued; the estimates for the
+  minimizing movement scheme under the endpoint convexity of Muratori and Savaré. It was first
+  written for the `CurvatureSign` project and imports a few modules of `EVIPaper`. Build it with
+  `lake build MetricFlows`.
+
 ## The third library: `CurvatureSign` (in progress)
 
 `CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
@@ -136,7 +147,8 @@ nodes of the minimizing movement scheme. No paper is
 available yet; the library is added as it is refereed. At present it has 27 modules and about
 18,900 lines, with no `sorry` and no axioms beyond the three standard ones.
 
-- `CurvatureSign/Flows/`: general statements, independent of the project. A discrete EVI with
+- `CurvatureSign/Flows/`: general statements, independent of the project (being replaced by
+  the shared library `MetricFlows`, which contains the same theorems). A discrete EVI with
   errors gives a two-grid Cauchy estimate and an EVI flow in the limit; EVI flows that exist
   locally, or for short times, can be glued. The scheme estimates are proved under the endpoint convexity of
   Muratori and Savaré, which is weaker than the convexity along whole geodesics used in
