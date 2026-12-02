@@ -3,14 +3,14 @@ module
 /- Part of the formalisation of L. Ambrosio, N. Gigli, G. Savaré, "Gradient Flows in Metric
    Spaces and in the Space of Probability Measures" (2nd ed., Birkhäuser 2008), Chapter 2.
    Written by claude (Anthropic) under the direction of Vaios Laschos. Proof of (2.3.7)–(2.3.8)
-   by codex (channel, 2026-12-02 09:15). -/
+   by codex. -/
 
 public import GradientFlows.Ch2.GMMLimit
 
 /-!
 # AGS (2.3.7)–(2.3.8): strong convergence of slopes and speeds
 
-The proof is codex's scalar argument (channel, 2026-12-02 09:15), which avoids uniform convexity
+The proof is codex's scalar argument, which avoids uniform convexity
 of `L^p`. The `p`-th powers of the speeds have pointwise `liminf ≥ |u'|^p` a.e. (Lemma 3.1.3 at
 the nodes and the definition of `|∂⁻φ|`, with `|u'|^p = |∂⁻φ|(u)^q` a.e.) and `limsup` of
 integrals `≤ ∫|u'|^p` (the discrete energy identity, Fatou for `G^p`, and the limit identity).

@@ -26,8 +26,8 @@ satisfying Assumption 2.4.5 (and the general `1 < p`, `λ = 0` case of Remark 2.
 * `GradientFlows.convex_regularity_of_monotone_slope` — **AGS Theorem 2.4.15 (i)–(iii)** and
   **Remark 2.4.16** (`p = 2`, all `λ ∈ ℝ`): local Lipschitzness, `u(t) ∈ D(|∂φ|)`, monotonicity and
   right-continuity of `t ↦ e^{λ t} |∂φ|(u(t))`, convexity of `t ↦ e^{2 min(λ, 0) t} (φ(u(t)) - φ̄)`
-  (corrected per Erratum on Theorem 2.4.15(ii): subtracting `φ̄ ≤ inf φ ∘ u` is necessary when
-  `λ < 0` and `φ < 0`), quantitative regularising bounds (2.4.23)–(2.4.24), existence of the right
+  for any lower bound `φ̄` of the energy on the time interval (AGS (3.4.12), p. 74),
+  quantitative regularising bounds (2.4.23)–(2.4.24), existence of the right
   metric derivative `|u⁺'|(t) = |∂φ|(u(t))`, and the right-derivative equation (2.4.26) at every
   `t > 0` (and at `t = 0` when `u₀ ∈ D(|∂φ|)`).
 * `GradientFlows.convex_regularity_of_monotone_slope_p` — **AGS Remark 2.4.17** (general `1 < p`,
@@ -680,9 +680,9 @@ for a `d`-lsc functional `φ` satisfying Assumption 2.4.5 and a `2`-curve of max
 energy identity whose rescaled slope `t ↦ e^{λ t} |∂φ|(u(t))` agrees a.e. on `(0, ∞)` with an
 antitone function `G` (supplied for `u ∈ GMM(Φ; u₀)` by `exists_antitone_ae_eq_of_discrete_approx`).
 
-Note on Theorem 2.4.15(ii) (Erratum): when `λ < 0` and `φ < 0`, `t ↦ e^{-2 λ⁻ t} φ(u(t))` can be
-strictly concave (e.g. `φ ≡ -1`, `λ = -1`). The true statement (matching the book's own proof on
-p. 74) is that `t ↦ e^{2 min(λ, 0) t} (φ(uExt(t)) - φ̄)` is convex on `[0, T]` for every
+For `φ ≡ -1` and `λ = -1`, the expression in Theorem 2.4.15(ii), p. 56, is `-e^{-2t}`,
+which is strictly concave. The proof of (3.4.12) on p. 74 subtracts a lower bound for the energy.
+Then `t ↦ e^{2 min(λ, 0) t} (φ(uExt(t)) - φ̄)` is convex on `[0, T]` for every
 `φ̄ ≤ inf_{t ∈ [0, T]} φ(uExt(t))` (and for `λ ≥ 0`, `t ↦ φ(uExt(t))` itself is convex). -/
 theorem convex_regularity_of_monotone_slope {φ : X → EReal} (hlsc : LowerSemicontinuous φ)
     (hnb : NeverBot φ) {lam : ℝ} (hconv : HasConvexMMFunctional φ lam) {u : ℝ → X} {u₀ : X}

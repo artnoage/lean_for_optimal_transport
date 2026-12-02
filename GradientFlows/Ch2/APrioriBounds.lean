@@ -18,7 +18,7 @@ For every real `p > 1`:
   lemma `GradientFlows.discrete_gronwall_implicit` (3.2.4);
 * `GradientFlows.discrete_energy_le` — (3.2.6), the energy bound;
 * `GradientFlows.dist_deGiorgiInterp_rpow_le` — **(3.2.7)** with the power `|τ|^{p-1}`: the book's
-  `p`-form (3.2.19) claims `|τ|`, which fails for `1 < p < 2` (see the errata).
+  `p`-form (3.2.19) claims `|τ|`, which fails for `1 < p < 2`.
 -/
 
 @[expose] public section
