@@ -13,6 +13,7 @@ public import CurvatureSign.Flows.LocalUpTo
 public import CurvatureSign.Flows.LocalShortening
 public import CurvatureSign.Flows.LocalLimit
 public import CurvatureSign.Flows.Local
+public import CurvatureSign.Flows.LocalUpToGlobal
 -- The metric core
 public import CurvatureSign.Metric.Split
 public import CurvatureSign.Metric.NodeSum
@@ -25,6 +26,7 @@ public import CurvatureSign.Metric.SchemeRate
 public import CurvatureSign.Curve.Comparison
 public import CurvatureSign.Curve.NodeSum
 public import CurvatureSign.Curve.Patch
+public import CurvatureSign.Curve.Global
 public import CurvatureSign.Rates.LengthBudget
 public import CurvatureSign.Trees.ODC
 public import CurvatureSign.HK.QuadraticGrowth
