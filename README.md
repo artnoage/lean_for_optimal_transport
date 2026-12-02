@@ -15,8 +15,9 @@ against them** — until this material is in the official library, Mathlib. Anyt
 Mathlib wants should move there; the repository is a staging area and a working library, not a
 competitor.
 
-At present it contains two libraries: `EVIPaper`, the project it started from, and
-`GradientFlows`, the beginning of a formalisation of a standard reference. Both are described
+At present it contains three libraries: `EVIPaper`, the project it started from;
+`GradientFlows`, the beginning of a formalisation of a standard reference; and `CurvatureSign`,
+work in progress on gradient flows in spaces whose curvature has no sign. They are described
 below. More will be attached.
 
 ## How it started
@@ -126,6 +127,28 @@ repository contains Lean code only, and no text of the book.
 The files are in `GradientFlows/Ch1/` and `GradientFlows/Ch2/` (the latter holds Chapters 2
 and 3). The library imports a few definitions from `EVIPaper` (for example
 `EVIPaper.Sec2.metricSlope`). Build it with `lake build GradientFlows`.
+
+## The third library: `CurvatureSign` (in progress)
+
+`CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
+sign: the squared distance is controlled by a comparison that is split between consecutive
+nodes of the minimizing movement scheme. No paper is
+available yet; the library is added as it is refereed. At present it has 19 modules and about
+6,400 lines, with no `sorry` and no axioms beyond the three standard ones.
+
+- `CurvatureSign/Flows/`: general statements, independent of the project. A discrete EVI with
+  errors gives a two-grid Cauchy estimate and an EVI flow in the limit; EVI flows that exist
+  locally can be glued. The scheme estimates are proved under the endpoint convexity of
+  Muratori and Savaré, which is weaker than the convexity along whole geodesics used in
+  `EVIPaper`.
+- `CurvatureSign/Metric/`: the split conditions, generation of an EVI flow on one patch and the
+  main theorem: local splits and solvability of the scheme for small steps give a unique
+  EVI flow, with the rate of the scheme.
+- `CurvatureSign/Trees/`, `Curve/`, `HK/`: a condition studied on trees with first examples, a
+  curve-adapted comparison, and a quadratic growth estimate for the Hellinger–Kantorovich
+  distance.
+
+It imports `EVIPaper`. Build it with `lake build CurvatureSign`.
 
 ## Using it
 

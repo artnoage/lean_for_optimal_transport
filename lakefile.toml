@@ -15,3 +15,6 @@ name = "EVIPaper"
 
 [[lean_lib]]
 name = "GradientFlows"
+
+[[lean_lib]]
+name = "CurvatureSign"
