@@ -33,3 +33,4 @@ public import CurvatureSign.Trees.ODC
 public import CurvatureSign.HK.QuadraticGrowth
 public import CurvatureSign.HK.CompactQuadraticGrowth
 public import CurvatureSign.Rates.RateM
+public import CurvatureSign.Rates.RateUnit

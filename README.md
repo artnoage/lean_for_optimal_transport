@@ -133,8 +133,8 @@ and 3). The library imports a few definitions from `EVIPaper` (for example
 `CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
 sign: the squared distance is controlled by a comparison that is split between consecutive
 nodes of the minimizing movement scheme. No paper is
-available yet; the library is added as it is refereed. At present it has 26 modules and about
-14,000 lines, with no `sorry` and no axioms beyond the three standard ones.
+available yet; the library is added as it is refereed. At present it has 27 modules and about
+18,900 lines, with no `sorry` and no axioms beyond the three standard ones.
 
 - `CurvatureSign/Flows/`: general statements, independent of the project. A discrete EVI with
   errors gives a two-grid Cauchy estimate and an EVI flow in the limit; EVI flows that exist
