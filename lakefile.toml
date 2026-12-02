@@ -21,3 +21,6 @@ name = "CurvatureSign"
 
 [[lean_lib]]
 name = "MetricFlows"
+
+[[lean_lib]]
+name = "MetricGeometry"

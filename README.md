@@ -139,6 +139,12 @@ General material that more than one project uses is kept in libraries of its own
   written for the `CurvatureSign` project and imports a few modules of `EVIPaper`. Build it with
   `lake build MetricFlows`.
 
+- `MetricGeometry` (3 modules, about 1,200 lines): spaces with curvature bounded below by zero
+  in the sense of Alexandrov, the ultrapower of a pointed metric space along an ultrafilter
+  (a metric space, geodesic and with the same curvature bound when the original is), and the
+  weighted `ℓ²` product of a sequence of pointed metric spaces. Also first written for
+  `CurvatureSign`. Build it with `lake build MetricGeometry`.
+
 ## The third library: `CurvatureSign` (in progress)
 
 `CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
