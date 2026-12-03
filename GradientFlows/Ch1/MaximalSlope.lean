@@ -10,8 +10,8 @@ public import GradientFlows.Ch1.Reparametrization
 /-!
 # AGS Section 1.3: curves of maximal slope
 
-* `IsCurveOfMaximalSlope p φ g u I` : **Definition 1.3.2** — `u` is a `p`-curve of maximal slope
-  for `φ` with respect to the upper gradient `g` on the interval `I`.
+* `IsCurveOfMaximalSlope p φ g u I` : **Definition 1.3.2** — the maximal-slope condition
+  on `u` over `I`, with energy `φ`, upper gradient `g`, and exponent `p`.
 * `IsCurveOfMaximalSlope.ae_eq` : **Remark 1.3.3, (1.3.14)** — for a weak upper gradient,
   `|u'|^p = g(u)^q = -ϕ'` a.e.
 

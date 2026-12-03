@@ -15,8 +15,8 @@ against them** — until this material is in the official library, Mathlib. Anyt
 Mathlib wants should move there; the repository is a staging area and a working library, not a
 competitor.
 
-At present it contains three libraries: `EVIPaper`, the project it started from;
-`GradientFlows`, the beginning of a formalisation of a standard reference; and `CurvatureSign`,
+Its three main libraries are `EVIPaper`, the project it started from;
+`GradientFlows`, a formalisation of the green book; and `CurvatureSign`,
 work in progress on gradient flows in spaces whose curvature has no sign. They are described
 below. More will be attached.
 
@@ -107,26 +107,26 @@ but not yet written up.
 
 ## The second library: `GradientFlows`
 
-`GradientFlows` formalises L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows in Metric Spaces and
-in the Space of Probability Measures* (2nd ed., Birkhäuser 2008). At present it covers
-Chapters 1 to 3: 55 modules and about 21,000 lines of Lean, with no `sorry` and no axioms beyond
-the three standard ones.
+About **60% of the green book** by L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in
+Metric Spaces and in the Space of Probability Measures* (2nd ed., Birkhäuser, 2008), has been
+formalised in Lean. This is an approximate coverage estimate. The library covers Chapters 1–7
+in the scopes recorded in the theorem index and includes part of Chapter 8. Theorem 6.2.9
+(the distributional derivative of the optimal map) is open. The index also identifies deferred
+examples, corrected statements and results proved under additional hypotheses.
 
-- **Chapter 1:** absolutely continuous curves and the metric derivative, upper gradients and
-  slopes, curves of maximal slope.
-- **Chapter 2:** the minimizing movement scheme, compactness, existence of generalized
-  minimizing movements and their identification as curves of maximal slope with the energy
-  identity, the convex case.
-- **Chapter 3:** the proofs of the convergence theorems.
+- Chapters 1–4 cover absolutely continuous curves, upper gradients, minimizing movements and
+  the generation of contraction semigroups.
+- Chapters 5–7 cover measure theory, optimal transport, Wasserstein distance and geodesics.
+- Chapter 8 includes the continuity equation, transport along characteristics, the converse
+  direction of the superposition principle, projection of vector fields and approximation by
+  regular measures.
 
-Statements hold for every real exponent `p > 1` where the book allows it; in Section 2.4 for
-`p = 2` with every `λ`, and for general `p` with `λ = 0`. Theorem 2.3.9 is not yet formalised.
-Where a Lean statement differs from the printed one, the header of its file says how. The
-repository contains Lean code only, and no text of the book.
+Browse the [theorem and dependency index](books/gradient-flows-ambrosio-gigli-savare/README.md)
+for book references, proof scopes and Lean declarations. The
+[errata (PDF)](books/gradient-flows-ambrosio-gigli-savare/errata/errata.pdf) give counterexamples
+and corrections, with [LaTeX source](books/gradient-flows-ambrosio-gigli-savare/errata/errata.tex).
 
-The files are in `GradientFlows/Ch1/` and `GradientFlows/Ch2/` (the latter holds Chapters 2
-and 3). The library imports a few definitions from `EVIPaper` (for example
-`EVIPaper.Sec2.metricSlope`). Build it with `lake build GradientFlows`.
+Build the library with `lake build GradientFlows` and import it with `import GradientFlows`.
 
 ## Shared libraries
 
@@ -233,7 +233,6 @@ change under you.
 Contributions that extend the common ground — the classical Wasserstein spaces, Kantorovich
 duality for general costs, displacement convexity, entropic transport, other unbalanced
 distances — are especially welcome.
-None of these is here yet.
 
 ## Licence
 
