@@ -422,7 +422,7 @@ theorem integrable_zeroExt {F : Type*} [NormedAddCommGroup F] {Ω : Set E} [hΩ 
     exact hf
   exact hintΩ.integrable_of_forall_notMem_eq_zero fun x hx ↦ by simp [zeroExt, dite_eq_right hx]
 
-private theorem integral_zeroExt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem integral_zeroExt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Ω : Set E} [hΩ : IsClosed Ω] (f : Ω → F) :
     ∫ x, zeroExt f x ∂(volume : Measure E) =
       ∫ x : Ω, f x ∂((volume : Measure E).comap (Subtype.val : Ω → E)) := by
@@ -477,11 +477,10 @@ private theorem lintegral_norm_convolution_le {F : Type*} [NormedAddCommGroup F]
           exact this.ne)
     _ = ∫⁻ x, ‖f x‖ₑ ∂volume := by rw [hη_int, one_mul]
 
-/-- Scalar convolution with a normalized bump preserves nonnegativity, `L¹`, and smoothness, and
-wherever `closedBall x φ.rOut ⊆ interior Ω` its Fréchet derivative equals `⟪G_φ x, ·⟫`. -/
-theorem mollified_weak_gradient_eq {Ω : Set E} [hΩ : IsClosed Ω]
+/-- Convolution of a signed function with an interior weak gradient. The derivative
+identity holds on every ball on which the convolution sees only the interior. codex. -/
+theorem fderiv_mollified_of_weak_gradient {Ω : Set E} [hΩ : IsClosed Ω]
     {w : Ω → ℝ} (hw : Integrable w ((volume : Measure E).comap (Subtype.val : Ω → E)))
-    (hw0 : ∀ x, 0 ≤ w x)
     {g : Ω → E} (hg : Integrable g ((volume : Measure E).comap (Subtype.val : Ω → E)))
     (hweak : ∀ ξ : E → E, IsCompactInteriorPressureTest Ω ξ →
       -pressurePairing ((volume : Measure E).comap (Subtype.val : Ω → E)) w ξ =
@@ -492,53 +491,10 @@ theorem mollified_weak_gradient_eq {Ω : Set E} [hΩ : IsClosed Ω]
     let η : E → ℝ := φ.normed volume
     let Wφ : E → ℝ := η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] W
     let Gφ : E → E := η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] G
-    ContDiff ℝ (⊤ : ℕ∞) Wφ ∧
-    (∀ x, 0 ≤ Wφ x) ∧
-    (∫⁻ x, ENNReal.ofReal (Wφ x) ∂volume ≤ ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val))) ∧
-    (∫⁻ x, ENNReal.ofReal ‖Gφ x‖ ∂volume ≤ ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val))) ∧
-    (∀ x : E, closedBall x φ.rOut ⊆ interior Ω → ∀ v : E, fderiv ℝ Wφ x v = ⟪Gφ x, v⟫) := by
+    ∀ x : E, closedBall x φ.rOut ⊆ interior Ω → ∀ v : E, fderiv ℝ Wφ x v = ⟪Gφ x, v⟫ := by
   intro W G η Wφ Gφ
   have hW_int : Integrable W (volume : Measure E) := integrable_zeroExt hw
   have hG_int : Integrable G (volume : Measure E) := integrable_zeroExt hg
-  have hW_nn : ∀ x, 0 ≤ W x := fun x ↦ by
-    classical
-    dsimp [W, zeroExt]
-    split_ifs with hx
-    · exact hw0 ⟨x, hx⟩
-    · exact le_rfl
-  have hWφ_smooth : ContDiff ℝ (⊤ : ℕ∞) Wφ :=
-    φ.hasCompactSupport_normed.contDiff_convolution_left _ φ.contDiff_normed hW_int.locallyIntegrable
-  have hWφ_nn : ∀ x, 0 ≤ Wφ x := fun x ↦
-    integral_nonneg fun y ↦ mul_nonneg (φ.nonneg_normed y) (hW_nn (x - y))
-  have hWφ_L1 : ∫⁻ x, ENNReal.ofReal (Wφ x) ∂volume ≤
-      ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val)) := by
-    have h1 := lintegral_norm_convolution_le φ hW_int
-    have hL : (∫⁻ x, ‖Wφ x‖ₑ ∂volume) = ∫⁻ x, ENNReal.ofReal (Wφ x) ∂volume :=
-      lintegral_congr fun x ↦ Real.enorm_eq_ofReal (hWφ_nn x)
-    have hR : (∫⁻ x, ‖W x‖ₑ ∂volume) =
-        ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val)) := by
-      calc (∫⁻ x, ‖W x‖ₑ ∂volume)
-          = ∫⁻ x, ENNReal.ofReal (W x) ∂volume := lintegral_congr fun x ↦ Real.enorm_eq_ofReal (hW_nn x)
-        _ = ENNReal.ofReal (∫ x, W x ∂volume) :=
-              (ofReal_integral_eq_lintegral_ofReal hW_int (ae_of_all _ hW_nn)).symm
-        _ = ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val)) := by rw [integral_zeroExt]
-    rwa [hL, hR] at h1
-  have hGφ_L1 : ∫⁻ x, ENNReal.ofReal ‖Gφ x‖ ∂volume ≤
-      ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val)) := by
-    have h1 := lintegral_norm_convolution_le φ hG_int
-    have hL : (∫⁻ x, ‖Gφ x‖ₑ ∂volume) = ∫⁻ x, ENNReal.ofReal ‖Gφ x‖ ∂volume :=
-      lintegral_congr fun x ↦ (ofReal_norm (Gφ x)).symm
-    have hR : (∫⁻ x, ‖G x‖ₑ ∂volume) =
-        ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val)) := by
-      calc (∫⁻ x, ‖G x‖ₑ ∂volume)
-          = ENNReal.ofReal (∫ x, ‖G x‖ ∂volume) := (ofReal_integral_norm_eq_lintegral_enorm hG_int).symm
-        _ = ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val)) := by
-              have hne : (fun x ↦ ‖G x‖) = zeroExt (fun x : Ω ↦ ‖g x‖) := by
-                classical
-                funext x; dsimp [G, zeroExt]; split_ifs <;> simp
-              rw [hne, integral_zeroExt]
-    rwa [hL, hR] at h1
-  refine ⟨hWφ_smooth, hWφ_nn, hWφ_L1, hGφ_L1, ?_⟩
   intro x hball v
   have hfd := (φ.hasCompactSupport_normed (μ := (volume : Measure E))).hasFDerivAt_convolution_left
     (ContinuousLinearMap.lsmul ℝ ℝ) (φ.contDiff_normed (μ := (volume : Measure E)) (n := 1))
@@ -637,6 +593,69 @@ theorem mollified_weak_gradient_eq {Ω : Set E} [hΩ : IsClosed Ω]
           dsimp [Gφ]
           rw [convolution_eq_swap]
           rfl
+
+/-- Scalar convolution with a normalized bump preserves nonnegativity, `L¹`, and smoothness, and
+wherever `closedBall x φ.rOut ⊆ interior Ω` its Fréchet derivative equals `⟪G_φ x, ·⟫`. -/
+theorem mollified_weak_gradient_eq {Ω : Set E} [hΩ : IsClosed Ω]
+    {w : Ω → ℝ} (hw : Integrable w ((volume : Measure E).comap (Subtype.val : Ω → E)))
+    (hw0 : ∀ x, 0 ≤ w x)
+    {g : Ω → E} (hg : Integrable g ((volume : Measure E).comap (Subtype.val : Ω → E)))
+    (hweak : ∀ ξ : E → E, IsCompactInteriorPressureTest Ω ξ →
+      -pressurePairing ((volume : Measure E).comap (Subtype.val : Ω → E)) w ξ =
+        ∫ x : Ω, ⟪g x, ξ x⟫ ∂((volume : Measure E).comap (Subtype.val : Ω → E)))
+    (φ : ContDiffBump (0 : E)) :
+    let W : E → ℝ := zeroExt w
+    let G : E → E := zeroExt g
+    let η : E → ℝ := φ.normed volume
+    let Wφ : E → ℝ := η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] W
+    let Gφ : E → E := η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] G
+    ContDiff ℝ (⊤ : ℕ∞) Wφ ∧
+    (∀ x, 0 ≤ Wφ x) ∧
+    (∫⁻ x, ENNReal.ofReal (Wφ x) ∂volume ≤ ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val))) ∧
+    (∫⁻ x, ENNReal.ofReal ‖Gφ x‖ ∂volume ≤ ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val))) ∧
+    (∀ x : E, closedBall x φ.rOut ⊆ interior Ω → ∀ v : E, fderiv ℝ Wφ x v = ⟪Gφ x, v⟫) := by
+  intro W G η Wφ Gφ
+  have hW_int : Integrable W (volume : Measure E) := integrable_zeroExt hw
+  have hG_int : Integrable G (volume : Measure E) := integrable_zeroExt hg
+  have hW_nn : ∀ x, 0 ≤ W x := fun x ↦ by
+    classical
+    dsimp [W, zeroExt]
+    split_ifs with hx
+    · exact hw0 ⟨x, hx⟩
+    · exact le_rfl
+  have hWφ_smooth : ContDiff ℝ (⊤ : ℕ∞) Wφ :=
+    φ.hasCompactSupport_normed.contDiff_convolution_left _ φ.contDiff_normed hW_int.locallyIntegrable
+  have hWφ_nn : ∀ x, 0 ≤ Wφ x := fun x ↦
+    integral_nonneg fun y ↦ mul_nonneg (φ.nonneg_normed y) (hW_nn (x - y))
+  have hWφ_L1 : ∫⁻ x, ENNReal.ofReal (Wφ x) ∂volume ≤
+      ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val)) := by
+    have h1 := lintegral_norm_convolution_le φ hW_int
+    have hL : (∫⁻ x, ‖Wφ x‖ₑ ∂volume) = ∫⁻ x, ENNReal.ofReal (Wφ x) ∂volume :=
+      lintegral_congr fun x ↦ Real.enorm_eq_ofReal (hWφ_nn x)
+    have hR : (∫⁻ x, ‖W x‖ₑ ∂volume) =
+        ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val)) := by
+      calc (∫⁻ x, ‖W x‖ₑ ∂volume)
+          = ∫⁻ x, ENNReal.ofReal (W x) ∂volume := lintegral_congr fun x ↦ Real.enorm_eq_ofReal (hW_nn x)
+        _ = ENNReal.ofReal (∫ x, W x ∂volume) :=
+              (ofReal_integral_eq_lintegral_ofReal hW_int (ae_of_all _ hW_nn)).symm
+        _ = ENNReal.ofReal (∫ x : Ω, w x ∂(volume.comap Subtype.val)) := by rw [integral_zeroExt]
+    rwa [hL, hR] at h1
+  have hGφ_L1 : ∫⁻ x, ENNReal.ofReal ‖Gφ x‖ ∂volume ≤
+      ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val)) := by
+    have h1 := lintegral_norm_convolution_le φ hG_int
+    have hL : (∫⁻ x, ‖Gφ x‖ₑ ∂volume) = ∫⁻ x, ENNReal.ofReal ‖Gφ x‖ ∂volume :=
+      lintegral_congr fun x ↦ (ofReal_norm (Gφ x)).symm
+    have hR : (∫⁻ x, ‖G x‖ₑ ∂volume) =
+        ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val)) := by
+      calc (∫⁻ x, ‖G x‖ₑ ∂volume)
+          = ENNReal.ofReal (∫ x, ‖G x‖ ∂volume) := (ofReal_integral_norm_eq_lintegral_enorm hG_int).symm
+        _ = ENNReal.ofReal (∫ x : Ω, ‖g x‖ ∂(volume.comap Subtype.val)) := by
+              have hne : (fun x ↦ ‖G x‖) = zeroExt (fun x : Ω ↦ ‖g x‖) := by
+                classical
+                funext x; dsimp [G, zeroExt]; split_ifs <;> simp
+              rw [hne, integral_zeroExt]
+    rwa [hL, hR] at h1
+  exact ⟨hWφ_smooth, hWφ_nn, hWφ_L1, hGφ_L1, fderiv_mollified_of_weak_gradient hw hg hweak φ⟩
 
 end DomainSobolev
 

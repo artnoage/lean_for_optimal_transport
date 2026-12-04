@@ -1445,3 +1445,75 @@ part of \cite{MuSII}, as explained in Section~\ref{cp:ss-points}; the
 corrected error estimate is proved from them. Everything else used in the proof of
 Theorem~\ref{cp:main} is proved in this section.
 \end{remark}
+
+The flow of the negative powers in the convex range converges to
+equilibrium at an exponential rate. The global convexity constant is $0$
+there, and the rate comes from the convexity on sublevels of
+Proposition~\ref{tr:negpowers}.
+
+\begin{corollary}[Convergence to equilibrium for negative powers]
+\label{cp:negpowers-decay}
+Let $X\subset\R^d$ be compact and convex with nonempty interior, let $d$ and
+$q$ satisfy \eqref{tr:eq-qrange}, and let $(S_t)_{t\ge0}$ be the $\EVI_0$
+flow of $\sfE_q$ on $(\calP(X),\SHK)$ given by Theorem~\ref{cp:main}. Put
+$\bar\nu=|X|^{-1}\Leb|_X$ and $M=|X|^{1-q}$. Then $\bar\nu$ is the unique
+minimiser of $\sfE_q$ on $\calP(X)$, $\sfE_q(\bar\nu)=-M$, and for every
+$\nu\in\calP(X)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sfE_q(S_t\nu)-\sfE_q(\bar\nu)\le\dfrac{\pi^2}{8t}$ for all $t>0$;
+\item for every $c\in(0,M)$, with $T_c=\dfrac{\pi^2}{8(M-c)}$ and
+ $\lambda_c=2qc$,
+ \[
+ \SHK(S_t\nu,\bar\nu)\le\frac\pi2\,\ee^{-\lambda_c(t-T_c)}\quad(t\ge T_c),
+ \qquad
+ \sfE_q(S_t\nu)-\sfE_q(\bar\nu)\le
+ \frac{\lambda_c\,\pi^2}{8\,(\ee^{\lambda_c(t-T_c)}-1)}\quad(t>T_c).
+ \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Write $\mu=\rho\,\Leb+\mu^s\in\calP(X)$. By Jensen's inequality
+$\int_X\rho^q\dd x\le|X|^{1-q}\big(\int_X\rho\dd x\big)^q\le|X|^{1-q}$, with
+equality in both steps only if $\rho$ is constant and $\mu^s=0$. Hence
+$\bar\nu$ is the unique minimiser and $\sfE_q(\bar\nu)=-M$. The constant
+curve $\bar\nu$ satisfies \eqref{prelim:eq-intEVI} with $\lambda=0$, because
+$\sfE_q(\bar\nu)\le\sfE_q(w)$ for all $w$; by uniqueness $S_t\bar\nu=\bar\nu$.
+
+(i) Apply \eqref{prelim:eq-expEVI} with $\lambda=0$, $s=0$ and $w=\bar\nu$,
+so that $M_0(t)=t$, and use that $\SHK$ is bounded by $\pi/2$
+(see after \eqref{prelim:eq-SHK}):
+$t\,[\sfE_q(S_t\nu)-\sfE_q(\bar\nu)]\le\frac12\SHK^2(\nu,\bar\nu)\le\pi^2/8$.
+
+(ii) Let $K_c=\{\sfE_q\le-c\}\cap\calP(X)$, which is closed by lower
+semicontinuity and contains $\bar\nu$. By (i), $S_{T_c}\nu\in K_c$, and the
+flow stays in $K_c$ afterwards since the energy does not increase. By
+Proposition~\ref{tr:negpowers}, geodesics joining two points of $K_c$ stay in
+$K_c$, and $\sfE_q$ is $\lambda_c$-convex along them. The curve
+$u(t)=S_{T_c+t}\nu$, $t\ge0$, is continuous with values in $K_c$ and
+satisfies \eqref{prelim:eq-intEVI} with $\lambda=0$ for all observers in
+$K_c$. On $K_c$ the restricted functional $\sfE_q|_{K_c}$ is lower
+semicontinuous with values in $[-M,-c]$, and $\SHK\le\pi/2$, so the
+integrability assumptions of Proposition~\ref{prelim:EVIprop} hold and $u$ is
+an $\EVI_0$ solution for $\sfE_q|_{K_c}$ on the complete metric space
+$(K_c,\SHK)$, starting at $S_{T_c}\nu$. On this space the
+functional is $\lambda_c$-convex in the sense of \cite[Sec.~2.3]{MuS20}, and
+\cite[Cor.~3.12]{MuS20} shows that $u$ is an $\EVI_{\lambda_c}$
+solution there; so is the constant curve $\bar\nu$. Now apply
+Proposition~\ref{prelim:EVIprop} on $(K_c,\SHK)$ to
+$u$ and the stationary solution $\bar\nu$: the contraction
+\eqref{prelim:eq-contraction} gives the first estimate, and
+\eqref{prelim:eq-expEVI} with $w=\bar\nu$ and $s=0$ gives, after dropping the
+nonnegative left-hand side,
+$M_{\lambda_c}(t)[\sfE_q(u(t))-\sfE_q(\bar\nu)]\le\frac12\ee^{-\lambda_ct}
+\SHK^2(u(0),\bar\nu)$, where
+$M_{\lambda_c}(t)=(1-\ee^{-\lambda_ct})/\lambda_c$; this is the second
+estimate.
+\end{proof}
+
+No lower bound on the diameter of $X$ is needed. The corollary gives
+exponential convergence from every initial probability, including singular
+ones, for the exponents in \eqref{tr:eq-qrange}; inequalities of
+\L ojasiewicz type for the same functionals, on densities and for the formal
+equation, are proved in \cite{MiZ25} (see Remark~\ref{tr:rem-decay}). The
+corollary is formalised for measures (Appendix~\ref{sec:verification}).

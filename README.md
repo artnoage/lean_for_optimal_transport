@@ -37,7 +37,7 @@ geometry*, and the Lean library `EVIPaper` that checks it.
   other two, and errors were reported and corrected in a shared log. Every claim was labelled by
   how it had been checked: proved on paper, read by a second agent, or accepted by Lean.
 - **Then everything was formalised.** The formalisation took the three agents about three weeks.
-  Every statement in the paper's dependency tree (156 at present: its theorems, propositions,
+  Every statement in the paper's dependency tree (161 at present: its theorems, propositions,
   lemmas and corollaries, and the cited results they rest on) has a Lean counterpart; Appendix A
   of the paper says exactly what is formalised, at which scope, and what is taken from the
   literature.
@@ -53,7 +53,7 @@ In my view the formalisation is the main contribution of the project, more than 
 
 ## What is in the library
 
-`EVIPaper` has <!--evi:modules-->641<!--/evi:modules--> modules and about <!--evi:lines-->161,000<!--/evi:lines--> lines of Lean. It contains no `sorry` and uses no
+`EVIPaper` has <!--evi:modules-->657<!--/evi:modules--> modules and about <!--evi:lines-->164,000<!--/evi:lines--> lines of Lean. It contains no `sorry` and uses no
 axioms beyond the three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
 **Unbalanced optimal transport**
@@ -253,4 +253,4 @@ The work rests on the papers of M. Liero, A. Mielke and G. Savaré on the Hellin
 distance, of M. Muratori and G. Savaré on evolution variational inequalities, and on my papers
 with A. Mielke; full references are in the paper.
 
-Source revision of the private development: <!--evi:commit-->2ec53e8<!--/evi:commit-->.
+Source revision of the private development: <!--evi:commit-->b0966d5<!--/evi:commit-->.

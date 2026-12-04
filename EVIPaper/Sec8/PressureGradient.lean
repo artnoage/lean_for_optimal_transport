@@ -87,6 +87,71 @@ private def compactPressureTests (Ω : Set V) : Submodule ℝ (V → V) where
     ⟨h.1.const_smul a, h.2.1.smul_left,
       (tsupport_smul_subset_right (fun _ ↦ a) ξ).trans h.2.2⟩
 
+/-- An interior distribution bounded on vector tests in the `L²(ν)` norm has an
+`L²(ν)` representative with the same bound. Author: codex. -/
+theorem weakGradient_of_test_bound {Ω : Set V} (ref ν : Measure Ω) [IsFiniteMeasure ν]
+    {w : Ω → ℝ} (hw : Integrable w ref) {B : ℝ} (hB : 0 ≤ B)
+    (bound : ∀ ξ : V → V, IsCompactInteriorPressureTest Ω ξ →
+      |pressurePairing ref w ξ| ≤ B * Real.sqrt (∫ x : Ω, ‖ξ x‖ ^ 2 ∂ν)) :
+    ∃ v : Lp V 2 ν, ‖v‖ ≤ B ∧ ∀ ξ : V → V, IsCompactInteriorPressureTest Ω ξ →
+      -pressurePairing ref w ξ = ∫ x : Ω, ⟪v x, ξ x⟫ ∂ν := by
+  let Q := compactPressureTests Ω
+  let div (ξ : Q) (x : Ω) := LinearMap.trace ℝ V (fderiv ℝ (ξ : V → V) (x : V)).toLinearMap
+  have hc (ξ : Q) : Continuous (div ξ) :=
+    (ξ.property.continuous_divergence).comp continuous_subtype_val
+  have hi (ξ : Q) : Integrable (fun x ↦ w x * div ξ x) ref := by
+    obtain ⟨B, hB⟩ := (ξ.property.hasCompactSupport_divergence).exists_bound_of_continuous
+      (ξ.property.continuous_divergence)
+    exact hw.mul_bdd (hc ξ).aestronglyMeasurable (ae_of_all _ fun x ↦ hB x)
+  let ξΩ (ξ : Q) (x : Ω) := (ξ : V → V) x
+  have hlp (ξ : Q) : MemLp (ξΩ ξ) 2 ν := by
+    obtain ⟨B, hB⟩ := ξ.property.2.1.exists_bound_of_continuous ξ.property.1.continuous
+    exact MemLp.of_bound (ξ.property.1.continuous.comp continuous_subtype_val).aestronglyMeasurable
+      B (ae_of_all _ fun x ↦ hB x)
+  let T : Q →ₗ[ℝ] Lp V 2 ν := {
+    toFun := fun ξ ↦ (hlp ξ).toLp _
+    map_add' := fun ξ η ↦ (hlp ξ).toLp_add (hlp η)
+    map_smul' := fun a ξ ↦ MemLp.toLp_const_smul a (hlp ξ) }
+  let J : Q →ₗ[ℝ] ℝ := {
+    toFun := fun ξ ↦ -pressurePairing ref w ξ
+    map_add' := by
+      intro ξ η
+      have he (x : Ω) : div (ξ + η) x = div ξ x + div η x := by
+        change LinearMap.trace ℝ V (fderiv ℝ ((ξ : V → V) + (η : V → V)) (x : V)).toLinearMap = _
+        rw [fderiv_add (ξ.property.1.differentiable (by norm_num) _)
+          (η.property.1.differentiable (by norm_num) _)]
+        exact map_add ..
+      change -(∫ x, w x * div (ξ + η) x ∂ref) = _
+      simp only [he, mul_add, integral_add (hi ξ) (hi η), neg_add]
+      rfl
+    map_smul' := by
+      intro a ξ
+      have he (x : Ω) : div (a • ξ) x = a * div ξ x := by
+        change LinearMap.trace ℝ V (fderiv ℝ (a • (ξ : V → V)) (x : V)).toLinearMap = _
+        rw [fderiv_const_smul (ξ.property.1.differentiable (by norm_num) _) a]
+        exact map_smul ..
+      change -(∫ x, w x * div (a • ξ) x ∂ref) = a * (-(∫ x, w x * div ξ x ∂ref))
+      simp only [he, mul_left_comm (w _) a, integral_const_mul, mul_neg] }
+  have heval (ξ : Q) : (T ξ : Ω → V) =ᵐ[ν] ξΩ ξ := (hlp ξ).coeFn_toLp
+  have hnorm (ξ : Q) : ‖T ξ‖ = Real.sqrt (∫ x : Ω, ‖ξΩ ξ x‖ ^ 2 ∂ν) := by
+    have hs := real_inner_self_eq_norm_sq (T ξ)
+    rw [MeasureTheory.L2.inner_def] at hs
+    simp only [real_inner_self_eq_norm_sq] at hs
+    rw [integral_congr_ae ((heval ξ).mono (fun x hx ↦ congrArg (fun y : V ↦ ‖y‖ ^ 2) hx))] at hs
+    rw [hs, Real.sqrt_sq (norm_nonneg _)]
+  obtain ⟨v, hv, hvξ⟩ := riesz_of_linear_test_bound T J hB (by
+    intro ξ
+    change ‖-pressurePairing ref w ξ‖ ≤ B * ‖T ξ‖
+    rw [norm_neg, Real.norm_eq_abs, hnorm]
+    exact bound ξ ξ.property)
+  refine ⟨v, hv, fun ξ hξ ↦ ?_⟩
+  let a : Q := ⟨ξ, hξ⟩
+  calc
+    _ = ⟪v, T a⟫ := (hvξ a).symm
+    _ = ∫ x, ⟪v x, ξ x⟫ ∂ν := by
+      rw [MeasureTheory.L2.inner_def]
+      exact integral_congr_ae ((heval a).mono fun x hx ↦ congrArg (inner ℝ (v x)) hx)
+
 /-- Weighted Riesz representation (Lemma 4.1) on an arbitrary closed Euclidean domain `Ω`
 against compactly supported smooth interior test fields. -/
 theorem compactPressure_weak_gradient_le_shk_slope {Ω : Set V} [hΩ : IsClosed Ω]
@@ -101,56 +166,9 @@ theorem compactPressure_weak_gradient_le_shk_slope {Ω : Set V} [hΩ : IsClosed 
       ∀ ξ : V → V, IsCompactInteriorPressureTest Ω ξ →
         -pressurePairing ref (w μ) ξ = ∫ x : Ω, ⟪r x • v x, ξ x⟫ ∂ref := by
   let ν := μ.toProbabilityMeasure.toMeasure
-  let Q := compactPressureTests Ω
-  let div (ξ : Q) (x : Ω) := LinearMap.trace ℝ V (fderiv ℝ (ξ : V → V) (x : V)).toLinearMap
-  have hc (ξ : Q) : Continuous (div ξ) :=
-    (ξ.property.continuous_divergence).comp continuous_subtype_val
-  have hi (ξ : Q) : Integrable (fun x ↦ w μ x * div ξ x) ref := by
-    obtain ⟨B, hB⟩ := (ξ.property.hasCompactSupport_divergence).exists_bound_of_continuous
-      (ξ.property.continuous_divergence)
-    exact hw.mul_bdd (hc ξ).aestronglyMeasurable (ae_of_all _ fun x ↦ hB x)
-  let ξΩ (ξ : Q) (x : Ω) := (ξ : V → V) x
-  have hlp (ξ : Q) : MemLp (ξΩ ξ) 2 ν := by
-    obtain ⟨B, hB⟩ := ξ.property.2.1.exists_bound_of_continuous ξ.property.1.continuous
-    exact MemLp.of_bound (ξ.property.1.continuous.comp continuous_subtype_val).aestronglyMeasurable
-      B (ae_of_all _ fun x ↦ hB x)
-  let T : Q →ₗ[ℝ] Lp V 2 ν := {
-    toFun := fun ξ ↦ (hlp ξ).toLp _
-    map_add' := fun ξ η ↦ (hlp ξ).toLp_add (hlp η)
-    map_smul' := fun a ξ ↦ MemLp.toLp_const_smul a (hlp ξ) }
-  let J : Q →ₗ[ℝ] ℝ := {
-    toFun := fun ξ ↦ -pressurePairing ref (w μ) ξ
-    map_add' := by
-      intro ξ η
-      have he (x : Ω) : div (ξ + η) x = div ξ x + div η x := by
-        change LinearMap.trace ℝ V (fderiv ℝ ((ξ : V → V) + (η : V → V)) (x : V)).toLinearMap = _
-        rw [fderiv_add (ξ.property.1.differentiable (by norm_num) _)
-          (η.property.1.differentiable (by norm_num) _)]
-        exact map_add ..
-      change -(∫ x, w μ x * div (ξ + η) x ∂ref) = _
-      simp only [he, mul_add, integral_add (hi ξ) (hi η), neg_add]
-      rfl
-    map_smul' := by
-      intro a ξ
-      have he (x : Ω) : div (a • ξ) x = a * div ξ x := by
-        change LinearMap.trace ℝ V (fderiv ℝ (a • (ξ : V → V)) (x : V)).toLinearMap = _
-        rw [fderiv_const_smul (ξ.property.1.differentiable (by norm_num) _) a]
-        exact map_smul ..
-      change -(∫ x, w μ x * div (a • ξ) x ∂ref) = a * (-(∫ x, w μ x * div ξ x ∂ref))
-      simp only [he, mul_left_comm (w μ _) a, integral_const_mul, mul_neg] }
-  have heval (ξ : Q) : (T ξ : Ω → V) =ᵐ[ν] ξΩ ξ := (hlp ξ).coeFn_toLp
-  have hnorm (ξ : Q) : ‖T ξ‖ = Real.sqrt (∫ x : Ω, ‖ξΩ ξ x‖ ^ 2 ∂ν) := by
-    have hs := real_inner_self_eq_norm_sq (T ξ)
-    rw [MeasureTheory.L2.inner_def] at hs
-    simp only [real_inner_self_eq_norm_sq] at hs
-    rw [integral_congr_ae ((heval ξ).mono (fun x hx ↦ congrArg (fun y : V ↦ ‖y‖ ^ 2) hx))] at hs
-    rw [hs, Real.sqrt_sq (norm_nonneg _)]
-  obtain ⟨v, hv, hvξ⟩ := riesz_of_linear_test_bound T J
-    (EReal.toReal_nonneg (metricSlope_nonneg φ μ)) (by
-      intro ξ
-      change ‖-pressurePairing ref (w μ) ξ‖ ≤ _ * ‖T ξ‖
-      rw [norm_neg, Real.norm_eq_abs, hnorm]
-      exact compactPressure_pairing_le_shk_slope hvar hbot hμ hf ξ.property)
+  obtain ⟨v, hv, htest⟩ := weakGradient_of_test_bound ref ν hw
+    (EReal.toReal_nonneg (metricSlope_nonneg φ μ))
+    (fun ξ hξ ↦ compactPressure_pairing_le_shk_slope hvar hbot hμ hf hξ)
   have hiν : Integrable (fun x ↦ v x) ν := (Lp.memLp v).integrable (by norm_num)
   have hfinite : ∀ᵐ x ∂ref, ENNReal.ofReal (r x) < ⊤ := ae_of_all _ (fun _ ↦ ENNReal.ofReal_lt_top)
   have hchange (g : Ω → ℝ) : (∫ x, g x ∂ν) = ∫ x, r x * g x ∂ref := by
@@ -171,15 +189,8 @@ theorem compactPressure_weak_gradient_le_shk_slope {Ω : Set V} [hΩ : IsClosed 
       ← eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable v)]
     exact ENNReal.toReal_mono (Lp.eLpNorm_lt_top v).ne hle
   · intro ξ hξ
-    let a : Q := ⟨ξ, hξ⟩
-    calc
-      _ = ⟪v, T a⟫ := (hvξ a).symm
-      _ = ∫ x, ⟪v x, ξΩ a x⟫ ∂ν := by
-        rw [MeasureTheory.L2.inner_def]
-        exact integral_congr_ae ((heval a).mono (fun x hx ↦ congrArg (inner ℝ (v x)) hx))
-      _ = _ := by
-        rw [hchange]
-        simp only [real_inner_smul_left, a, ξΩ]
+    rw [htest ξ hξ, hchange]
+    simp only [real_inner_smul_left]
 
 variable {K : Set V} [CompactSpace K]
 

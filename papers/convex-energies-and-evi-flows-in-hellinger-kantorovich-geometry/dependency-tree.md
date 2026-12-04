@@ -1,6 +1,6 @@
 # Dependency tree
 
-156 statements, all formalised in Lean. For each: the statement, the Lean theorems, and the
+161 statements, all formalised in Lean. For each: the statement, the Lean theorems, and the
 statements it depends on. Names of Lean theorems are relative to the namespace `EVIPaper`.
 
 ## HK foundations in Lean (LMS18, LaM19)
@@ -1009,6 +1009,14 @@ Lean: `LaM22OriginalCompact.originalHK`, `LaM22OriginalCompact.originalSHK`, `La
 
 Depends on: `C4`, `FIX.dini-to-integral`, `FIX.lam22-endpoint`, `FIX.mm-finite-energy`, `cp:invariance`, `cp:main`, `cp:recovery`
 
+### `cp:negpowers-decay` — Convergence of the negative-power flows (Corollary 5.25)
+
+X compact convex with nonempty interior, (d,q) in the admissible range, S_t the EVI_0 flow of E_q on (P(X), SHK). The normalised Lebesgue measure is the unique minimiser, with energy -M, M = |X|^{1-q}. (i) energy gap <= pi^2/(8t) for t > 0. (ii) For 0 < c < M, T_c = pi^2/(8(M-c)), lambda_c = 2qc: SHK(S_t nu, minimiser) <= (pi/2) exp(-lambda_c (t-T_c)) for t >= T_c, and energy gap <= lambda_c pi^2 / (8 (exp(lambda_c (t-T_c)) - 1)) for t > T_c. Every initial probability; no lower bound on the diameter.
+
+Lean: `Sec5.cp_negpowers_decay`, `Sec5.zeroEVI_energy_gap`, `Sec5.sublevel_evi_of_convex`, `Sec5.decay_after_sublevel_entry`, `Sec5.negPowerEnergy_uniform_minimum`
+
+Depends on: `cp:main`, `prelim:EVIprop`, `tr:negpowers`
+
 ## Repairs and bridges
 
 ### `FIX.mm-finite-energy` — MM convergence from arbitrary finite-energy data
@@ -1234,3 +1242,31 @@ Omega in R^d closed convex with nonempty interior, bounded or unbounded; E a sum
 Lean: `Sec8.sub_powers_measure_data`, `Sec8.sub_powers_unbdd_regularizing_extension`, `Sec8.sub_powers_compact_regularizing_extension_of_linear_sublevels`, `IsLinearSublevelExtensionOn.power_energy_all_time`, `IsLinearSublevelExtensionOn.continuous_unique_map`, `powerEuclideanEnergy_mem_dom_iff_memLp`
 
 Depends on: `prelim:cone`, `sub:linear-extension`, `sub:powers-compact`
+
+### `sub:poincare` — Poincare inequality on a convex body (Lemma 8.14)
+
+Omega in R^d, d >= 1, compact convex with nonempty interior U. For w in H^1(U) with mean value w-bar: int_U (w - w-bar)^2 <= 2^{d-1} (diam Omega)^2 int_U |grad w|^2.
+
+Lean: `Sec8.ConvexPoincare.weak`
+
+### `sub:variance` — A variance inequality for powers (Lemma 8.15)
+
+mu a probability measure, p > 1, r >= 0 with integral 1 and w = r^{p-1/2} in L^2(mu), m the mean of w. Then int r^p dmu - 1 <= max{1/2, p-1} int (w-m)^2 dmu.
+
+Lean: `Sec8.power_variance`
+
+### `sub:hellinger` — Distance to equilibrium and energy (Lemma 8.16)
+
+p > 1, nu = rho Leb a probability on Omega with rho in L^p. Then HK^2(nu, normalised Lebesgue) <= int (sqrt rho - |Omega|^{-1/2})^2 <= |Omega|^{p-1}/(p-1) (int rho^p - |Omega|^{1-p}).
+
+Lean: `Sec8.power_equilibrium_distance`
+
+Depends on: `prelim:tg`
+
+### `sub:decay` — Exponential convergence of sums of powers (Theorem 8.17)
+
+Omega in R^d, d >= 1, compact convex with nonempty interior; E a sum of powers with positive coefficients alpha_i and exponents p_i > 1; u(t) the flow of Corollary 8.13 from an arbitrary probability; G(t) the energy gap to the normalised Lebesgue measure; kappa = C_P^{-2} min_i 4 alpha_i p_i^2 (p_i-1)^2 / ((2p_i-1)^2 max{1/2, p_i-1} |Omega|^{p_i-1}), C_P^2 = 2^{d-1} diam^2. Then G(t) <= exp(-kappa (t-t_0)) G(t_0) for 0 < t_0 <= t, and for every t > 0 and every i: SHK^2(u(t), equilibrium) <= (pi^2/8) HK^2 <= pi^2 |Omega|^{p_i-1} G(t) / (8 alpha_i (p_i-1)).
+
+Lean: `Sec8.sub_powers_decay`, `Sec8.sub_powers_density_h1`, `Sec8.sub_powers_density_l1`, `Sec8.IsBaseSolution.exp_decay_of_slope_gap`
+
+Depends on: `prelim:cone`, `prelim:tg`, `sub:hellinger`, `sub:poincare`, `sub:powers-measure-data`, `sub:restrict`, `sub:variance`

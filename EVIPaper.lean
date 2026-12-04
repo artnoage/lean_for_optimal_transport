@@ -547,6 +547,7 @@ public import EVIPaper.Sec2.MS.QuarterRate
 public import EVIPaper.Sec2.MS.FiniteEnergyGeodesic
 public import EVIPaper.Sec5.CompactMeasureMinimisers
 public import EVIPaper.Sec5.FiniteEnergyError
+public import EVIPaper.Sec5.SublevelDecay
 public import EVIPaper.Sec5.LaM22Normalization
 public import EVIPaper.Sec5.LaM22SmallComponent
 public import EVIPaper.Sec5.LaM22TestMeasures
@@ -687,6 +688,9 @@ public import EVIPaper.Sec8.LinearSublevelExtension -- codex, checkpoint 4df
 public import EVIPaper.Sec8.PowerDissipation
 public import EVIPaper.Sec8.PressureSobolev
 public import EVIPaper.Sec8.ClosedDomainSobolev
+public import EVIPaper.Sec8.InteriorMollification
+public import EVIPaper.Sec8.InteriorSobolevLimit
+public import EVIPaper.Sec8.ConvexBodyPoincare
 public import EVIPaper.Sec8.EuclideanDomainSobolev
 public import EVIPaper.Sec8.ConvexBodySobolev
 public import EVIPaper.Sec8.PowerDissipationSharp  -- codex, D2–D3 (4.7)
@@ -741,6 +745,22 @@ public import EVIPaper.Inst.Sec8.ConfinedHKExhaustion
 import EVIPaper.Found.E.DistributionalLineWeight
 import EVIPaper.Found.R.PowerStepAngles
 import EVIPaper.Inst.Sec7.NegativePowerSphericalStep
+
+-- codex. Power divergences, concentration, and equilibrium estimates.
+public import EVIPaper.Sec3.PowerDivergence
+public import EVIPaper.Sec3.PowerConcentration
+public import EVIPaper.Inst.Sec4.PowerDivergence
+public import EVIPaper.Sec8.PowerVariance
+public import EVIPaper.Sec8.EquilibriumDecay
+public import EVIPaper.Inst.Sec8.PowerEquilibrium
+
+-- codex. Positive-power equilibrium and nonlinear pressure estimates.
+public import EVIPaper.Found.E.HellingerBound
+public import EVIPaper.Sec8.PowerEquilibrium
+public import EVIPaper.Sec8.PowerPressureInverse
+public import EVIPaper.Sec8.PowerPressureMollification
+public import EVIPaper.Sec8.PowerPressureVariance
+public import EVIPaper.Sec8.PowerEquilibriumRate
 
 /-!
 # Sectioned Lean development for the paper in `papers/convex-energies-and-evi-flows-in-hellinger-kantorovich-geometry/`

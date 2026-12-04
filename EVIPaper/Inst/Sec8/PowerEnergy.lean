@@ -26,6 +26,8 @@ public import EVIPaper.Sec8.PowerSmoothingBounds
 public import EVIPaper.Sec8.PowerDissipationSharp
 public import EVIPaper.Sec8.PressureSobolev
 public import EVIPaper.Sec8.PressureL2
+public import EVIPaper.Sec8.PowerEquilibrium
+public import EVIPaper.Sec8.PowerEquilibriumRate
 public import EVIPaper.Sec8.PressureTimeMeasurability
 public import EVIPaper.Sec8.PressureGradientBochner
 public import EVIPaper.Sec8.PressureGradientBochnerUnbounded
@@ -6911,5 +6913,287 @@ theorem sub_powers_dim_one_unbdd_universal_bounds_sharp
 end SharpUniversalBounds
 
 end DomainSobolevApplications
+
+end EVIPaper.Sec8
+
+/-! ## Exponential convergence to the uniform probability (codex) -/
+
+namespace EVIPaper.Sec8
+
+open MeasureTheory Set Sec2
+open scoped ENNReal InnerProductSpace
+
+variable {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [Fintype ι] [Nonempty ι] {K : Set V}
+
+/-- The induced volume on a compact body with interior has positive finite mass. -/
+theorem powerBody_reference_volume (hK : IsCompact K) (hi : (interior K).Nonempty) :
+    let m := (volume : Measure V).comap (Subtype.val : K → V)
+    m.real univ = volume.real K ∧ 0 < m.real univ := by
+  intro m
+  have he : m.real univ = volume.real K := by
+    change (m univ).toReal = (volume K).toReal
+    rw [comap_subtype_coe_apply hK.measurableSet, Subtype.coe_image_univ]
+  exact ⟨he, he ▸ ENNReal.toReal_pos
+    ((isOpen_interior.measure_pos volume hi).trans_le (measure_mono interior_subset)).ne'
+    hK.measure_lt_top.ne⟩
+
+/-- The uniform equilibrium of the power flow on a compact body with interior. -/
+noncomputable def powerBodyEquilibrium (hK : IsCompact K) (hi : (interior K).Nonempty) :
+    SHKMeasure K :=
+  letI := finiteMeasure_comap_compact volume hK
+  powerEquilibrium _ (powerBody_reference_volume hK hi).2
+
+/-- The energy of the uniform equilibrium, including finiteness of the relaxed energy. -/
+theorem powerBody_equilibrium_energy (hK : IsCompact K) (hi : (interior K).Nonempty)
+    {α p : ι → ℝ} (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
+    letI : IsClosed K := hK.isClosed
+    powerEuclideanEnergy (Ω := K) volume (fun i ↦ (hα i).le) hp (powerBodyEquilibrium hK hi) =
+      ((∑ i, α i*(volume.real K)^(1-p i) : ℝ) : EReal) := by
+  let _ : IsClosed K := hK.isClosed
+  let m := (volume : Measure V).comap (Subtype.val : K → V)
+  let _ : IsFiniteMeasure m := finiteMeasure_comap_compact volume hK
+  let eq := powerBodyEquilibrium hK hi
+  let φ := powerEuclideanEnergy (Ω := K) volume (fun i ↦ (hα i).le) hp
+  let P := Finset.univ.sup' Finset.univ_nonempty p
+  have hmax (i : ι) : p i ≤ P := Finset.le_sup' p (Finset.mem_univ i)
+  obtain ⟨j,_,hj⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := ι)) p
+  have hatt : ∃ j, 0 < α j ∧ p j = P := ⟨j,hα j,hj.symm⟩
+  obtain ⟨hvol,hV⟩ := powerBody_reference_volume hK hi
+  have he : measureDensity eq.toHKMeasure m =ᵐ[m] fun _ ↦ (m.real univ)⁻¹ :=
+    powerEquilibrium_density m hV
+  have hac : eq.toProbabilityMeasure.toMeasure ≪ m := Measure.smul_absolutelyContinuous
+  have hdom : eq ∈ dom φ := (powerEuclideanEnergy_mem_dom_iff_memLp volume
+    (fun i ↦ (hα i).le) hp hmax hatt eq).mpr ⟨hac, (memLp_congr_ae he).mpr (memLp_const _)⟩
+  have hbot : NeverBot φ := fun z ↦ (EReal.bot_lt_zero.trans_le
+    (powerRelaxedEnergy_nonneg m (fun i ↦ (hα i).le) (fun i ↦ (hp i).le) z.toHKMeasure)).ne'
+  obtain ⟨_,_,_,_,_,_,_,henergy⟩ :=
+    powerEuclidean_finite_density_data volume (fun i ↦ (hα i).le) hp hmax hatt eq hdom
+  change φ eq = _
+  rw [← coe_toReal_of_mem_dom hbot hdom]
+  congr 1
+  calc (φ eq).toReal = ∫ x, powerE α p (measureDensity eq.toHKMeasure m x) ∂m := henergy
+       _ = ∫ _ : K, powerE α p (m.real univ)⁻¹ ∂m := integral_congr_ae (he.mono fun _ hx ↦ congrArg _ hx)
+       _ = ∑ i, α i*(volume.real K)^(1-p i) := by
+         rw [integral_const, smul_eq_mul, powerE, Finset.mul_sum, ← hvol]
+         apply Finset.sum_congr rfl
+         intro i _
+         rw [Real.inv_rpow hV.le, Real.rpow_sub hV, Real.rpow_one, div_eq_mul_inv]
+         ring
+
+/-- The spatial slope inequality for the actual SHK energy on the whole finite-energy
+domain. Its pressure representative comes from the proved transport first variation. -/
+theorem powerEuclidean_slope_equilibrium_gap (hK : IsCompact K) (hc : Convex ℝ K)
+    (hi : (interior K).Nonempty) (hd : 1 ≤ Module.finrank ℝ V) {α p : ι → ℝ}
+    (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
+    letI : IsClosed K := hK.isClosed
+    let φ := powerEuclideanEnergy (Ω := K) volume (fun i ↦ (hα i).le) hp
+    let κ := PowerEquilibriumRate.rate α p (volume.real K)
+      (PowerEquilibriumRate.poincareConstant (Module.finrank ℝ V) K)
+    ∀ μ ∈ dom φ, ∀ b : ℝ, metricSlope φ μ ≤ (b : EReal) →
+      κ*((φ μ).toReal - (φ (powerBodyEquilibrium hK hi)).toReal) ≤ b^2 := by
+  let _ : IsClosed K := hK.isClosed
+  intro φ κ μ hμ b hsb
+  let m := (volume : Measure V).comap (Subtype.val : K → V)
+  let P := Finset.univ.sup' Finset.univ_nonempty p
+  have hmax (i : ι) : p i ≤ P := Finset.le_sup' p (Finset.mem_univ i)
+  obtain ⟨j,_,hj⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := ι)) p
+  have hatt : ∃ j, 0 < α j ∧ p j = P := ⟨j,hα j,hj.symm⟩
+  obtain ⟨_,hwith,hr,hr0,hiρ,hmass,hm,he⟩ :=
+    powerEuclidean_finite_density_data volume (fun i ↦ (hα i).le) hp hmax hatt μ hμ
+  have hsf : metricSlope φ μ < ⊤ := hsb.trans_lt (EReal.coe_lt_top _)
+  obtain ⟨hw,v,hvn,hmi,_,hweak⟩ := powerEuclidean_pressure_weak_gradient volume hc
+    (fun i ↦ (hα i).le) hp hmax hatt μ hμ hsf
+  obtain ⟨hki,hkn⟩ := density_kinetic_integral m μ.toProbabilityMeasure.toMeasure hr hr0 hwith v
+  obtain ⟨hvol,hV⟩ := powerBody_reference_volume hK hi
+  have hsp := PowerEquilibriumRate.spatial_gap hK hc (hvol ▸ hV) hd hα hp hr0
+    hiρ hmass hm hw hmi hki hweak
+  have hsb' : (metricSlope φ μ).toReal ≤ b := by
+    have hnb := (EReal.bot_lt_zero.trans_le (metricSlope_nonneg φ μ)).ne'
+    exact EReal.coe_le_coe_iff.mp ((EReal.coe_toReal hsf.ne hnb).le.trans hsb)
+  have heq : φ (powerBodyEquilibrium hK hi) = _ := powerBody_equilibrium_energy hK hi hα hp
+  rw [heq, EReal.toReal_coe, he]
+  exact hsp.trans (hkn.le.trans (pow_le_pow_left₀ (norm_nonneg v) (hvn.trans hsb') 2))
+
+omit [Nonempty ι] in
+private theorem integral_powerE_sub_uniform {X : Type*} [MeasurableSpace X] (m : Measure X)
+    {ρ : X → ℝ} {α p : ι → ℝ} (hm : ∀ i, Integrable (fun x ↦ ρ x ^ p i) m) (v : ℝ) :
+    (∫ x, powerE α p (ρ x) ∂m) - ∑ i, α i * v^(1-p i) =
+      ∑ i, α i * ((∫ x, ρ x ^ p i ∂m) - v^(1-p i)) := by
+  unfold powerE
+  rw [integral_finsetSum Finset.univ (f := fun i x ↦ α i * ρ x ^ p i)
+    (fun i _ ↦ (hm i).const_mul _), ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ ↦ by rw [integral_const_mul, mul_sub]
+
+/-- Theorem 8.17 (`sub:decay`). The unique continuous extension of the finite-energy flow
+of Corollary 8.13 decays to uniform equilibrium at the printed rate from every initial
+probability, including singular data, with the printed multicomponent distance constants. -/
+theorem sub_powers_decay (hK : IsCompact K) (hc : Convex ℝ K) (hi : (interior K).Nonempty)
+    (hd : 1 ≤ Module.finrank ℝ V) {α p : ι → ℝ} (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
+    letI : IsClosed K := hK.isClosed
+    let P := Finset.univ.sup' Finset.univ_nonempty p
+    let φ := powerEuclideanEnergy (Ω := K) volume (fun i ↦ (hα i).le) hp
+    let eq := powerBodyEquilibrium hK hi
+    let κ := PowerEquilibriumRate.rate α p (volume.real K)
+      (PowerEquilibriumRate.poincareConstant (Module.finrank ℝ V) K)
+    ∃ S F : ℝ → SHKMeasure K → SHKMeasure K,
+      (∀ ν ∈ dom φ, S 0 ν = ν ∧ IsSublevelSolution φ (powerLam P) (fun t ↦ S t ν)) ∧
+      IsLinearSublevelExtensionOn φ S F univ 0 (P*2^(P+1)) 0 ∧
+      (∀ t ≥ 0, Continuous (F t) ∧ ∀ G : SHKMeasure K → SHKMeasure K, Continuous G →
+        (∀ ν ∈ dom φ, G ν = S t ν) → G = F t) ∧
+      φ eq = ((∑ i, α i*(volume.real K)^(1-p i) : ℝ) : EReal) ∧ 0 < κ ∧
+      (∀ ν s t, 0 < s → s ≤ t → F s ν ∈ dom φ ∧ F t ν ∈ dom φ ∧
+        (φ (F t ν)).toReal - (φ eq).toReal ≤
+          Real.exp (-(κ*(t-s)))*((φ (F s ν)).toReal - (φ eq).toReal)) ∧
+      (∀ ν t, 0 < t → ∀ i, dist (F t ν) eq^2 ≤
+        Real.pi^2/8*hkDistance (F t ν).toHKMeasure eq.toHKMeasure^2 ∧
+        Real.pi^2/8*hkDistance (F t ν).toHKMeasure eq.toHKMeasure^2 ≤
+          Real.pi^2*(volume.real K)^(p i-1)/(8*α i*(p i-1))*
+            ((φ (F t ν)).toReal - (φ eq).toReal)) := by
+  let _ : IsClosed K := hK.isClosed
+  intro P φ eq κ
+  let m := (volume : Measure V).comap (Subtype.val : K → V)
+  let _ : IsFiniteMeasure m := finiteMeasure_comap_compact volume hK
+  obtain ⟨hvol,hV⟩ := powerBody_reference_volume hK hi
+  have hv : 0 < volume.real K := hvol ▸ hV
+  have hκ : 0 < κ := PowerEquilibriumRate.rate_pos hα hp hv
+    (PowerEquilibriumRate.poincareConstant_pos hK hv hd)
+  have heq : φ eq = _ := powerBody_equilibrium_energy hK hi hα hp
+  obtain ⟨S,F,hS,hF,hunique,_,_,_⟩ := sub_powers_measure_data hc hi hα hp
+  refine ⟨S,F,hS,hF,hunique,heq,hκ,?_,?_⟩
+  · intro ν s t hs hst
+    have hh := hF.shift_solution (fun z hz ↦ (hS z hz).2) (mem_univ ν) (half_pos hs)
+    have hb : NeverBot φ := fun z ↦ (EReal.bot_lt_zero.trans_le (powerRelaxedEnergy_nonneg m
+      (fun i ↦ (hα i).le) (fun i ↦ (hp i).le) z.toHKMeasure)).ne'
+    have hlsc : LowerSemicontinuous φ := (lowerSemicontinuous_powerRelaxedEnergy_ball m
+      (subdomainReference_closedBall_ne_top volume hK.isClosed) (fun i ↦ (hα i).le)
+      (fun i ↦ (hp i).le)).comp SHKMeasure.lipschitzWith_toHKMeasure.continuous
+    have ht := (hh.isBaseSolution_initial hb).exp_decay_of_slope_gap hb hlsc hκ.le
+      (powerEuclidean_slope_equilibrium_gap hK hc hi hd hα hp)
+      (s := s-s/2) (t := t-s/2) (by linarith) (by linarith)
+    simp only [add_sub_cancel, sub_sub_sub_cancel_right] at ht
+    exact ⟨hF.enters ν (mem_univ ν) s hs, hF.enters ν (mem_univ ν) t (hs.trans_le hst), ht⟩
+  · intro ν t ht i
+    have hmax (l : ι) : p l ≤ P := Finset.le_sup' p (Finset.mem_univ l)
+    obtain ⟨j,_,hj⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := ι)) p
+    obtain ⟨hac,_,_,_,_,_,hm,he⟩ := powerEuclidean_finite_density_data volume
+      (fun l ↦ (hα l).le) hp hmax ⟨j,hα j,hj.symm⟩ (F t ν) (hF.enters ν (mem_univ ν) t ht)
+    rw [heq, EReal.toReal_coe, he, ← hvol, integral_powerE_sub_uniform m hm]
+    exact power_equilibrium_sum_distance m hV (F t ν) hα hp hac hm i
+
+/-- Step 3 of Theorem 8.17. Each density power of the unique continuous SHK power
+flow belongs to the distributional `H¹` graph at every positive time, for every
+initial probability and every exponent in the energy. -/
+theorem sub_powers_density_h1 (hK : IsCompact K) (hc : Convex ℝ K)
+    (hi : (interior K).Nonempty) (hd : 1 ≤ Module.finrank ℝ V)
+    {α p : ι → ℝ} (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
+    letI : IsClosed K := hK.isClosed
+    letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
+    let ref := (volume : Measure V).comap (Subtype.val : K → V)
+    letI : IsFiniteMeasure ref := finiteMeasure_comap_compact volume hK
+    let P := Finset.univ.sup' Finset.univ_nonempty p
+    let φ := powerEuclideanEnergy (Ω := K) volume (fun i ↦ (hα i).le) hp
+    ∃ S F : ℝ → SHKMeasure K → SHKMeasure K,
+      (∀ ν ∈ dom φ, S 0 ν = ν ∧ IsSublevelSolution φ (powerLam P) (fun t ↦ S t ν)) ∧
+      IsLinearSublevelExtensionOn φ S F univ 0 (P*2^(P+1)) 0 ∧
+      (∀ t ≥ 0, Continuous (F t) ∧ ∀ G : SHKMeasure K → SHKMeasure K, Continuous G →
+        (∀ ν ∈ dom φ, G ν = S t ν) → G = F t) ∧
+      ∀ ν t, 0 < t → ∀ i,
+        let ρ := measureDensity (F t ν).toHKMeasure ref
+        let f (x : K) := ρ x ^ (p i-1/2)
+        ∃ hf : MemLp f 2 ref, ∃ g : Lp V 2 ref, (hf.toLp f, g) ∈ interiorPressureH1 ref := by
+  let _ : IsClosed K := hK.isClosed
+  let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  intro ref
+  let _ : IsFiniteMeasure ref := finiteMeasure_comap_compact volume hK
+  intro P φ
+  obtain ⟨S, F, hS, hF, huniq, _, _, _⟩ := sub_powers_measure_data hc hi hα hp
+  refine ⟨S, F, hS, hF, huniq, ?_⟩
+  intro ν t ht i ρ f
+  have hdom := hF.enters ν (mem_univ ν) t ht
+  have hshift := hF.shift_solution (fun z hz ↦ (hS z hz).2) (mem_univ ν) (half_pos ht)
+  have hb : NeverBot φ := fun z ↦ (EReal.bot_lt_zero.trans_le (powerRelaxedEnergy_nonneg ref
+    (fun j ↦ (hα j).le) (fun j ↦ (hp j).le) z.toHKMeasure)).ne'
+  have hlsc : LowerSemicontinuous φ := (lowerSemicontinuous_powerRelaxedEnergy_ball ref
+    (subdomainReference_closedBall_ne_top volume hK.isClosed) (fun j ↦ (hα j).le)
+    (fun j ↦ (hp j).le)).comp SHKMeasure.lipschitzWith_toHKMeasure.continuous
+  have hs : metricSlope φ (F t ν) < ⊤ := by
+    have H := ((hshift.isBaseSolution_initial hb).metricSlope_le_metricSpeed hb hlsc
+      (t := t-t/2) (by linarith)).trans_lt (EReal.coe_lt_top _)
+    simpa only [add_sub_cancel] using H
+  have hmax (j : ι) : p j ≤ P := Finset.le_sup' p (Finset.mem_univ j)
+  obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := ι)) p
+  have hatt : ∃ j, 0 < α j ∧ p j = P := ⟨j, hα j, hj.symm⟩
+  obtain ⟨_, hwith, hr, hr0, hρi, _, _, _⟩ :=
+    powerEuclidean_finite_density_data volume (fun j ↦ (hα j).le) hp hmax hatt (F t ν) hdom
+  obtain ⟨hw, v, _, hm, _, hv⟩ := powerEuclidean_pressure_weak_gradient volume hc
+    (fun j ↦ (hα j).le) hp hmax hatt (F t ν) hdom hs
+  have hki := (density_kinetic_integral ref (F t ν).toProbabilityMeasure.toMeasure hr hr0 hwith v).1
+  obtain ⟨hvol, hV⟩ := powerBody_reference_volume hK hi
+  obtain ⟨⟨hLp, _⟩, hgrad⟩ := PowerPressureVariance.spatial_with_weak_gradient hK hc
+    (hvol ▸ hV) hd hα hp hr0 hρi hw hm hki hv
+  have hf : MemLp f 2 ref := hLp i
+  obtain ⟨g, hg⟩ := hgrad i
+  refine ⟨hf, g, (mem_interiorPressureH1_iff ref _).2 ?_⟩
+  intro ξ hξ
+  have hpair : pressurePairing ref (hf.toLp f) ξ = pressurePairing ref f ξ :=
+    integral_congr_ae (hf.coeFn_toLp.mono fun x hx ↦ congrArg
+      (fun a : ℝ ↦ a * LinearMap.trace ℝ V (fderiv ℝ ξ (x : V)).toLinearMap) hx)
+  rw [hpair]
+  exact hg ξ ((isCompactInteriorPressureTest_iff_of_compact hK ξ).2 hξ)
+
+/-- The L¹ estimate following Theorem 8.17. At every positive time the actual flow
+has a density. Its squared L¹ distance to the uniform density is bounded by four times
+the Hellinger integral, and hence by the energy gap with each printed coefficient. -/
+theorem sub_powers_density_l1 (hK : IsCompact K) (hc : Convex ℝ K)
+    (hi : (interior K).Nonempty) (hd : 1 ≤ Module.finrank ℝ V)
+    {α p : ι → ℝ} (hα : ∀ i, 0 < α i) (hp : ∀ i, 1 < p i) :
+    letI : IsClosed K := hK.isClosed
+    let ref := (volume : Measure V).comap (Subtype.val : K → V)
+    letI : IsFiniteMeasure ref := finiteMeasure_comap_compact volume hK
+    let P := Finset.univ.sup' Finset.univ_nonempty p
+    let φ := powerEuclideanEnergy (Ω := K) volume (fun i ↦ (hα i).le) hp
+    let eq := powerBodyEquilibrium hK hi
+    let v := volume.real K
+    ∃ S F : ℝ → SHKMeasure K → SHKMeasure K,
+      (∀ ν ∈ dom φ, S 0 ν = ν ∧ IsSublevelSolution φ (powerLam P) (fun t ↦ S t ν)) ∧
+      IsLinearSublevelExtensionOn φ S F univ 0 (P*2^(P+1)) 0 ∧
+      (∀ t ≥ 0, Continuous (F t) ∧ ∀ G : SHKMeasure K → SHKMeasure K, Continuous G →
+        (∀ ν ∈ dom φ, G ν = S t ν) → G = F t) ∧
+      ∀ ν t, 0 < t →
+        (F t ν).toProbabilityMeasure.toMeasure ≪ ref ∧
+        let ρ := measureDensity (F t ν).toHKMeasure ref
+        let H := ∫ x, (Real.sqrt (ρ x) - (Real.sqrt v)⁻¹)^2 ∂ref
+        (∫ x, |ρ x - v⁻¹| ∂ref)^2 ≤ 4*H ∧
+          ∀ i, 4*H ≤ 4*v^(p i-1)/(α i*(p i-1))*((φ (F t ν)).toReal - (φ eq).toReal) := by
+  let _ : IsClosed K := hK.isClosed
+  intro ref
+  let _ : IsFiniteMeasure ref := finiteMeasure_comap_compact volume hK
+  intro P φ eq v
+  obtain ⟨S, F, hS, hF, huniq, heq, _, _, _⟩ := sub_powers_decay hK hc hi hd hα hp
+  refine ⟨S, F, hS, hF, huniq, ?_⟩
+  intro ν t ht
+  have hmax (i : ι) : p i ≤ P := Finset.le_sup' p (Finset.mem_univ i)
+  obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := ι)) p
+  obtain ⟨hac, _, _, hρ0, hρ, hmass, hm, he⟩ := powerEuclidean_finite_density_data volume
+    (fun i ↦ (hα i).le) hp hmax ⟨j, hα j, hj.symm⟩ (F t ν) (hF.enters ν (mem_univ ν) t ht)
+  obtain ⟨hvol, hv⟩ := powerBody_reference_volume hK hi
+  change ref.real univ = v at hvol
+  have hv' : 0 < v := hvol ▸ hv
+  refine ⟨hac, ?_⟩
+  intro ρ H
+  have hu : (∫ _ : K, v⁻¹ ∂ref) = 1 := by
+    rw [integral_const, smul_eq_mul, hvol, mul_inv_cancel₀ hv'.ne']
+  have hl := density_l1_sq_le_four_hellinger ref hρ (integrable_const v⁻¹)
+    (.of_forall hρ0) (.of_forall fun _ ↦ (inv_pos.mpr hv').le) hmass hu
+  refine ⟨by simpa only [Real.sqrt_inv] using hl, ?_⟩
+  intro i
+  have hH := power_equilibrium_sum_hellinger ref hv (F t ν) hα hp hac hm i
+  change φ eq = ((∑ l, α l*v^(1-p l) : ℝ) : EReal) at heq
+  change (φ (F t ν)).toReal = ∫ x, powerE α p (ρ x) ∂ref at he
+  rw [heq, EReal.toReal_coe, he, integral_powerE_sub_uniform ref hm v]
+  dsimp only at hH
+  rw [hvol] at hH
+  exact (mul_le_mul_of_nonneg_left hH (by norm_num : (0 : ℝ) ≤ 4)).trans_eq (by ring)
 
 end EVIPaper.Sec8

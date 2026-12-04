@@ -9,6 +9,9 @@ public import EVIPaper.Sec5.CompactMeasureRegularity
 public import EVIPaper.Sec5.MSDischarge
 public import EVIPaper.Sec5.CompactMeasureMinimisers
 public import EVIPaper.Sec5.FiniteEnergyError
+public import EVIPaper.Sec5.SublevelDecay
+public import EVIPaper.Inst.Sec4.NegativePowerEnergy
+public import EVIPaper.Found.M.ConvexSupport
 import Mathlib.Tactic
 
 /-! codex. The invariant sets, compact flow and weak-to-strong implication for the
@@ -210,5 +213,123 @@ theorem cp_main_shk_finite_energy (hE : IsEnergyDensity E) {lam : ℝ} :
     cp_scheme_shk_interpolant reference hE hw⟩
 
 end CompactEuclidean
+
+end EVIPaper.Sec5
+
+namespace EVIPaper.Sec5
+
+open MeasureTheory Set Sec2 Sec3 Sec4
+open scoped ENNReal
+
+/-- The value of the negative power at the normalised reference and its sharp lower bound
+for every probability, including singular probabilities. codex. -/
+theorem negPowerEnergy_uniform_minimum {X : Type*} [MeasurableSpace X] [Nonempty X]
+    (m : Measure X) [IsFiniteMeasure m] (hm : 0 < m.real univ)
+    {q : ℝ} (hq : 0 < q) (hq' : q < 1) :
+    let μ : FiniteMeasure X := ⟨m, inferInstance⟩
+    let w : SHKMeasure X := ⟨μ.normalize⟩
+    negPowerEnergy m q w.toHKMeasure = -(m.real univ ^ (1 - q)) ∧
+      ∀ ν : SHKMeasure X, -(m.real univ ^ (1 - q)) ≤ negPowerEnergy m q ν.toHKMeasure := by
+  intro μ w
+  have hmass : (μ.mass : ℝ) = m.real univ := rfl
+  have hμ : μ ≠ 0 := (FiniteMeasure.mass_nonzero_iff _).1 (by
+    intro h; rw [← hmass, h] at hm; simp at hm)
+  have href : negPowerEnergy m q ⟨μ⟩ = -m.real univ := by
+    have hρ : (fun x ↦ measureDensity ⟨μ⟩ m x ^ q) =ᵐ[m] (fun _ ↦ (1 : ℝ)) := by
+      filter_upwards [Measure.rnDeriv_self (μ := m)] with x hx
+      change (m.rnDeriv m x).toReal ^ q = 1
+      simp [hx]
+    simp [negPowerEnergy, integral_congr_ae hρ]
+  constructor
+  · change negPowerEnergy m q ⟨μ.normalize.toFiniteMeasure⟩ = _
+    rw [negPowerEnergy_normalize m q μ hμ, href, hmass, mul_neg, neg_inj,
+      ← Real.rpow_add_one hm.ne']
+    congr 1; ring
+  · intro ν
+    have h := negPowerEnergy_holder_lower m hq hq' ν.toHKMeasure
+    have hone : ν.toHKMeasure.toFiniteMeasure.toMeasure.real univ = 1 := by
+      change (ν.toProbabilityMeasure : Measure X).real univ = 1
+      simp [Measure.real]
+    simpa [hone] using h
+
+/-- **Corollary `cp:negpowers-decay` on actual probability measures.** The equilibrium
+is normalised restricted Haar measure and `M = |K|^(1-q)`. The compact EVI flow exists
+under the printed hypotheses. Every such flow obeys both bounds for every initial
+probability, without a lower bound on the diameter. codex. -/
+theorem cp_negpowers_decay {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    (m : Measure V) [m.IsAddHaarMeasure] {K : Set V} (hK : IsCompact K)
+    (hconv : Convex ℝ K) (hi : (interior K).Nonempty) {q : ℝ}
+    (hr : QRange (Module.finrank ℝ V) q) :
+    letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
+    letI : Nonempty K := (hi.mono interior_subset).to_subtype
+    let ref := m.comap (Subtype.val : K → V)
+    letI : IsFiniteMeasure ref := finiteMeasure_comap_compact m hK
+    let w : SHKMeasure K := ⟨FiniteMeasure.normalize (⟨ref, inferInstance⟩ : FiniteMeasure K)⟩
+    let E := fun ν : SHKMeasure K ↦ negPowerEnergy ref q ν.toHKMeasure
+    let M := m.real K ^ (1 - q)
+    E w = -M ∧ (∀ ν, E w ≤ E ν ∧ (E ν = E w → ν = w)) ∧
+      (∃ S, IsEVIFlow (fun ν ↦ (E ν : EReal)) 0 univ S) ∧
+      ∀ S, IsEVIFlow (fun ν ↦ (E ν : EReal)) 0 univ S → ∀ ν,
+        (∀ t, 0 < t → E (S t ν) - E w ≤ Real.pi ^ 2 / (8 * t)) ∧
+        ∀ c, 0 < c → c < M →
+          let T := Real.pi ^ 2 / (8 * (M - c))
+          let lam := 2 * q * c
+          (∀ t, T ≤ t → E (S t ν) ≤ -c) ∧
+          (∀ t, T ≤ t → dist (S t ν) w ≤ Real.pi / 2 * Real.exp (-lam * (t - T))) ∧
+          ∀ t, T < t → E (S t ν) - E w ≤ lam * Real.pi ^ 2 /
+            (8 * (Real.exp (lam * (t - T)) - 1)) := by
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  let : Nonempty K := (hi.mono interior_subset).to_subtype
+  let ref := m.comap (Subtype.val : K → V)
+  let : IsFiniteMeasure ref := finiteMeasure_comap_compact m hK
+  let : ref.IsOpenPosMeasure := isOpenPosMeasure_comap_convex m hK.measurableSet hconv hi
+  let : GeodesicSpace (SHKMeasure K) := shk_geodesicSpace_closed_convex hK.isClosed hconv
+  intro _ w E M
+  have hvol : ref.real univ = m.real K := by
+    simp [Measure.real, ref, (MeasurableEmbedding.subtype_coe hK.measurableSet).comap_apply]
+  have hpos : 0 < ref.real univ :=
+    ENNReal.toReal_pos (isOpen_univ.measure_ne_zero ref univ_nonempty) (measure_ne_top _ _)
+  have hM : 0 < M := Real.rpow_pos_of_pos (hvol ▸ hpos) _
+  obtain ⟨hq, hq'⟩ : 0 < q ∧ q < 1 := by rcases hr with ⟨_, hl, hh⟩ | ⟨_, rfl⟩ <;> constructor <;> linarith
+  obtain ⟨hw, hmin⟩ := negPowerEnergy_uniform_minimum ref hpos hq hq'
+  rw [hvol] at hw hmin
+  change E w = -M at hw
+  have hmin' (ν) : E w ≤ E ν := hw.trans_le (hmin ν)
+  have hlevel {c : ℝ} (hc : 0 < c) :
+      IsLamConvexBetween (fun ν ↦ (E ν : EReal)) (2 * q * c) {ν | E ν ≤ -c} :=
+    fun _ hg ha hb ↦ (tr_negpowers_sublevel_on_measures m hK.isClosed hr hc hg ha hb).2.1
+  have hE := isEnergyDensity_neg_rpow hq hq'.le
+  let ψ := fun ν : SHKMeasure K ↦ relaxedEnergy (negPow q) hE ref ν.toHKMeasure
+    (energyNegative_ne_top_of_finite_reference hE ref ν.toHKMeasure)
+  have he : (fun ν ↦ (E ν : EReal)) = ψ :=
+    funext fun ν ↦ negPowerEnergy_eq_relaxedEnergy ref hq hq' ν.toHKMeasure
+  have hlsc : LowerSemicontinuous (fun ν ↦ (E ν : EReal)) := by
+    rw [he]; exact LSC.lowerSemicontinuous_relaxedEnergy_shk_finite ref hE
+  refine ⟨hw, fun ν ↦ ⟨hmin' ν, ?_⟩, ?_, ?_⟩
+  · exact eq_of_min_on_convex_sublevel (by positivity : 0 < 2 * q * (M / 2))
+      (hlevel (by positivity)) (by rw [hw]; linarith) hmin'
+  · have hweak : WeaklyGeodesicallyConvex (fun ν ↦ (E ν : EReal)) 0 :=
+      prelim_rem_convexity_i_strong_weak (tr_negpowers_shk_on_measures m hK.isClosed hr)
+    rw [he] at hweak ⊢
+    obtain ⟨S, hS, _⟩ := cp_main_shk_flow ref hE hweak
+    exact ⟨S, hS⟩
+  · intro S hS ν
+    have hd := SHKMeasure.sphere (X := K) |>.dist_le_pi_div_two
+    constructor
+    · intro t ht
+      convert zeroEVI_energy_gap hlsc hS hd ν w ht using 1
+      ring
+    · intro c hc hcM T lam
+      have h := decay_after_sublevel_entry hlsc hS (by positivity) hd w hw hmin' hcM
+        (by positivity : 0 < 2 * q * c) (hlevel hc) ν
+      have hT : (Real.pi / 2) ^ 2 / (2 * (M - c)) = T := by
+        dsimp [T]; field_simp [sub_ne_zero.mpr hcM.ne']; ring
+      dsimp only at h
+      rw [hT] at h
+      refine ⟨h.1, h.2.1, fun t ht ↦ (h.2.2 t ht).trans_eq ?_⟩
+      change lam * (Real.pi / 2) ^ 2 / (2 * (Real.exp (lam * (t - T)) - 1)) = _
+      rw [mul_comm 2, mul_comm 8, ← div_div, ← div_div]
+      ring
 
 end EVIPaper.Sec5

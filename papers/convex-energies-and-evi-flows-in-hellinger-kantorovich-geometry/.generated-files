@@ -48,6 +48,7 @@ EVIPaper/Found/E/HKGeodesicExistence.lean
 EVIPaper/Found/E/HKLocalAngles.lean
 EVIPaper/Found/E/HKRayEnergy.lean
 EVIPaper/Found/E/HKSingularEnergy.lean
+EVIPaper/Found/E/HellingerBound.lean
 EVIPaper/Found/E/HopfLaxAbsoluteTransport.lean
 EVIPaper/Found/E/HopfLaxCharacteristicBallBounds.lean
 EVIPaper/Found/E/HopfLaxCharacteristicChord.lean
@@ -421,6 +422,7 @@ EVIPaper/Inst/Sec4/ConfinedNegativePower.lean
 EVIPaper/Inst/Sec4/InternalEnergy.lean
 EVIPaper/Inst/Sec4/LMSNecessity.lean
 EVIPaper/Inst/Sec4/NegativePowerEnergy.lean
+EVIPaper/Inst/Sec4/PowerDivergence.lean
 EVIPaper/Inst/Sec4/ReactionEnergy.lean
 EVIPaper/Inst/Sec5/ActualCompactFlow.lean
 EVIPaper/Inst/Sec5/AffineHKStep.lean
@@ -459,6 +461,7 @@ EVIPaper/Inst/Sec8/ConfinedHKExhaustion.lean
 EVIPaper/Inst/Sec8/ConfinedSHKSublevel.lean
 EVIPaper/Inst/Sec8/EuclideanMMSchemes.lean
 EVIPaper/Inst/Sec8/PowerEnergy.lean
+EVIPaper/Inst/Sec8/PowerEquilibrium.lean
 EVIPaper/Inst/Sec8/WeightedLineFlows.lean
 EVIPaper/Inst/Sec8/WeightedPowerEstimates.lean
 EVIPaper/Sec2/Cone.lean
@@ -497,6 +500,8 @@ EVIPaper/Sec2/ZeroDimensionalConvexity.lean
 EVIPaper/Sec3/MidpointDilution.lean
 EVIPaper/Sec3/Obstruction.lean
 EVIPaper/Sec3/Planar.lean
+EVIPaper/Sec3/PowerConcentration.lean
+EVIPaper/Sec3/PowerDivergence.lean
 EVIPaper/Sec3/Powers.lean
 EVIPaper/Sec3/ReactionExpansions.lean
 EVIPaper/Sec3/ReactionObstruction.lean
@@ -579,6 +584,7 @@ EVIPaper/Sec5/SHKDensityHorizon.lean
 EVIPaper/Sec5/SHKDensityStep.lean
 EVIPaper/Sec5/Scheme.lean
 EVIPaper/Sec5/SphericalDensityClass.lean
+EVIPaper/Sec5/SublevelDecay.lean
 EVIPaper/Sec6/CompactHKTightness.lean
 EVIPaper/Sec6/Comparison.lean
 EVIPaper/Sec6/DirectMinimiser.lean
@@ -605,10 +611,14 @@ EVIPaper/Sec7/PlanGrowthVariation.lean
 EVIPaper/Sec7/SHKMeasureExhaustion.lean
 EVIPaper/Sec7/SHKSchemeTightness.lean
 EVIPaper/Sec8/ClosedDomainSobolev.lean
+EVIPaper/Sec8/ConvexBodyPoincare.lean
 EVIPaper/Sec8/ConvexBodySobolev.lean
+EVIPaper/Sec8/EquilibriumDecay.lean
 EVIPaper/Sec8/EuclideanDomainSobolev.lean
 EVIPaper/Sec8/Generation.lean
 EVIPaper/Sec8/InstantCreationSequence.lean
+EVIPaper/Sec8/InteriorMollification.lean
+EVIPaper/Sec8/InteriorSobolevLimit.lean
 EVIPaper/Sec8/IsometricSublevel.lean
 EVIPaper/Sec8/LinearSublevelExtension.lean
 EVIPaper/Sec8/Main.lean
@@ -616,9 +626,15 @@ EVIPaper/Sec8/MetricSpeed.lean
 EVIPaper/Sec8/PowerDensityBarrier.lean
 EVIPaper/Sec8/PowerDissipation.lean
 EVIPaper/Sec8/PowerDissipationSharp.lean
+EVIPaper/Sec8/PowerEquilibrium.lean
+EVIPaper/Sec8/PowerEquilibriumRate.lean
 EVIPaper/Sec8/PowerExtension.lean
+EVIPaper/Sec8/PowerPressureInverse.lean
+EVIPaper/Sec8/PowerPressureMollification.lean
+EVIPaper/Sec8/PowerPressureVariance.lean
 EVIPaper/Sec8/PowerSmoothingBounds.lean
 EVIPaper/Sec8/PowerStepAngles.lean
+EVIPaper/Sec8/PowerVariance.lean
 EVIPaper/Sec8/Powers.lean
 EVIPaper/Sec8/PressureGradient.lean
 EVIPaper/Sec8/PressureGradientBochner.lean

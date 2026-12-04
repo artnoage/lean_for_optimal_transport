@@ -785,3 +785,55 @@ constant $\lambda$. As before, the hypothesis $\diam X>\pi/2$ is
 used to separate the test measures from the reservoir, and no statement is made
 for $\diam X\le\pi/2$.
 \end{remark}
+
+\begin{remark}[Convexity and decay to equilibrium]\label{tr:rem-decay}
+On a domain of diameter greater than $\pi/2$, the convexity constant on the
+whole sphere gives no decaying factor in the contraction estimate
+\eqref{prelim:eq-contraction} for the energies considered here: by
+Theorem~\ref{tr:necessary}, an internal energy with $\ezero$ finite is
+$\lambda$-convex on $(\calP(\Om),\SHK)$ only with $\lambda\le0$. For
+$\lambda=0$ the $\EVI$ still gives decay of the energy gap of order $1/t$
+(Proposition~\ref{prelim:EVIprop}), but no exponential rate. For the negative powers
+$\sfE_q$ in the range \eqref{tr:eq-qrange} the constant on all of
+$\calP(X)$ is $0$ and cannot be improved, but
+Proposition~\ref{tr:negpowers} gives the positive constant $2qc$ on each
+sublevel $\{\sfE_q\le-c\}$, $c>0$; outside that range there is no
+convexity at all (Theorem~\ref{tr:rigidity}). Mielke and Zhu
+\cite{MiZ25} obtain exponential decay of the energy by another route. For the
+relative entropies $\int\varphi_p(\dd\mu/\dd\pi)\dd\pi$ with
+$\varphi_p(s)=(s^p-ps+p-1)/(p(p-1))$ for $p\ne0,1$, and the limiting
+generators for $p=0,1$, they prove inequalities of \L ojasiewicz type, in
+which the dissipation of the formal gradient-flow equation bounds a positive
+multiple of the energy from above. In the spherical
+Hellinger--Kantorovich geometry such an inequality holds for every
+$p\le\frac12$ in every dimension, and on bounded Lipschitz domains, for a
+reference density bounded above and below, also for all $p$ above a threshold
+smaller than $1$ that depends on $d$ \cite[Thm.~4.4 and the paragraph
+following it]{MiZ25}.
+
+Take as reference the uniform probability $\pi=|X|^{-1}\Leb$ on a compact
+convex set $X$ with nonempty interior. For a probability $\nu=\rho\,\Leb$
+and $p\ne0,1$ the relative entropy of \cite{MiZ25} equals
+\[
+ \frac{1}{p(p-1)}\Big(|X|^{p-1}\int_X\rho^p\dd x-1\Big),
+\]
+that is, $\frac{|X|^{p-1}}{p(1-p)}\sfE_p(\nu)+\frac1{p(1-p)}$ for $0<p<1$.
+On probabilities that are not absolutely continuous the two functionals
+differ for $0<p<1$: the relative entropy is $+\infty$ there, whereas the
+relaxed energy $\sfE_p$ is finite. Two comparisons follow, both for
+$\diam X>\pi/2$. For $d\ge3$ and $0<p\le\frac12$ the inequality of
+\cite{MiZ25} holds, whereas by Theorem~\ref{tr:rigidity} $\sfE_p$ is not
+geodesically $\lambda$-convex on the sphere for any $\lambda$. The measures
+in the proof of that theorem are absolutely continuous, so the relative
+entropy is not geodesically $\lambda$-convex either. Here neither
+\cite{MiZ25} nor the present paper constructs the flow. For $p>1$
+the functional is not $\lambda$-convex on the sphere either
+(Theorem~\ref{tr:necessary}), but Section~\ref{sec:sublevel} constructs
+its flow from every initial probability. The inequalities of \cite{MiZ25} are
+stated for sufficiently regular densities and the formal equation. On
+compact convex domains Theorem~\ref{sub:decay} proves exponential
+convergence of these flows; its proof bounds the square of the metric slope along the
+flow from below by the transport part of the dissipation. In the range \eqref{tr:eq-qrange},
+where the negative powers are convex, exponential convergence follows from
+convexity on sublevels alone (Corollary~\ref{cp:negpowers-decay}).
+\end{remark}
