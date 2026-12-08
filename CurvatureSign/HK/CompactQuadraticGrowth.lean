@@ -39,6 +39,11 @@ private theorem hk_isCompact_closedBall (ζ : HKMeasure Ω) (R : ℝ) :
     hkDistance_zero_right_sq, ← FiniteMeasure.ennreal_mass, ENNReal.coe_toReal] using
     pow_le_pow_left₀ dist_nonneg hd 2
 
+/-- HK on a compact metric base is proper, since every closed ball is a
+closed subset of a narrowly compact set of bounded mass. -/
+theorem hk_proper_of_compact_base : ProperSpace (HKMeasure Ω) :=
+  ⟨hk_isCompact_closedBall⟩
+
 /-- Lemma `l:hk-qg` (b) for actual HK measures. The energy is proper, narrowly lower
 semicontinuous, and convex under linear mixtures. The previous measure has finite energy. -/
 theorem l_hk_qg_compact {E : FiniteMeasure Ω → EReal} (hbot : NeverBot E)

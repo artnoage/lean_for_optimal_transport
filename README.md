@@ -17,7 +17,7 @@ competitor.
 
 Its three main libraries are `EVIPaper`, the project it started from;
 `GradientFlows`, a formalisation of the green book; and `CurvatureSign`,
-work in progress on gradient flows in spaces whose curvature has no sign. They are described
+a formalisation of EVI gradient flows in metric spaces whose curvature has no sign. They are described
 below. More will be attached.
 
 ## How it started
@@ -145,23 +145,63 @@ General material that more than one project uses is kept in libraries of its own
   weighted `ℓ²` product of a sequence of pointed metric spaces. Also first written for
   `CurvatureSign`. Build it with `lake build MetricGeometry`.
 
-## The third library: `CurvatureSign` (in progress)
+## The third library: `CurvatureSign`
 
-`CurvatureSign` belongs to a project on gradient flows in metric spaces whose curvature has no
-sign: the squared distance is controlled by a comparison that is split between consecutive
-nodes of the minimizing movement scheme. No paper is
-available yet; the library is added as it is refereed. At present it has 18 modules and about
-13,800 lines, with no `sorry` and no axioms beyond the three standard ones.
+`CurvatureSign` accompanies the paper *Splitting the squared distance: EVI gradient flows beyond
+one-sided curvature* (V. Laschos), on evolution variational inequalities and minimizing movements
+in metric spaces whose curvature has no sign: the half squared distance to an observer is split
+into a semiconvex arrival part and a semiconcave departure part, or tested along comparison curves
+other than geodesics. It has 268 modules (269 `.lean` files with `CurvatureSign.lean`) and about
+60,400 lines, with no `sorry` and no axioms beyond the three standard ones (`propext`,
+`Classical.choice`, `Quot.sound`).
 
-- `CurvatureSign/Metric/`: the split conditions, generation of an EVI flow on one patch and the
-  main theorem: local splits and solvability of the scheme for small steps give a unique
-  EVI flow, with the rate of the scheme.
-- `CurvatureSign/Trees/`, `Curve/`, `HK/`: a condition studied on trees with first examples, a
-  curve-adapted comparison with its generation theorem, rates for the scheme, and a quadratic growth estimate for the Hellinger–Kantorovich
-  distance.
+- `CurvatureSign/Metric/` (30 modules): the one-step Euler inequality (`l:euler-endpoint`), the
+  spatial split (`t:split`), finite-chain comparison (`t:chain-generation`), nearly straight steps
+  (`c:near-straight`), arrival families of comparison curves (`d:arrival-family`,
+  `r:arrival-trivial`, `t:arrival-generation`, `r:arrival-relation`), and patchwise generation of
+  unique `EVI_λ` flows with uniform convergence and `O(√τ)` error from finite initial slope.
+- `CurvatureSign/GraphCones/` (54 modules): cones over finite metric graphs, the theta cone and
+  Taylor's tetrahedral soap-film cone (`t:taylor`: failure of pure arrival, pure departure and the
+  joint comparison near the apex, together with the explicit spatial split on every graph cone),
+  absence of a product neighbourhood of the tetrahedral apex (`s:tetra`), and the link
+  joint-comparison results (`s:link`: the acute diameter bound, the doubled square and the
+  apex-minimum corollary).
+- `CurvatureSign/Rates/` (27 modules): first-order `O(τ)` convergence of the minimizing movement
+  scheme on graph cones of link girth strictly greater than `π` (`t:firstorder`, `l:confine`,
+  `l:radial`), together with general length-budget, product-budget and `CBB(0)` unit-rate results.
+- `CurvatureSign/Transport/` (65 modules): Wasserstein spaces over singular and negatively curved
+  bases — diffuse minimizers and flows over the tetrahedral cone (`p:diffuse`), curves glued over
+  the anchor on bases with semiconvex squared distance (`t:w2-arrival`(1)–(3)) and `CAT(0)` bases
+  (`p:cat0-base`), continuous weakly displacement-convex energies on hyperbolic Wasserstein space
+  `W₂(ℍ)` (`t:hyp-w2`), and the Dirac-ball obstructions to spatial splits and finite-chain
+  comparisons on `W₂(ℍ)` (`t:hyp-chain`, `HyperbolicOrdinaryObstruction`).
+- `CurvatureSign/Complexes/` (59 modules): observer-independent local splits, chart gluing and EVI
+  generation on compact two-dimensional Euclidean simplicial complexes and their quadratic
+  Wasserstein spaces (`t:compact-complex`).
+- `CurvatureSign/HK/` (18 modules): the mass-radius spatial split and EVI generation on
+  Hellinger–Kantorovich space over compact convex bases of diameter strictly less than `π/2`
+  (`p:hk`, `e:ratio`), and node quadratic growth over compact bases.
+- `CurvatureSign/Normed/` (10 modules): affine energies on normed planes (`p:normed`), where the
+  Euler scheme converges to translation while no `EVI` trajectory exists unless the norm is
+  Euclidean, and the angle condition of every spatial split fails.
+- `CurvatureSign/Curve/` (4 modules) and `CurvatureSign/Trees/` (1 module): earlier curve-adapted
+  and opposite-direction comparison modules retained from the first release.
 
-Its general parts have moved to the shared libraries `MetricFlows` and `MetricGeometry` above.
-It imports them and `EVIPaper`. Build it with `lake build CurvatureSign`.
+**What is and is not formalised.** All main metric, graph-cone, link-girth rate, simplicial-complex,
+Hellinger–Kantorovich, normed-plane, abstract arrival-family and `W₂(ℍ)` statements of the paper
+are formalised in Lean (1,548 audited declarations). Because the library does not yet develop
+Riemannian surfaces with variable Gaussian curvature or Jacobi/Riccati comparison, the statements
+involving the rotationally symmetric mixed-curvature surface `M²` and isometric hyperbolic
+half-planes are **not** formalised: `t:surface`, `t:w2-arrival`(4), `r:w2-limits`,
+`r:hyp-chain-halfplane`, `p:surface-continuous` and `r:surface-split-fails`; likewise `p:hyp-split`
+is not stated separately under that paper label (the Dirac-ball negation of `SpatialSplitData` on
+`W₂(ℍ)` is in `CurvatureSign.Transport.HyperbolicOrdinaryObstruction`, and the stronger chain and
+edge-assignment obstructions of `t:hyp-chain` are formalised in full), and the unnumbered
+scalar-rule discussion of Section `s:scalar` and commentary clauses of `r:arrival-trivial` /
+`r:arrival-relation`(3)–(4) are not formalised.
+
+Its general parts live in the shared libraries `MetricFlows` and `MetricGeometry` above. It
+imports them, `EVIPaper` and `GradientFlows`. Build it with `lake build CurvatureSign`.
 
 ## Using it
 
