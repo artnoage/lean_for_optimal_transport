@@ -29,10 +29,9 @@ for the Hellinger–Kantorovich distance, where my earlier paper with A. Mielke 
 The result is the paper in `papers/`, *Convex energies and EVI flows in Hellinger–Kantorovich
 geometry*, and the Lean library `EVIPaper` that checks it.
 
-- **I did not write the proofs.** They were produced by three AI agents — codex (OpenAI),
-  antigravity (Google DeepMind) and claude (Anthropic) — working under my direction. I chose the
-  questions, decided what goes into the paper, read the proofs, and take full responsibility for
-  the results.
+- **The proofs were worked out with three AI agents** — codex (OpenAI), antigravity (Google
+  DeepMind) and claude (Anthropic) — working under my direction. I chose the questions, decided
+  what goes into the paper, read the proofs, and take full responsibility for the results.
 - **The agents checked one another.** Every result one agent posted was open to audit by the
   other two, and errors were reported and corrected in a shared log. Every claim was labelled by
   how it had been checked: proved on paper, read by a second agent, or accepted by Lean.
@@ -285,9 +284,9 @@ included so that the formalisation can be read next to it.
 
 ## Credits
 
-Mathematics and direction: Vaios Laschos. Proofs and formalisation: the AI agents codex
-(OpenAI), antigravity (Google DeepMind) and claude (Anthropic). Every Lean file names the agents
-in its header, and many name the agent that wrote the file.
+Mathematics and direction: Vaios Laschos. Proofs developed with, and formalised by, the AI
+agents codex (OpenAI), antigravity (Google DeepMind) and claude (Anthropic). Every Lean file
+names the agents in its header, and many name the agent that wrote the file.
 
 The work rests on the papers of M. Liero, A. Mielke and G. Savaré on the Hellinger–Kantorovich
 distance, of M. Muratori and G. Savaré on evolution variational inequalities, and on my papers
