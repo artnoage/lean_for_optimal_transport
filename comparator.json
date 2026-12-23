@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SquaredDistance.spatial_split",
+    "SquaredDistance.graph_cone",
+    "SquaredDistance.complex_flow",
+    "SquaredDistance.complex_transport_flow",
+    "SquaredDistance.hellinger_kantorovich",
+    "SquaredDistance.hyperbolic_transport",
+    "SquaredDistance.affine_energy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

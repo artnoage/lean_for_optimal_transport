@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "lean_for_optimal_transport",
+ "name": "splitting_the_squared_distance",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Splitting the squared distance: EVI gradient flows beyond one-sided curvature"
+  description: >-
+    The implicit Euler scheme for a geodesically semiconvex energy on a metric space is known to converge to a gradient flow,
+    in the sense of evolution variational inequalities (EVI), if the squared distance is convex along geodesics, or if it is
+    semiconcave and an angle condition holds. This project treats spaces that satisfy neither condition. It proves a criterion:
+    the half squared distance to each observer is a sum of a semiconvex and a semiconcave function, with constants that do not
+    depend on the observer, and one angle inequality holds. The criterion gives existence, uniqueness and contraction of the
+    flow and convergence of the scheme for all proper lower semicontinuous weakly geodesically semiconvex energies. It is
+    applied to cones over finite metric graphs, with a first-order error if the girth is larger than pi, to finite Euclidean
+    complexes of dimension at most two and their quadratic Wasserstein spaces, and to the Hellinger-Kantorovich space over
+    compact convex sets of diameter less than pi/2. Two further theorems concern finite continuous displacement semiconvex energies over
+    the hyperbolic plane, which have a flow, and normed planes that are not Euclidean, where the scheme of one linear energy
+    converges although no curve satisfies the inequality.
+  authors: ["Vaios Laschos"]
+  license: "CC0-1.0"
+  responsible_maintainers: ["Vaios Laschos"]
+classification:
+  arxiv: ["math.MG", "math.AP", "math.FA"]
+  msc2020: ["49Q22", "53C23", "49J40", "65K15", "68V20"]
+sources:
+  - title: "Splitting the squared distance: EVI gradient flows beyond one-sided curvature"
+    authors: ["Vaios Laschos"]
+    id: "arXiv:2612.09936v2"
+    type: paper
+    location: "Theorems 2.1, 5.1, 6.3 and 8.5, and Propositions 6.2 and 8.9; the split on graph cones is part of Theorem 4.1"
+    relationship: formalizes
+    author_endorsement: participated
+  - title: "Gradient flows in metric spaces and in the space of probability measures"
+    authors: ["Luigi Ambrosio", "Nicola Gigli", "Giuseppe Savaré"]
+    id: "https://doi.org/10.1007/b137080"
+    type: paper
+    location: "Theorems 4.0.4, 4.0.7, 4.0.9 and 4.0.10, and Lemma 9.2.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Proves generation and error estimates for the implicit Euler scheme under a joint convexity condition, which covers spaces
+      of nonpositive curvature. The case of SquaredDistance.graph_cone with girth at least 2 pi, including the first-order
+      error, was therefore known. In SquaredDistance.hyperbolic_transport the flow follows from this theory once the inequality
+      along couplings is proved; the inequality is from the paper listed first.
+  - title: "Gradient flows and evolution variational inequalities in metric spaces. I: Structural properties"
+    authors: ["Matteo Muratori", "Giuseppe Savaré"]
+    id: "arXiv:1810.03939"
+    type: paper
+    location: "Journal of Functional Analysis 278 (2020), 108347; Theorems 3.3 and 3.5, Definition 5.1 and Corollary 5.6"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      The general theory of evolution variational inequalities. Uniqueness and contraction in SquaredDistance.IsFlow, relaxed
+      schemes, and the square-root error of the scheme for a given flow in SquaredDistance.SchemesConverge are known
+      consequences of the inequality. They are proved again in the library.
+  - title: "Gradient flows and diffusion semigroups in metric spaces under lower curvature bounds"
+    authors: ["Giuseppe Savaré"]
+    id: "https://doi.org/10.1016/j.crma.2007.06.018"
+    type: paper
+    location: "Comptes Rendus Mathematique 345 (2007), 151-154; Definitions 3 to 6 and Theorem 7"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Announces generation if the squared distance is semiconcave and a local angle condition holds. This is the case A = 0 of
+      SquaredDistance.spatial_split. The pairing and the angle condition used there go back to this paper.
+  - title: "Evolutionary variational inequalities on the Hellinger-Kantorovich and spherical Hellinger-Kantorovich spaces"
+    authors: ["Vaios Laschos", "Alexander Mielke"]
+    id: "arXiv:2207.09815v3"
+    type: paper
+    location: "Communications in Partial Differential Equations 51 (2026), 193-235; Theorems 5.9, 6.1 and 6.6"
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Treats the flows of internal energies for the Hellinger-Kantorovich distance over compact convex domains of any diameter.
+      SquaredDistance.hellinger_kantorovich treats all proper lower semicontinuous weakly geodesically semiconvex energies, for
+      diameter less than pi/2. The endorsement field refers to Vaios Laschos, an author of both papers.
+  - title: "Open map theorem for metric spaces"
+    authors: ["Alexander Lytchak"]
+    id: "https://doi.org/10.1090/S1061-0022-06-00916-2"
+    type: paper
+    location: "St. Petersburg Mathematical Journal 17 (2006), 477-491; Theorem 1.7 and Section 9"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Gradient curves of locally Lipschitz semiconcave functions. For finite locally Lipschitz energies that are semiconvex on
+      every geodesic, the flows in SquaredDistance.graph_cone and SquaredDistance.complex_flow can be derived from this theory.
+      The Lean theorems also cover lower semicontinuous energies with infinite values and convexity along one geodesic for each pair.
+  - title: "Properties of distance functions on convex surfaces and applications"
+    authors: ["Jan Rataj", "Luděk Zajíček"]
+    id: "arXiv:0902.1414"
+    type: paper
+    location: "Czechoslovak Mathematical Journal 61 (2011), 247-269; Proposition 3.3 and Theorem 3.4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Writes the squared distance on a convex surface as a difference of convex functions of a chart, with one function for all observers."
+  - title: "Gradient flows and a Trotter-Kato formula of semi-convex functions on CAT(1)-spaces"
+    authors: ["Shin-ichi Ohta", "Miklós Pálfia"]
+    id: "arXiv:1411.1461"
+    type: paper
+    location: "American Journal of Mathematics 139 (2017), 937-965"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Constructs gradient flows if the squared distance is only semiconvex and a commutativity condition holds, with a one-step estimate of the same kind."
+  - title: "On an EVI curve characterization of Hilbert spaces"
+    authors: ["Max-K. von Renesse", "Jonas M. Tölle"]
+    id: "https://doi.org/10.1016/j.jmaa.2011.06.080"
+    type: paper
+    location: "Journal of Mathematical Analysis and Applications 385 (2012), 589-598; Theorem 3.6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Characterizes Hilbert spaces by the existence of curves that satisfy an evolution variational inequality for one
+      functional, under a hypothesis on the velocities of the curves. SquaredDistance.affine_energy proves a statement of this
+      type for one linear energy on a smooth strictly convex plane, without that hypothesis.
+  - title: "Optimal entropy-transport problems and a new Hellinger-Kantorovich distance between positive measures"
+    authors: ["Matthias Liero", "Alexander Mielke", "Giuseppe Savaré"]
+    id: "https://doi.org/10.1007/s00222-017-0759-8"
+    type: paper
+    location: "Inventiones mathematicae 211 (2018), 969-1117"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the distance and its formulation on the cone, which Challenge.lean uses as the definition."
+status:
+  scope: >-
+    Every statement in Challenge.lean is proved. The statements select main results of the paper. The library also proves
+    Theorems 2.3, 7.3 and 8.2 and the negative part of Theorem 4.1, which are not among the statements. The surface of
+    Theorem 7.5 and the statements about it, and the examples on hyperbolic half-planes, are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["Claude", "Codex", "Gemini", "Claude Opus 5.6"]
+      framework: "Claude Code, Codex and Antigravity"
+      tool_setup: "Agents with a shell, Lean, Lake and Mathlib, coordinating through a shared text file."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Hosted models. Lean ran on Linux servers."
+      prompting_notes: "n/a"
+  notes: >-
+    The problem, the approach and the direction are the author's. The proofs were worked out with AI assistants under his
+    direction. The assistants formalized the results, checked one another, and helped with the text and the figures of the
+    paper. The versions of the models were not recorded. Claude Opus 5.6 wrote Challenge.lean and the proofs in Solution.lean
+    that connect it to the library.
+fidelity:
+  divergences: >-
+    The statements use the integrated form of the evolution variational inequality, which is equivalent to the pointwise form
+    of the paper for these energies; SquaredDistance.affine_energy uses the pointwise form. The Hellinger-Kantorovich distance
+    is defined by plans on the cone, and the library proves that this agrees with the entropy-transport problem.
+    SquaredDistance.graph_cone combines the split of Theorem 4.1 with Theorems 2.1 and 5.1. The formula for the split in Proposition 6.2,
+    the joint comparison and the variable step sizes in Theorem 8.5, and the last clause of Proposition 8.9, on two
+    consecutive exact steps, are not part of the statements; the last theorem excludes a split on every ball instead.
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents compared the formal statements with the paper. No independent human expert has reviewed the formalization.
+alignment:
+  namespace: "SquaredDistance"
+  statements:
+    - {source: "arXiv:2612.09936v2, Theorem 2.1", lean: "SquaredDistance.spatial_split", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.09936v2, Theorem 5.1, and the last statement of Theorem 4.1 combined with Theorem 2.1", lean: "SquaredDistance.graph_cone", module: "Solution", status: "proved", note: "The constant for negative lambda is written out."}
+    - {source: "arXiv:2612.09936v2, Theorem 6.3, on the complex", lean: "SquaredDistance.complex_flow", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.09936v2, Theorem 6.3, on the Wasserstein space", lean: "SquaredDistance.complex_transport_flow", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.09936v2, Proposition 6.2, flow and schemes", lean: "SquaredDistance.hellinger_kantorovich", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.09936v2, Theorem 8.5", lean: "SquaredDistance.hyperbolic_transport", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.09936v2, Proposition 8.9", lean: "SquaredDistance.affine_energy", module: "Solution", status: "proved"}
+acknowledgements: "Mathlib."
