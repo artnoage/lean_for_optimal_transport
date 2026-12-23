@@ -115,13 +115,6 @@ variable {V : Type*} [Fintype V]
 def weights (s : Finset V) : Set (V → ℝ) :=
   {x | (∀ i, 0 ≤ x i) ∧ (∑ i, x i) = 1 ∧ ∀ i ∉ s, x i = 0}
 
-/-- The point of the plane with barycentric coordinates `x`, if the vertices are placed at `p`. -/
-noncomputable def evaluate (p : V → EuclideanSpace ℝ (Fin 2)) :
-    (V → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) where
-  toFun x := ∑ i, x i • p i
-  map_add' x y := by simp [add_smul,Finset.sum_add_distrib]
-  map_smul' c x := by simp [Finset.smul_sum,smul_smul]
-
 end EuclideanFace
 
 /-- A finite connected simplicial complex of dimension at most two. Each face is a nondegenerate simplex in the Euclidean plane,
@@ -150,20 +143,6 @@ structure Point where
   coord : V → ℝ
   supported : ∃ s : K.Face, coord ∈ weights s.val
 
-/-- The Euclidean distance of two points of the face `s`. -/
-noncomputable def faceLength (s : K.Face) (x y : K.Point) : ℝ :=
-  dist (evaluate (K.position s) x.coord) (evaluate (K.position s) y.coord)
-
-/-- There is a polygonal path of length `l` from `x` to `y`, with each segment in one face. -/
-inductive FaceString : K.Point → K.Point → ℝ → Prop where
-  | nil (x : K.Point) : FaceString x x 0
-  | cons {x y z : K.Point} {l : ℝ} (s : K.Face) (hx : x.coord ∈ weights s.val)
-      (hy : y.coord ∈ weights s.val) (tail : FaceString y z l) :
-      FaceString x z (K.faceLength s x y+l)
-
-/-- The intrinsic distance: the infimum of the lengths of the polygonal paths. -/
-noncomputable def intrinsicDist (x y : K.Point) : ℝ := sInf {l | K.FaceString x y l}
-
 end FiniteEuclideanComplex
 
 end CurvatureSign
@@ -175,6 +154,29 @@ open EVIPaper CurvatureSign
 /-- The fact `2 ≤ 2`, which Mathlib needs to read the numeral `2`. It has no mathematical role: giving it a name makes Lean store the
 definitions below in the same form in `Challenge.lean` and `Solution.lean`. -/
 local instance (priority := high) two_atLeastTwo : Nat.AtLeastTwo 2 := ⟨le_rfl⟩
+
+/-! ## The intrinsic distance of a finite Euclidean complex -/
+
+section Complexes
+
+variable {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V)
+
+/-- The Euclidean distance of the points `x` and `y` of the face `s`. The point `x` lies at `∑ i, x i • p i` in the plane, where `p i`
+is the position of the vertex `i` for this face. -/
+noncomputable def faceDist (s : K.Face) (x y : K.Point) : ℝ :=
+  dist (∑ i, x.coord i • K.position s i) (∑ i, y.coord i • K.position s i)
+
+/-- There is a polygonal path of length `l` from `x` to `y`, with each segment in one face. -/
+inductive PolygonalPath : K.Point → K.Point → ℝ → Prop where
+  | nil (x : K.Point) : PolygonalPath x x 0
+  | cons {x y z : K.Point} {l : ℝ} (s : K.Face) (hx : x.coord ∈ EuclideanFace.weights s.val)
+      (hy : y.coord ∈ EuclideanFace.weights s.val) (tail : PolygonalPath y z l) :
+      PolygonalPath x z (faceDist K s x y + l)
+
+/-- The intrinsic distance: the infimum of the lengths of the polygonal paths. -/
+noncomputable def pathDist (x y : K.Point) : ℝ := sInf {l | PolygonalPath K x y l}
+
+end Complexes
 
 /-! ## Convex energies, flows and schemes, for a distance `D` on a type `M` -/
 
@@ -359,7 +361,7 @@ end Transport
 
 /-- The Borel sets of a finite Euclidean complex. -/
 noncomputable instance pointMeasurableSpace {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) : MeasurableSpace K.Point :=
-  borelOf K.intrinsicDist
+  borelOf (pathDist K)
 
 /-- The upper right derivative `D⁺f(t)`, which may be infinite. -/
 noncomputable def upperRightDeriv (f : ℝ → ℝ) (t : ℝ) : EReal :=
@@ -397,17 +399,17 @@ theorem graph_cone {Γ : Type*} [MetricSpace Γ] (G : MetricGraph Γ) {φ : Phys
 /-- **Theorem 6.3 on the complex.** On a finite connected Euclidean complex of dimension at most two every energy of the paper has a
 flow, the scheme converges to it, and exact schemes exist for every step size. -/
 theorem complex_flow {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : K.Point → EReal} {lam : ℝ}
-    (hφ : IsConvexEnergy K.intrinsicDist φ lam) :
-    (∃ S : ℝ → K.Point → K.Point, IsFlow K.intrinsicDist φ lam S ∧ SchemesConverge K.intrinsicDist φ S) ∧
-      ∀ τ : ℝ, 0 < τ → HasExactSchemes K.intrinsicDist φ τ := by
+    (hφ : IsConvexEnergy (pathDist K) φ lam) :
+    (∃ S : ℝ → K.Point → K.Point, IsFlow (pathDist K) φ lam S ∧ SchemesConverge (pathDist K) φ S) ∧
+      ∀ τ : ℝ, 0 < τ → HasExactSchemes (pathDist K) φ τ := by
   sorry
 
 /-- **Theorem 6.3 on the Wasserstein space.** The same holds on the quadratic Wasserstein space over the complex. -/
-theorem complex_transport_flow {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : P2 K.intrinsicDist → EReal} {lam : ℝ}
-    (hφ : IsConvexEnergy (w2 K.intrinsicDist) φ lam) :
-    (∃ S : ℝ → P2 K.intrinsicDist → P2 K.intrinsicDist,
-      IsFlow (w2 K.intrinsicDist) φ lam S ∧ SchemesConverge (w2 K.intrinsicDist) φ S) ∧
-      ∀ τ : ℝ, 0 < τ → HasExactSchemes (w2 K.intrinsicDist) φ τ := by
+theorem complex_transport_flow {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : P2 (pathDist K) → EReal} {lam : ℝ}
+    (hφ : IsConvexEnergy (w2 (pathDist K)) φ lam) :
+    (∃ S : ℝ → P2 (pathDist K) → P2 (pathDist K),
+      IsFlow (w2 (pathDist K)) φ lam S ∧ SchemesConverge (w2 (pathDist K)) φ S) ∧
+      ∀ τ : ℝ, 0 < τ → HasExactSchemes (w2 (pathDist K)) φ τ := by
   sorry
 
 /-- **Proposition 6.2, flow and schemes.** Let `Ω ⊆ ℝ^d` be compact, convex and nonempty, of diameter less than `π/2`. On the finite measures over `Ω`

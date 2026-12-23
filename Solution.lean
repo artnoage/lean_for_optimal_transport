@@ -14,7 +14,7 @@ public import CurvatureSign.Transport.HyperbolicWasserstein
 /-!
 # The theorems of `Challenge.lean`, proved from the library `CurvatureSign`
 
-The definitions of the cone, of the Hellinger-Kantorovich distance and of the Euclidean complexes are those of the library.
+The definitions of the cone, of the Hellinger-Kantorovich distance and of a Euclidean complex are those of the library.
 `Challenge.lean` repeats them.
 -/
 
@@ -28,6 +28,29 @@ open EVIPaper CurvatureSign
 /-- The fact `2 ≤ 2`, which Mathlib needs to read the numeral `2`. It has no mathematical role: giving it a name makes Lean store the
 definitions below in the same form in `Challenge.lean` and `Solution.lean`. -/
 local instance (priority := high) two_atLeastTwo : Nat.AtLeastTwo 2 := ⟨le_rfl⟩
+
+/-! ## The intrinsic distance of a finite Euclidean complex -/
+
+section Complexes
+
+variable {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V)
+
+/-- The Euclidean distance of the points `x` and `y` of the face `s`. The point `x` lies at `∑ i, x i • p i` in the plane, where `p i`
+is the position of the vertex `i` for this face. -/
+noncomputable def faceDist (s : K.Face) (x y : K.Point) : ℝ :=
+  dist (∑ i, x.coord i • K.position s i) (∑ i, y.coord i • K.position s i)
+
+/-- There is a polygonal path of length `l` from `x` to `y`, with each segment in one face. -/
+inductive PolygonalPath : K.Point → K.Point → ℝ → Prop where
+  | nil (x : K.Point) : PolygonalPath x x 0
+  | cons {x y z : K.Point} {l : ℝ} (s : K.Face) (hx : x.coord ∈ EuclideanFace.weights s.val)
+      (hy : y.coord ∈ EuclideanFace.weights s.val) (tail : PolygonalPath y z l) :
+      PolygonalPath x z (faceDist K s x y + l)
+
+/-- The intrinsic distance: the infimum of the lengths of the polygonal paths. -/
+noncomputable def pathDist (x y : K.Point) : ℝ := sInf {l | PolygonalPath K x y l}
+
+end Complexes
 
 /-! ## Convex energies, flows and schemes, for a distance `D` on a type `M` -/
 
@@ -212,7 +235,7 @@ end Transport
 
 /-- The Borel sets of a finite Euclidean complex. -/
 noncomputable instance pointMeasurableSpace {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) : MeasurableSpace K.Point :=
-  borelOf K.intrinsicDist
+  borelOf (pathDist K)
 
 /-- The upper right derivative `D⁺f(t)`, which may be infinite. -/
 noncomputable def upperRightDeriv (f : ℝ → ℝ) (t : ℝ) : EReal :=
@@ -464,6 +487,21 @@ def MetricGraph.toLibrary {Γ : Type*} [MetricSpace Γ] (G : MetricGraph Γ) : G
   disjoint := G.disjoint
   geodesic := ⟨fun x y ↦ (G.geodesic x y).imp fun _ hγ ↦ (geodesic_iff (Equiv.refl Γ) fun _ _ ↦ rfl).1 hγ⟩
 
+/-- The intrinsic distance is the one of the library. -/
+theorem pathDist_eq {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) : pathDist K = K.intrinsicDist := by
+  funext x y
+  have h (l : ℝ) : PolygonalPath K x y l ↔ K.FaceString x y l := by
+    constructor
+    · intro h
+      induction h with
+      | nil x => exact .nil x
+      | cons s hx hy _ ih => exact .cons s hx hy ih
+    · intro h
+      induction h with
+      | nil x => exact .nil x
+      | cons s hx hy _ ih => exact .cons s hx hy ih
+  simp only [pathDist, FiniteEuclideanComplex.intrinsicDist, h]
+
 attribute [-instance] pointMeasurableSpace in
 /-- Theorem 6.3 on the Wasserstein space, for the Borel sets in the form of the library. -/
 theorem complex_transport_library {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : P2 K.intrinsicDist → EReal}
@@ -545,28 +583,29 @@ theorem graph_cone {Γ : Type*} [MetricSpace Γ] (G : MetricGraph Γ) {φ : Phys
 /-- **Theorem 6.3 on the complex.** On a finite connected Euclidean complex of dimension at most two every energy of the paper has a
 flow, the scheme converges to it, and exact schemes exist for every step size. -/
 theorem complex_flow {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : K.Point → EReal} {lam : ℝ}
-    (hφ : IsConvexEnergy K.intrinsicDist φ lam) :
-    (∃ S : ℝ → K.Point → K.Point, IsFlow K.intrinsicDist φ lam S ∧ SchemesConverge K.intrinsicDist φ S) ∧
-      ∀ τ : ℝ, 0 < τ → HasExactSchemes K.intrinsicDist φ τ := by
+    (hφ : IsConvexEnergy (pathDist K) φ lam) :
+    (∃ S : ℝ → K.Point → K.Point, IsFlow (pathDist K) φ lam S ∧ SchemesConverge (pathDist K) φ S) ∧
+      ∀ τ : ℝ, 0 < τ → HasExactSchemes (pathDist K) φ τ := by
+  rw [pathDist_eq] at hφ ⊢
   have hD : ∀ a b : K.Point, K.intrinsicDist a b = dist (Equiv.refl _ a) (Equiv.refl _ b) := fun _ _ ↦ rfl
   obtain ⟨h1, h2, h3, h4⟩ := lib_energy (Equiv.refl _) hD hφ
   obtain ⟨⟨S, hS⟩, hex⟩ := K.intrinsic_generation (φ := φ) h1 h2 h3 h4
   exact ⟨⟨S, conclusions (Equiv.refl _) hD hS⟩, fun τ hτ ↦ hasExactSchemes (Equiv.refl _) hD fun x hx ↦ hex x hx τ hτ⟩
 
 /-- **Theorem 6.3 on the Wasserstein space.** The same holds on the quadratic Wasserstein space over the complex. -/
-theorem complex_transport_flow {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : P2 K.intrinsicDist → EReal} {lam : ℝ}
-    (hφ : IsConvexEnergy (w2 K.intrinsicDist) φ lam) :
-    (∃ S : ℝ → P2 K.intrinsicDist → P2 K.intrinsicDist,
-      IsFlow (w2 K.intrinsicDist) φ lam S ∧ SchemesConverge (w2 K.intrinsicDist) φ S) ∧
-      ∀ τ : ℝ, 0 < τ → HasExactSchemes (w2 K.intrinsicDist) φ τ := by
-  have key : ∀ m : MeasurableSpace K.Point, m = FiniteEuclideanComplex.measurableRealization K →
-      ∀ {φ : P2 K.intrinsicDist → EReal}, IsConvexEnergy (w2 K.intrinsicDist) φ lam →
-      (∃ S : ℝ → P2 K.intrinsicDist → P2 K.intrinsicDist,
-        IsFlow (w2 K.intrinsicDist) φ lam S ∧ SchemesConverge (w2 K.intrinsicDist) φ S) ∧
-        ∀ τ : ℝ, 0 < τ → HasExactSchemes (w2 K.intrinsicDist) φ τ := by
-    rintro m rfl φ hφ
+theorem complex_transport_flow {V : Type*} [Fintype V] (K : FiniteEuclideanComplex V) {φ : P2 (pathDist K) → EReal} {lam : ℝ}
+    (hφ : IsConvexEnergy (w2 (pathDist K)) φ lam) :
+    (∃ S : ℝ → P2 (pathDist K) → P2 (pathDist K),
+      IsFlow (w2 (pathDist K)) φ lam S ∧ SchemesConverge (w2 (pathDist K)) φ S) ∧
+      ∀ τ : ℝ, 0 < τ → HasExactSchemes (w2 (pathDist K)) φ τ := by
+  have key : ∀ (D : K.Point → K.Point → ℝ) (m : MeasurableSpace K.Point), D = K.intrinsicDist →
+      m = FiniteEuclideanComplex.measurableRealization K →
+      ∀ {φ : P2 D → EReal}, IsConvexEnergy (w2 D) φ lam →
+      (∃ S : ℝ → P2 D → P2 D, IsFlow (w2 D) φ lam S ∧ SchemesConverge (w2 D) φ S) ∧
+        ∀ τ : ℝ, 0 < τ → HasExactSchemes (w2 D) φ τ := by
+    rintro D m rfl rfl φ hφ
     exact complex_transport_library K hφ
-  exact key _ borelOf_eq hφ
+  exact key _ _ (pathDist_eq K) ((congrArg borelOf (pathDist_eq K)).trans borelOf_eq) hφ
 
 /-- **Proposition 6.2, flow and schemes.** Let `Ω ⊆ ℝ^d` be compact, convex and nonempty, of diameter less than `π/2`. On the finite measures over `Ω`
 with the Hellinger-Kantorovich distance, including the zero measure, every energy of the paper has a flow, the scheme converges to
