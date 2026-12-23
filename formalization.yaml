@@ -4,16 +4,18 @@ project:
   name: "Splitting the squared distance: EVI gradient flows beyond one-sided curvature"
   description: >-
     The implicit Euler scheme for a geodesically semiconvex energy on a metric space is known to converge to a gradient flow,
-    in the sense of evolution variational inequalities (EVI), if the squared distance is convex along geodesics, or if it is
-    semiconcave and an angle condition holds. This project treats spaces that satisfy neither condition. It proves a criterion:
-    the half squared distance to each observer is a sum of a semiconvex and a semiconcave function, with constants that do not
+    in the sense of evolution variational inequalities (EVI), if half the squared distance is 1-convex along geodesics
+    (nonpositive curvature), or if the squared distance is semiconcave and an angle condition holds. This project treats spaces that satisfy neither condition. It proves a criterion on
+    complete geodesic spaces: the half squared distance to each observer is a sum of a semiconvex and a semiconcave Lipschitz
+    function, with constants that do not
     depend on the observer, and one angle inequality holds. The criterion gives existence, uniqueness and contraction of the
     flow and convergence of the scheme for all proper lower semicontinuous weakly geodesically semiconvex energies. It is
-    applied to cones over finite metric graphs, with a first-order error if the girth is larger than pi, to finite Euclidean
-    complexes of dimension at most two and their quadratic Wasserstein spaces, and to the Hellinger-Kantorovich space over
-    compact convex sets of diameter less than pi/2. Two further theorems concern finite continuous displacement semiconvex energies over
-    the hyperbolic plane, which have a flow, and normed planes that are not Euclidean, where the scheme of one linear energy
-    converges although no curve satisfies the inequality.
+    applied to cones over finite connected metric graphs, with a first-order error of the exact scheme if the girth is
+    larger than pi and the initial slope is finite, to finite connected Euclidean complexes of dimension at most two and their quadratic Wasserstein spaces, and to the Hellinger-Kantorovich space over
+    nonempty compact convex sets of diameter less than pi/2. Two further theorems concern finite continuous displacement semiconvex energies over
+    the hyperbolic plane, which have a flow, and planes with a strictly convex norm that is differentiable away from zero and
+    not Euclidean, where the scheme of every nonzero linear energy converges although no absolutely continuous curve satisfies
+    the inequality.
   authors: ["Vaios Laschos"]
   license: "CC0-1.0"
   responsible_maintainers: ["Vaios Laschos"]
@@ -149,7 +151,7 @@ fidelity:
     is defined by plans on the cone, and the library proves that this agrees with the entropy-transport problem.
     SquaredDistance.graph_cone combines the split of Theorem 4.1 with Theorems 2.1 and 5.1. The formula for the split in Proposition 6.2,
     the joint comparison and the variable step sizes in Theorem 8.5, and the last clause of Proposition 8.9, on two
-    consecutive exact steps, are not part of the statements; the last theorem excludes a split on every ball instead.
+    consecutive exact steps, are not part of the statements; the last theorem shows instead that, if the norm is not Euclidean, no ball has a split that satisfies the angle inequality of Theorem 2.1 with lambda at most zero.
 review:
   status: agent-reviewed
   notes: >-
@@ -162,6 +164,6 @@ alignment:
     - {source: "arXiv:2612.09936v2, Theorem 6.3, on the complex", lean: "SquaredDistance.complex_flow", module: "Solution", status: "proved"}
     - {source: "arXiv:2612.09936v2, Theorem 6.3, on the Wasserstein space", lean: "SquaredDistance.complex_transport_flow", module: "Solution", status: "proved"}
     - {source: "arXiv:2612.09936v2, Proposition 6.2, flow and schemes", lean: "SquaredDistance.hellinger_kantorovich", module: "Solution", status: "proved"}
-    - {source: "arXiv:2612.09936v2, Theorem 8.5", lean: "SquaredDistance.hyperbolic_transport", module: "Solution", status: "proved"}
-    - {source: "arXiv:2612.09936v2, Proposition 8.9", lean: "SquaredDistance.affine_energy", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.09936v2, Theorem 8.5", lean: "SquaredDistance.hyperbolic_transport", module: "Solution", status: "proved", note: "Without the joint comparison and the variable step sizes."}
+    - {source: "arXiv:2612.09936v2, Proposition 8.9", lean: "SquaredDistance.affine_energy", module: "Solution", status: "proved", note: "Without the failure of the angle inequality on two consecutive exact steps. Instead, if the norm is not Euclidean, it excludes on every ball a split that satisfies the angle inequality with lambda at most zero."}
 acknowledgements: "Mathlib."

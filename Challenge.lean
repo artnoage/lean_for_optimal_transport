@@ -7,19 +7,22 @@ public import Mathlib
 /-!
 # Splitting the squared distance
 
-A gradient flow of a `λ`-convex energy `φ` on a metric space can be characterized by an evolution variational inequality (`EVI_λ`).
+One strong notion of gradient flow of a `λ`-convex energy `φ` on a metric space is given by an evolution variational inequality (`EVI_λ`).
 The implicit Euler scheme is known to converge to such a flow if the squared distance has a suitable curvature bound from one side. The theorems
 below reach spaces whose curvature has no sign. The idea is to write the half squared distance to an observer `w` as a sum
 `A_w + G_w`, where `A_w` is semiconvex and `G_w` is semiconcave along the edges of the scheme, with constants that do not depend on `w`.
 
-* `spatial_split`: such a split, together with one inequality for angles, gives the flow and the convergence of the scheme.
-* `graph_cone`: this applies to the cone over every finite metric graph. If the girth is larger than `π`, the error is of first order.
-* `complex_flow`, `complex_transport_flow`: it applies to finite Euclidean complexes of dimension at most two, and to the
+* `spatial_split`: on a complete geodesic space, such a split with `A_w` and `G_w` Lipschitz, together with one inequality for angles, gives
+  the flow and the convergence of the scheme.
+* `graph_cone`: this applies to the cone over every finite connected metric graph. If the girth is larger than `π` and the initial slope is
+  finite, the error of the exact scheme is of first order.
+* `complex_flow`, `complex_transport_flow`: it applies to finite connected Euclidean complexes of dimension at most two, and to the
   quadratic Wasserstein space over them.
-* `hellinger_kantorovich`: it applies to the Hellinger-Kantorovich space over a compact convex set of diameter less than `π/2`.
-* `hyperbolic_transport`: finite continuous displacement convex energies over the hyperbolic plane are convex along the
-  interpolation of every coupling, and have a flow.
-* `affine_energy`: in a normed plane that is not Euclidean, one affine energy has a convergent scheme and no `EVI` trajectory.
+* `hellinger_kantorovich`: it applies to the Hellinger-Kantorovich space over a nonempty compact convex set of diameter less than `π/2`.
+* `hyperbolic_transport`: finite continuous weakly displacement `λ`-convex energies over the hyperbolic plane are `λ`-convex along the
+  interpolation of every coupling, with the cost of the coupling in the quadratic term, and have a flow.
+* `affine_energy`: in a plane with a strictly convex norm that is differentiable away from zero and not Euclidean, every nonzero linear
+  energy has a convergent scheme and no absolutely continuous `EVI` trajectory.
 
 The paper is arXiv:2612.09936v2. Each theorem names its counterpart there.
 -/
@@ -216,8 +219,8 @@ structure IsSolution (φ : M → EReal) (lam : ℝ) (u : ℝ → M) (x : M) : Pr
       + ∫ r in s..t, ((φ (u r)).toReal + lam / 2 * D (u r) w ^ 2) ≤ (t - s) * (φ w).toReal
   start : Tendsto (fun t ↦ D (u t) x) (𝓝[>] 0) (𝓝 0)
 
-/-- `S` is the `EVI_λ` flow of `φ` on the closure of its domain: a semigroup of solutions, each of them the only solution with its
-initial point, and `S t` is Lipschitz with the constant `e^(-λt)`. -/
+/-- `S` is the `EVI_λ` flow of `φ` on the closure of its domain: a semigroup of solutions, each of them at positive times the only
+solution with its initial point, and `S t` is Lipschitz with the constant `e^(-λt)`. -/
 structure IsFlow (φ : M → EReal) (lam : ℝ) (S : ℝ → M → M) : Prop where
   mapsTo : ∀ t : ℝ, 0 ≤ t → MapsTo (S t) (domainClosure D φ) (domainClosure D φ)
   zero : ∀ x ∈ domainClosure D φ, S 0 x = x
@@ -228,7 +231,8 @@ structure IsFlow (φ : M → EReal) (lam : ℝ) (S : ℝ → M → M) : Prop whe
     D (S t x) (S t y) ≤ Real.exp (-lam * t) * D x y
 
 /-- `x` is a step of the implicit Euler scheme from `a`, with step size `τ` and relaxation `ρ`. For `ρ = 0` the step is exact: `x`
-minimizes `z ↦ φ z + D(a,z)² / (2τ)`. For `ρ > 0` it is a minimizer up to the error `(ρ/2) D(a,x) D(x,z)`. -/
+minimizes `z ↦ φ z + D(a,z)² / (2τ)`. For `ρ > 0` it is a minimizer up to the error `(ρ/2) D(a,x) D(x,z)`, and in addition
+`φ x + D(a,x)² / (2τ) ≤ φ a`. For `ρ = 0` this second condition holds automatically. -/
 structure IsStep (φ : M → EReal) (τ ρ : ℝ) (a x : M) : Prop where
   minimal : ∀ z, φ x + ((D a x ^ 2 / (2 * τ) : ℝ) : EReal) ≤
     φ z + ((D a z ^ 2 / (2 * τ) : ℝ) : EReal) + ((ρ / 2 * D a x * D x z : ℝ) : EReal)
@@ -238,7 +242,7 @@ structure IsStep (φ : M → EReal) (τ ρ : ℝ) (a x : M) : Prop where
 def HasExactSchemes (φ : M → EReal) (τ : ℝ) : Prop :=
   ∀ x, φ x < ⊤ → ∃ U : ℕ → M, U 0 = x ∧ ∀ n, IsStep D φ τ 0 (U n) (U (n + 1))
 
-/-- The descending slope of `φ` at `x` is at most `L`. -/
+/-- The descending slope of `φ` at `x` is at most `L`. It is used at points of finite energy. -/
 def SlopeAtMost (φ : M → EReal) (x : M) (L : ℝ) : Prop :=
   0 ≤ L ∧ ∀ ε : ℝ, 0 < ε → ∃ r : ℝ, 0 < r ∧ ∀ y, D x y < r → φ x ≤ φ y + (((L + ε) * D x y : ℝ) : EReal)
 
@@ -260,18 +264,18 @@ structure SchemesConverge (φ : M → EReal) (S : ℝ → M → M) : Prop where
 
 /-! ## The spatial split -/
 
-/-- The upper-angle pairing `P(ξ,η)` of two curves with the same initial point. In a Euclidean space it is the inner product of the
-initial velocities. -/
+/-- The upper-angle pairing `P(ξ,η)` of two curves with the same initial point. For geodesics in a Euclidean space it is the inner
+product of the initial velocities. -/
 noncomputable def pairing (ξ η : ℝ → M) : ℝ :=
   liminf (fun p : ℝ × ℝ ↦ (D (ξ 0) (ξ p.1) ^ 2 + D (η 0) (η p.2) ^ 2 - D (ξ p.1) (η p.2) ^ 2) / (2 * p.1 * p.2))
     (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ))
 
-/-- The turn `Δ(ξ,ζ)`. In a Euclidean space it is the length of the sum of the initial velocities. It is zero if `ξ` and `ζ` point in
+/-- The turn `Δ(ξ,ζ)`. For geodesics in a Euclidean space it is the length of the sum of the initial velocities. It is zero if `ξ` and `ζ` point in
 opposite directions and have the same length. -/
 noncomputable def turn (ξ ζ : ℝ → M) : ℝ :=
   Real.sqrt (D (ξ 0) (ξ 1) ^ 2 + D (ζ 0) (ζ 1) ^ 2 + 2 * pairing D ξ ζ)
 
-/-- The derivative of `A` along the curve `γ` at its initial point. -/
+/-- The right derivative of `A` along the curve `γ` at its initial point. It exists for the functions and curves of `SplitAlong`. -/
 noncomputable def startDeriv (A : M → ℝ) (γ : ℝ → M) : ℝ := derivWithin (fun t ↦ A (γ t)) (Ioi 0) 0
 
 /-- Along `γ` the half squared distance to `w` is `A + G`. Both functions are Lipschitz with the constant `L`, `A` is
@@ -285,7 +289,8 @@ structure SplitAlong (w : M) (A G : M → ℝ) (L KA KG : ℝ) (γ : ℝ → M) 
 
 /-- The hypotheses (H) and (*) of Theorem 2.1 on a set `s`. For each observer `w` there are functions `A w` and `G w` that split the half
 squared distance to `w`, with constants that do not depend on `w`. The edges have length at most `r`. `back x a` is the one geodesic chosen
-from `x` back to `a`. The forward arm `ζ` and the observer arm `η` are arbitrary admissible geodesics. -/
+from `x` back to `a`. The forward arm `ζ` and the observer arm `η` are arbitrary admissible geodesics. The field `angle` is the angle inequality
+`P(back,η) + P(ζ,η) + A_w'(back) + A_w'(ζ) ≥ -C Δ(back,ζ)`, with the initial derivatives of `A w` along the two arms. -/
 structure SpatialSplit (φ : M → EReal) (lam : ℝ) (s : Set M) (back : M → M → ℝ → M) (A G : M → M → ℝ)
     (r L KA KG C : ℝ) : Prop where
   constants : 0 < r ∧ 0 ≤ L ∧ 0 ≤ KA ∧ 0 ≤ KG ∧ 0 ≤ C
@@ -380,9 +385,10 @@ theorem spatial_split {X : Type*} [MetricSpace X] [CompleteSpace X] (hX : ∀ x 
   sorry
 
 /-- **Theorem 5.1, and the flow given by the split of Theorem 4.1.** On the cone over a finite connected metric graph every energy of the
-paper has a flow, and the scheme converges to it. If the girth is larger than `π`, the exact schemes exist for the step sizes `h` below and have an error of first
-order: at most `317 L h` for all times if `λ ≥ 0`, and at most `C(-λ,T) L h` on `[0,T]` if `λ < 0` and `h ≤ min (1/2) (1/(-4λ))`. Here `L` is
-the slope of `φ` at the initial point. The constants do not depend on the graph or on the choice of the minimizers. -/
+paper has a flow, and the scheme converges to it. If the girth is larger than `π` and the slope of `φ` at the initial point is at most
+`L < ∞`, the exact schemes exist for the step sizes `h` below and have an error of first order: at most `317 L h` for all times if `λ ≥ 0`,
+and at most `C(-λ,T) L h` on `[0,T]` if `λ < 0` and `h ≤ min (1/2) (1/(-4λ))`. The constants do not depend on the graph or on the choice of
+the minimizers. -/
 theorem graph_cone {Γ : Type*} [MetricSpace Γ] (G : MetricGraph Γ) {φ : PhysicalCone Γ → EReal} {lam : ℝ}
     (hφ : IsConvexEnergy PhysicalCone.coneDist φ lam) :
     ∃ S : ℝ → PhysicalCone Γ → PhysicalCone Γ,
@@ -424,7 +430,8 @@ theorem hellinger_kantorovich {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} 
 
 /-- **Theorem 8.5.** Let `φ` be a finite, continuous and weakly displacement `λ`-convex energy on the quadratic Wasserstein space over the
 hyperbolic plane `ℍ` of curvature `-1`. Then
-* `φ` satisfies the convexity inequality along the interpolation of every coupling `π`, optimal or not. Here `I p` is the point at the
+* `φ` satisfies the `λ`-convexity inequality along the interpolation of every coupling `π`, optimal or not, with the cost `∫ d(p.1,p.2)² dπ`
+  of the coupling in place of `W₂(μ,ν)²`. Here `I p` is the point at the
   fraction `t` of the segment from `p.1` to `p.2`, and `κ` is the image of `π` under `I`;
 * `φ` has an `EVI_λ` flow from every initial measure, the scheme converges to it, and exact schemes exist if `1 + λτ > 0`. -/
 theorem hyperbolic_transport {φ : P2 (dist : ℍ → ℍ → ℝ) → ℝ} {lam : ℝ}
@@ -442,9 +449,10 @@ theorem hyperbolic_transport {φ : P2 (dist : ℍ → ℍ → ℝ) → ℝ} {lam
 /-- **Proposition 8.9 (a single affine energy).** Let `V` be a real plane with a strictly convex norm that is differentiable away from zero, let
 `l ≠ 0` be a covector, and let `φ = -l`. Let `v` be the unique minimizer of `‖y‖²/2 - l y`. Then
 * the exact step of size `τ` from `a` is `a + τ v`, so the scheme converges to the translations `x ↦ x + t v`;
-* on some time interval there is a curve that satisfies the pointwise `EVI_λ` for some `λ`, if and only if the norm is Euclidean;
+* on some time interval there is an absolutely continuous curve that satisfies the pointwise `EVI_λ` for some `λ`, if and only if the norm
+  is Euclidean;
 * if the norm is Euclidean, the translations satisfy the `EVI_0` with equality;
-* if it is not Euclidean, there is no spatial split on any ball. -/
+* if it is not Euclidean, there is no spatial split, angle inequality included, with `λ ≤ 0` on any ball. -/
 theorem affine_energy {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [StrictConvexSpace ℝ V]
     (hdim : Module.finrank ℝ V = 2) (hsmooth : ∀ y : V, y ≠ 0 → DifferentiableAt ℝ (fun z : V ↦ ‖z‖) y)
     (l : V →L[ℝ] ℝ) (hl : l ≠ 0) :
